@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber in checkout payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review of three placements for Amber on the checkout Payment step
+   IDEA a design crit wall: live checkout phones on the app's charcoal ground, like the earlier Amber boards
+   PICTURE three working Payment screens, each with a state switcher and its trade-offs underneath
+   COLOUR white page, charcoal #474747 band, ink #111, Amber green #3c7a52 and #e8efe1
+   TYPE Inter throughout, Cormorant only for the AMBER wordmark on the member card
+   LAYOUT title and guide, then three phones in a row that wrap to two or one; shared rules at the end */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#ededed);--mute:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#dedede,#2e2e2e);--stage:light-dark(#474747,#2b2b2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1360px;margin:0 auto;padding:clamp(24px,3vw,44px) max(3vw,16px) 0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.lede{margin:0 0 6px;max-width:82ch}
+.lede b{font-weight:600}
+.band{background:var(--stage);margin-top:22px;padding:28px max(2vw,12px) 36px}
+.grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:36px 22px}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}
+.col h2{font-size:21px;margin:0;font-weight:700;text-align:center;letter-spacing:-.01em}
+.col h2 small{display:block;font-size:13px;font-weight:500;color:#bdbdbd;letter-spacing:0}
+.col>p{margin:0;font-size:14px;color:#d6d6d6;text-align:center;max-width:42ch;min-height:44px}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:390px;max-width:100%}
+.seg button{font:500 13px Inter,sans-serif;color:#fff;background:transparent;border:1px solid #8f8f8f;min-height:40px;padding:0 11px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff;font-weight:600}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tr{width:390px;max-width:100%;font-size:14px;color:#e6e6e6;display:grid;gap:10px;margin-top:6px}
+.tr h3{font-size:14px;margin:0 0 4px;font-weight:600;color:#fff}
+.tr .od{margin:4px 0 0;color:#d6d6d6}.tr ul{margin:0;padding-left:18px}.tr li{margin-bottom:3px}
+.notes{max-width:1100px;margin:0 auto;padding:30px max(3vw,16px) 52px}
+.notes h2{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
+.notes ul{margin:0 0 14px;padding-left:20px;max-width:90ch}.notes li{margin-bottom:6px}
+.notes .fine{font-size:13px;color:var(--mute)}
+/* phone */
+.phone{width:390px;max-width:100%;height:780px;background:#fff;color:#111;border-radius:44px;border:10px solid #111;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px #000;font-family:Inter,sans-serif}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 2px;font-size:15px;font-weight:600;flex:none}
+.sb i{width:110px;height:28px;background:#111;border-radius:16px;margin-top:-2px}
+.ah{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;flex:none}
+.ah b{font-size:17px;font-weight:600}
+.ah svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:1.6}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 10px 12px;border-bottom:1px solid #e6e6e6;flex:none;position:relative;font-size:12px;text-align:center;color:#8a8a8a}
+.stp::before{content:"";position:absolute;left:16.6%;right:16.6%;top:19px;height:2px;background:linear-gradient(90deg,#111 50%,#d6d6d6 50%)}
+.stp span{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.stp em{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid #bdbdbd;background:#fff;display:grid;place-items:center;font-size:11px;color:#8a8a8a}
+.stp .dn em{background:#111;border-color:#111;color:#fff}
+.stp .on{color:#111;font-weight:600}.stp .on em{border:2px solid #111;color:#111;font-weight:700}
+.scr{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.sec{padding:18px 16px 6px}
+.sec h4{font-size:16px;font-weight:600;margin:0 0 10px}
+.tx{font-size:14px;line-height:1.45}
+.ul{font:500 14px Inter,sans-serif;color:#111;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-top:10px;display:inline-block}
+.shipc{border:1px solid #cfcfcf;font-size:13px}
+.shipc>div{padding:10px 14px}
+.shipc>div:first-child{border-bottom:1px solid #e2e2e2;display:flex;justify-content:space-between}
+.info{display:flex;gap:10px;background:#e6f0f9;border:1px solid #9fc3e3;padding:10px 12px;font-size:12px;color:#244a6b;margin-top:12px}
+.pm{border-top:1px solid #e2e2e2}
+.pr{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e2e2e2;font-size:14px}
+.rd{width:20px;height:20px;border-radius:50%;border:1px solid #9a9a9a;flex:none;background:#fff}
+.rd.dis{background:#d6d6d6;border-color:#d6d6d6}
+.lg{height:24px;min-width:40px;padding:0 5px;display:grid;place-items:center;font:700 9px/1 Inter,sans-serif;border:1px solid #d6d6d6;flex:none;border-radius:2px}
+.lgs{display:flex;gap:10px}
+.pr .sub{font-size:13px;color:#333;padding:0 0 12px}
+/* Amber pieces from the bag */
+.cc{border:1px solid #cfcfcf;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;width:100%;text-align:left;color:#111}
+.cc{display:block;padding:0}.cc .hd{display:flex;align-items:center;gap:10px;background:#f4f4f4;border-bottom:1px solid #e2e2e2;padding:12px 16px;min-height:56px}.cc .hd .tt{flex:1;font-size:15px}.cc .bd{padding:12px 16px 14px}.cc .bd .sx{margin-top:0}.cc .hd .lnk{margin:0}
+.tt{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;line-height:1.3}
+.sx{font-size:15px;line-height:1.4;margin-top:4px;color:#222}
+.lnk{font:600 15px Inter,sans-serif;color:#111;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;margin-top:6px;min-height:28px}
+.pl{font-weight:300;font-size:26px;line-height:1;flex:none}
+.chk{width:20px;height:20px;flex:none}
+.amb{width:40px;height:25px;flex:none;display:block;border-radius:2px}
+.okb{background:#eef6f0;padding:10px 12px;margin:0 0 12px 32px;font-size:13px;line-height:1.45}
+.okb b{color:#2f6a44}
+.grp{font-size:12px;color:#5c5c5c;padding:8px 0 0}
+.strip{flex:none;display:flex;align-items:center;gap:10px;background:#e8efe1;padding:10px 16px;border-top:1px solid #d5dccf;font-size:13px;line-height:1.35}
+.strip .st{flex:1}.strip.ap{align-items:flex-start}.strip.ap .amb{margin-top:2px}.strip .chk{width:16px;height:16px}.once{display:flex;align-items:center;gap:6px;font-size:13px;color:#5c5c5c;margin-top:6px;line-height:1.3}.once svg{width:14px;height:14px;fill:none;stroke:#5c5c5c;stroke-width:1.4;stroke-linecap:round;flex:none}.strip .once{font-size:12px;margin-top:3px}.acts{display:flex;align-items:center;gap:14px;margin-top:4px}.acts .sep{width:1px;height:16px;background:#b9c4b0}
+.pill{font:600 13px Inter,sans-serif;border:1px solid #111;background:#fff;color:#111;min-height:34px;padding:0 12px;cursor:pointer;white-space:nowrap;flex:none}
+.foot{flex:none;background:#f7f7f7;padding:16px 16px 24px}
+.po{background:#111;color:#fff;text-align:center;padding:13px;font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
+.tl{font-size:14px}.tl b{font-weight:600}.tot small{display:block;font-size:11px;color:#666;margin-top:2px}
+.thm{display:flex;gap:10px;align-items:center}
+.thm i{width:30px;height:44px;display:grid;place-items:center;font:600 11px Inter,sans-serif;font-style:normal;color:#fff}
+.thm i.d{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 44'%3E%3Cpath d='M12 4h6l1 8-1 30h-6l-1-30z' fill='%23222'/%3E%3C/svg%3E") center/contain no-repeat}
+.thm i.m{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),linear-gradient(#a8a8a8,#7d5a5a)}
+.thm svg{width:20px;height:20px;fill:none;stroke:#111;stroke-width:1.6;margin-left:6px}
+.new{animation:hl 1.4s ease-out}
+@keyframes hl{from{background:#d9eedf}to{background:transparent}}
+/* sheet, copied from the bag final prototype */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:10;border:0;padding:0;width:100%;cursor:pointer}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-radius:18px 18px 0 0;z-index:11;max-height:90%;overflow-y:auto;padding-bottom:34px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(105%)}}
+@media(prefers-reduced-motion:reduce){.sheet,.new{animation:none}}
+.grab{display:block;width:44px;height:5px;border-radius:3px;background:#111;margin:10px auto 0;border:0;padding:0;cursor:pointer}
+.sh-t{text-align:center;font-size:17px;font-weight:600;padding:14px 0;border-bottom:1px solid #e2e2e2}
+.mcard{background:#e8efe1;margin:16px 12px 0;padding:14px 16px;position:relative}
+.mcard .nm{font-weight:600;font-size:15px}
+.mcard .em{font-size:13px;overflow-wrap:anywhere;padding-right:96px}
+.mcard .logo{position:absolute;right:16px;top:16px;font:600 25px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
+.mrow{display:flex;gap:22px;margin-top:14px;align-items:flex-end}
+.mrow small{display:block;font-size:11px;color:#666;letter-spacing:.02em}
+.mrow b{font-size:15px;font-weight:600;white-space:nowrap}
+.dots{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#d5dccf;display:grid;place-items:center;font-weight:700;flex:none;line-height:1;padding-bottom:6px}
+.sh-b{padding:22px 12px 0}
+.sh-b h5{font-size:15px;font-weight:600;margin:0 0 10px}
+.sh-b .b{font-size:15px;line-height:1.4}
+.chipr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr);gap:7px}
+.chipr button{height:48px;border:1px solid #cfcfcf;background:#fff;font:15px Inter,sans-serif;color:#111;cursor:pointer;padding:0}
+.chipr button[aria-pressed=true]{border:2px solid #111;font-weight:600}
+.chipr button:disabled{color:#aaa;cursor:default}
+.chipr input{height:48px;border:1px solid #cfcfcf;font:16px Inter,sans-serif;padding:0 10px;width:100%;border-radius:0;color:#111;background:#fff}
+.chipr input:focus{outline:0;border:2px solid #111}
+.chipr input.bad{border-color:#b3261e}
+.chipr input:disabled{background:#f4f4f4}
+.shint{font-size:13px;color:#5c5c5c;margin-top:8px;min-height:18px}
+.cbl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;cursor:pointer;min-height:32px}
+.cbl input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #6b6b6b;border-radius:3px;background:#fff center/18px no-repeat;cursor:pointer;flex:none}
+.cbl input:checked{background-color:#111;border-color:#111;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5l4 4 9-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cbl input:focus-visible{outline:2px solid #111;outline-offset:2px}
+.btn{font:600 15px Inter,sans-serif;background:#111;color:#fff;border:0;border-radius:0;min-height:52px;padding:0 18px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.btn.full{width:100%;margin-top:18px}
+.btn.out{background:#fff;color:#111;border:1px solid #111}
+.btn[disabled]{background:#cfcfcf;color:#6b6b6b;cursor:default}
+.ulk{margin-top:22px}
+.okrow{display:flex;gap:10px;align-items:center}
+.okrow .btn{flex:1;min-height:44px}
+.fl label{display:block;font-size:14px;font-weight:600;margin:4px 0 8px}
+.fl input{width:100%;height:50px;border:1px solid #8a8a8a;border-radius:0;padding:0 12px;font:16px Inter,sans-serif;color:#111;background:#fff;letter-spacing:.04em}
+.fl input:focus{outline:2px solid #111;outline-offset:-1px}
+.help{font-size:13px;color:#5c5c5c;margin-top:8px;line-height:1.45}.help.e{color:#b3261e}
+.ctr{text-align:center;margin-top:14px;font-size:14px}
+.phone button:focus-visible,.cc:focus-visible{outline:2px solid #111;outline-offset:2px}
+@media(max-width:440px){.phone{height:720px;border-width:8px;border-radius:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Amber Rewards on the checkout Payment step, for linked shoppers</h1>
+  <p class="lede">Each phone is the current Payment screen with Amber added in a different place. Use the buttons above a phone to switch shopper state, and tap inside the phone to redeem, change the amount or remove points. Amber only appears for shoppers who are logged in with a linked Amber account; there is no linking or joining in checkout. <b>Option 1</b> adds its own section above Payment Method, and <b>Option 2</b> pins a slim strip above Place Order.</p>
+</div>
+<div class="band"><div class="grid" id="grid"></div></div>
+<div class="notes">
+  <h2>Rules that apply to every option</h2>
+  <ul>
+    <li>Points applied in the bag carry over to checkout and show as applied here, so the shopper never applies them twice.</li>
+    <li>Points come off first, and the chosen payment method pays the rest. Tabby and Tamara eligibility is checked against the remaining amount, not the original total.</li>
+    <li>If points cover the whole order, the payment list is replaced by a line saying nothing more is due, and Place Order stays enabled.</li>
+    <li>Amber shows only when the shopper is logged in and their Amber account is already linked. Guests and shoppers who haven't linked see the Payment step exactly as it is today, with no prompt to link or join. Linking stays in the bag and the account.</li>
+    <li>A linked shopper with no points yet still sees Amber, with what they'll earn on this order and nothing to redeem.</li>
+    <li>Redeem All and Change Amount open the same modal as the bag: the green member card, the 100 / 250 / 500 / 700 presets with an Other field, Redeem all available points, and Unlink Amber. Unlinking removes the Amber area from checkout for the rest of the order.</li>
+    <li>If Amber can't be reached, the Amber area says so and offers Try Again. Place Order is never blocked.</li>
+  </ul>
+  <p class="fine">Names, emails, balances and prices are sample data, at 100 points to AED 1.</p>
+</div>
+<script>
+{
+const AMBSRC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAVCAYAAAAjODzXAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAZ9JREFUeAHtljFuwkAQRcckBRWYA4DSA1J6OAFcAGhSwglAEU0qCqqUnABOACewfQG7D3KXzj6B47fSWk5kY5QosaXwpdVqdr9n/sx41zZM03wyDONVREwpB+coil6MVqv1FhsPUi6CWgVEALMmFcH/EjIcDqXZbMqPhXQ6nW/tpYOHYSi/JoRA/X4/97nZbFZYCY37IgIi8oKRpeu6qvRZCIJA7VmWJUXgHokuEcbjsRyPx8w9smX4vp+5TwIIvQaFQv4KF1uTzmixWMjhcFDtoF26UsysMWgBNlXCbjQacjqdEg6Ak1XB3JeV3i6Xy8TGOWK0wF6vp5wz7/d7ib8Xap+Zd4M1RMDpdrvKRvhms8mMlyuEAFoQsG1bptNpIgro6sAZDAaKo4VSBc2BD2c+n8tut7teCM55YL1ef6oKrUFM+hRQZuztdptwaSfZ6xbotjmOkyRYKAT12iGOsEejkUwmEyVO35L0H8HtdlutMTzPUzbBsFerlZr18UcgvrJQmVNz+/p+BUICKR/nu3q9/h7/sz5Kef+sQXz3PH8AsSC+3BfM+mEAAAAASUVORK5CYII=';
+const AMB = `<img class="amb" src="${AMBSRC}" alt="Amber">`;
+const CHK = '<svg class="chk" viewBox="0 0 24 24" aria-label="Linked"><circle cx="12" cy="12" r="12" fill="#3c7a52"/><path d="M7 12.4l3.2 3.1L17 8.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RATE = 100, TOTAL = 4750, BAL = 12500;
+const aed = n => 'AED ' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const pts = n => n.toLocaleString('en-US');
+const STATES = [['linked','Linked'],['applied','Points applied'],['zero','No points'],['hidden','Not linked']];
+const OPTS = [
+  {k:'A', t:'Option 1', n:'Its own section, above Payment Method',
+   d:'The bag\'s closed Amber card, as its own section between Packaging and Payment Method. Tap the card for the full sheet. Shoppers who are not linked never see it.',
+   pros:['Same card and wording as the bag, so nothing new to learn','Clearly separate from how the rest is paid','Room for every state, including errors'],
+   cons:['Adds another section to an already long page','Many shoppers scroll past it straight to the payment list and Place Order']},
+  {k:'C', t:'Option 2', n:'Slim strip above Place Order',
+   d:'A green Amber strip pinned just above the order summary bar, which stays as it is today. It is always in view at the moment of paying, and opens the bag\'s sheet.',
+   pros:['Always visible, whatever the scroll position','Sits right above the total it changes, without altering the order summary bar','Lightest touch on the existing page'],
+   cons:['Takes permanent space in the sticky footer on small phones','One line of copy limits what each state can say, such as errors','Easy to read as a promotion banner and ignore']}
+];
+const P = OPTS.map(() => ({st:'linked', applied:0, bal:BAL, sheet:null, pick:BAL, code:'', err:'', email:'', joined:false, fresh:false, top:null}));
+const linked = s => s.st === 'linked' || s.st === 'applied';
+const who = () => ['Jordan Lee','jordan.lee@email.com'];
+const maxPts = s => Math.min(s.bal, TOTAL * RATE);
+const L = (a, t, x='') => `<button type="button" class="lnk" data-a="${a}" ${x}>${t}</button>`;
+const ONCE = s => s.guest ? `<div class="once"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 7v4.2M8 4.6v.1"/></svg>Verified for this purchase only</div>` : '';
+const earn = 'Earn <b>XX,XXX</b> points on this purchase.';
+
+/* Option A: bag closed card */
+const cardA = s => {
+  const W = (body, o={}) => `<div class="cc" role="button" tabindex="0" data-a="${o.open||'sheetAmt'}"><div class="hd">${AMB}<span class="tt">Amber Rewards ${o.tick?CHK:''}</span>${o.right||'<span class="pl" aria-hidden="true">+</span>'}</div><div class="bd">${body}</div></div>`;
+  if (s.st === 'applied') return W(`<div class="sx"><b>${pts(s.applied)}</b> points (<b>${aed(s.applied/RATE)}</b>) applied to this purchase</div>${ONCE(s)}${L('sheetAmt','Change Amount')}`, {tick:1, right:L('remove','Remove','style="margin:0"')});
+  if (s.st === 'linked') return s.joined ? W(`<div class="sx">No points to use yet. ${earn}</div>`, {tick:1, open:'none', right:' '}) : W(`<div class="sx"><b>${pts(maxPts(s))}</b> points (<b>${aed(maxPts(s)/RATE)}</b>) available</div>${ONCE(s)}${L('all','Redeem All')}`, {tick:1});
+  return '';
+};
+/* Option B: row in payment list */
+const rowB = s => {
+  if (!linked(s)) return '';
+  let lead, label = 'Amber points', sub, extra = '';
+  if (!s.joined) {
+    const on = s.st === 'applied';
+    lead = `<button type="button" class="cb" role="checkbox" aria-checked="${on}" aria-label="Use Amber points" data-a="${on?'remove':'all'}"></button>`;
+    sub = on ? `<b>${pts(s.applied)}</b> points applied (−${aed(s.applied/RATE)})` : `<b>${pts(maxPts(s))}</b> points (<b>${aed(maxPts(s)/RATE)}</b>) available`;
+    if (on) extra = `<div class="okb"><b>−${aed(s.applied/RATE)}</b> paid with points. Choose a method below for the remaining <b>${aed(TOTAL - s.applied/RATE)}</b>.<br>${L('sheetAmt','Change Amount','style="font-size:13px;margin-top:4px"')}</div>`;
+  } else {
+    lead = `<span style="width:20px;flex:none"></span>`;
+    sub = 'No points to use yet. ' + earn;
+    label = `Amber Rewards ${CHK}`;
+  }
+  return `<div class="grp">Can be combined with any method below</div><div class="pr" style="border-bottom:0;align-items:flex-start">${lead}${AMB}<div style="flex:1"><div style="display:flex;gap:6px;align-items:center;font-weight:500">${label}</div><div style="font-size:13px;color:#333;margin-top:2px">${sub}</div></div></div>${extra}<div style="border-bottom:1px solid #e2e2e2"></div>`;
+};
+/* Option C: strip above Place Order */
+const stripC = s => {
+  let tx, act = '';
+  const LS = (a, t) => L(a, t, 'style="font-size:14px;margin-top:2px;min-height:24px"');
+  if (s.st === 'applied') return `<div class="strip ap">${AMB}<span class="st"><span style="display:flex;align-items:center;gap:6px"><span><b>${pts(s.applied)}</b> points (<b>${aed(s.applied/RATE)}</b>) applied</span>${CHK}</span>${ONCE(s)}<span class="acts">${LS('sheetAmt','Change Amount')}<span class="sep" aria-hidden="true"></span>${L('remove','Remove','style="font-size:14px;margin-top:2px;min-height:24px;font-weight:500;color:#5c5c5c;text-decoration-color:#9a9a9a"')}</span></span></div>`;
+  else if (s.st === 'linked') { tx = s.joined ? `No points to use yet. Earn <b>XX,XXX</b> points on this purchase.` : `<b>${pts(maxPts(s))}</b> points (<b>${aed(maxPts(s)/RATE)}</b>) available${ONCE(s)}${LS('all','Redeem All')}`; act = s.joined ? CHK : ''; }
+  else return '';
+  return `<div class="strip">${AMB}<span class="st">${tx}</span>${act}</div>`;
+};
+
+const LOGOS = [
+  ['', `<span class="lgs"><span class="lg" style="background:#1a1f71;color:#fff;border-color:#1a1f71">VISA</span><span class="lg"><svg width="26" height="16" viewBox="0 0 26 16"><circle cx="9" cy="8" r="7" fill="#eb001b"/><circle cx="17" cy="8" r="7" fill="#f79e1b" fill-opacity=".9"/></svg></span><span class="lg" style="background:#2e77bc;color:#fff;border-color:#2e77bc;font-size:7px">AMEX</span><span class="lg" style="color:#259bd6">mada</span></span>`],
+  ['Apple Pay', '<span class="lg" style="font-size:10px">Pay</span>'],
+  ['KNet', '<span class="lg" style="background:#00539f;color:#ffd200;border-color:#00539f">K</span>'],
+  ['PayPal', '<span class="lg" style="color:#003087;font-size:14px;font-style:italic">P</span>'],
+  ['Pay later with Tabby', '<span class="lg" style="background:#3bff9d;border-color:#3bff9d">tabby</span>', 1],
+  ['Pay later with Tamara', '<span class="lg" style="background:linear-gradient(90deg,#f8c7a8,#d9b9f2);border-color:#e9c9e9;font-size:8px">tamara</span>', 1]
+];
+const payList = s => LOGOS.map(([n, lg, later]) => `<div class="pr"${later?' style="flex-wrap:wrap;border-bottom:0;padding-bottom:6px"':''}><span class="rd${later?' dis':''}"></span>${lg}<span>${n}</span></div>${later?`<div class="pr sub" style="padding-top:0">Valid for orders between AED X,XXX - AED XX,XXX.</div>`:''}`).join('');
+
+const CH = [100, 250, 500, 700];
+const shVal = s => !s.sh ? 0 : s.sh.all ? maxPts(s) : s.sh.sel || (+s.sh.custom || 0);
+const sheetHTML = s => {
+  if (!s.sh) return '';
+  const top = `<button type="button" class="grab" data-a="close" aria-label="Close"></button><div class="sh-t">Amber Rewards</div>
+  <div class="mcard"><div class="nm">${s.guest?'Sam Rivera':'Jordan Lee'}</div><div class="em">${s.guest?'sam@email.com':'jordan.lee@email.com'}</div><div class="logo">AMBER</div>
+  <div class="mrow"><div><small>AMBER POINTS</small><b>${pts(s.bal)} | ${aed(s.bal/RATE)}</b></div><div><small>ARISE</small><b>128 481 999</b></div><span class="dots" aria-hidden="true">...</span></div></div>${s.guest?`<div style="margin:10px 12px 0">${ONCE(s)}</div>`:''}`;
+  let b;
+  if (s.sh.confirm) b = top+`<div class="sh-b"><h5>Unlink Amber?</h5><div class="b">${s.guest?'Your Amber account will be unlinked from this order. Any points applied will come off.':'Your Amber account will be unlinked from Bloomingdale\'s. Any points applied will come off this order.'}</div><div class="okrow" style="margin-top:20px"><button type="button" class="btn out" data-a="shBack">Cancel</button><button type="button" class="btn" data-a="shUnlinkGo">Unlink</button></div></div>`;
+  else {
+    const v = shVal(s), over = v > maxPts(s);
+    b = top+`<div class="sh-b"><h5>Select or enter points to redeem</h5>
+    <div class="chipr">${CH.map(c=>`<button type="button" data-a="chip" data-v="${c}" aria-pressed="${!s.sh.all&&s.sh.sel===c}" ${s.sh.all?'disabled':''}>${c}</button>`).join('')}<input class="shc${over?' bad':''}" inputmode="numeric" aria-label="Other amount" placeholder="Other" value="${s.sh.all?pts(maxPts(s)):s.sh.custom?pts(+s.sh.custom):''}" ${s.sh.all?'disabled':''}></div>
+    <div class="shint">${over?`<span style="color:#b3261e">You have ${pts(maxPts(s))} points available.</span>`:v?`${pts(v)} points = ${aed(v/RATE)}`:''}</div>
+    <label class="cbl"><input type="checkbox" class="shall" ${s.sh.all?'checked':''}>Redeem all available points</label>
+    <button type="button" class="btn full" data-a="redeem" ${!v||over?'disabled':''}>Redeem</button>
+    <div class="ulk">${L('shUnlink','Unlink Amber','style="font-size:16px;font-weight:600"')}</div></div>`;
+  }
+  return `<button type="button" class="scrim" data-a="close" aria-label="Close"></button><div class="sheet" role="dialog" aria-label="Amber Rewards">${b}</div>`;
+};
+
+const screen = (o, s) => {
+  const off = s.st === 'applied' ? s.applied/RATE : 0;
+  const nm = s.guest ? 'Sam Rivera' : 'Jordan Lee';
+  return `<div class="sb"><span>9:41</span><i></i><span>●●● ▮</span></div>
+  <div class="ah"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Checkout</b><svg viewBox="0 0 24 24"><path d="M5 8h14v12H5zM9 8V6a3 3 0 016 0v2"/></svg></div>
+  <div class="stp"><span class="dn"><em>✓</em>Shipping</span><span class="on"><em>2</em>Payment</span><span><em>3</em>Complete</span></div>
+  <div class="scr" id="scr${s.i}">
+    <div class="sec"><h4>Delivery Address</h4><div class="tx">${nm}<br>+971 529232895<br>Address, Area, Building, Emirate, Country</div><button type="button" class="ul">Change</button></div>
+    <div class="sec"><h4>Shipping Method</h4><div class="shipc"><div><span>SHIPMENT 1 OF 1</span><span>Shipping from UAE</span></div><div><div style="display:flex;justify-content:space-between;font-weight:600"><span>Express Delivery</span><span>AED XX</span></div>2 Hours<br>Delivery Date: 20 June 2025</div></div></div>
+    <div class="sec"><h4>Packaging and Gifting</h4><div class="tx">Your order will be packed in Signature Packaging, along with a printed gift card with your message.</div><div class="info">ⓘ <span>Some items may not be eligible for signature packaging due to certain limitations.</span></div></div>
+    ${o.k==='A'&&linked(s)?`<div class="sec" style="padding-top:26px">${cardA(s)}</div>`:''}
+    <div class="sec" id="anc${s.i}" style="padding-top:26px"><h4>Payment Method</h4><div class="pm">${o.k==='B'?rowB(s):''}${payList(s)}</div></div>
+  </div>
+  ${o.k==='C'?stripC(s):''}<div class="foot"><div class="po">Place Order</div>
+    <div class="tot"><div><span class="tl">Total: <b class="${s.fresh?'new':''}">${aed(TOTAL-off)}</b></span><small>Includes all taxes and/or duties</small></div><div class="thm"><i class="d"></i><i class="m">+1</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></div></div>
+  </div>${sheetHTML(s)}`;
+};
+
+const grid = document.getElementById('grid');
+grid.innerHTML = OPTS.map((o, i) => `<div class="col"><h2>${o.t}<small>${o.n}</small></h2>
+  <div class="seg" role="group" aria-label="${o.t} shopper state">${STATES.map(([k, t]) => `<button type="button" data-st="${k}" data-i="${i}">${t}</button>`).join('')}</div>
+  <div class="phone" id="ph${i}"></div>
+  <div class="tr"><div><h3>Works well</h3><ul>${o.pros.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Watch out for</h3><ul>${o.cons.map(x => `<li>${x}</li>`).join('')}</ul></div><p class="od">${o.d}</p></div></div>`).join('');
+
+const render = (i, jump) => {
+  const s = P[i]; s.i = i;
+  const ph = document.getElementById('ph' + i), old = document.getElementById('scr' + i);
+  const top = old ? old.scrollTop : 0;
+  ph.innerHTML = screen(OPTS[i], s);
+  const sc = document.getElementById('scr' + i);
+  if (jump) { const a = document.getElementById('anc' + i); sc.scrollTop = a.offsetTop - sc.offsetTop - (OPTS[i].k==='A'&&linked(s)?230:70); } else sc.scrollTop = top;
+  s.fresh = false;
+  grid.querySelectorAll(`.seg button[data-i="${i}"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.st === s.view));
+  };
+const setState = (i, st) => {
+  const zero = st === 'zero', guest = st === 'guest';
+  Object.assign(P[i], {view:st, guest, st: zero || guest ? 'linked' : st, sh:null, unlinked:false, joined:zero, bal: zero ? 0 : BAL, applied: st === 'applied' ? BAL : 0, pick:BAL});
+  render(i, true);
+};
+const ACT = {
+  all: s => { s.applied = maxPts(s); s.st = 'applied'; s.fresh = true; },
+  remove: s => { s.applied = 0; s.st = 'linked'; s.sh = null; },
+  sheetAmt: s => { if (linked(s) && !s.joined) { const a = s.applied, m = maxPts(s); s.sh = {sel: CH.includes(a)?a:null, custom: !a||CH.includes(a)||a===m?'':String(a), all: a>0&&a===m, confirm:false}; } },
+  chip: (s, b) => { s.sh.sel = +b.dataset.v; s.sh.custom = ''; },
+  redeem: s => { const v = shVal(s); if (!v || v > maxPts(s)) return; s.applied = v; s.st = 'applied'; s.sh = null; s.fresh = true; },
+  shUnlink: s => { s.sh.confirm = true; },
+  shBack: s => { s.sh.confirm = false; },
+  shUnlinkGo: s => { s.sh = null; s.applied = 0; s.st = 'hidden'; s.unlinked = true; },
+  close: s => { s.sh = null; },
+  none: () => {}
+};
+grid.addEventListener('click', e => {
+  const sb = e.target.closest('.seg button');
+  if (sb) return setState(+sb.dataset.i, sb.dataset.st);
+  const t = e.target.closest('[data-a]'), ph = e.target.closest('.phone');
+  if (!t || !ph || t.disabled) return;
+  e.stopPropagation();
+  const i = +ph.id.slice(2);
+  ACT[t.dataset.a]?.(P[i], t, ph); render(i);
+});
+grid.addEventListener('change', e => {
+  if (!e.target.matches('.shall')) return;
+  const i = +e.target.closest('.phone').id.slice(2), s = P[i];
+  s.sh.all = e.target.checked; if (s.sh.all) { s.sh.sel = null; s.sh.custom = ''; }
+  render(i);
+});
+grid.addEventListener('input', e => {
+  if (!e.target.matches('.shc')) return;
+  const ph = e.target.closest('.phone'), s = P[+ph.id.slice(2)];
+  const v = e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,9);
+  e.target.value = v ? pts(+v) : ''; s.sh.custom = v; s.sh.sel = null;
+  ph.querySelectorAll('[data-a=chip]').forEach(c => c.setAttribute('aria-pressed','false'));
+  const n = +v||0, over = n > maxPts(s);
+  e.target.classList.toggle('bad', over);
+  ph.querySelector('.shint').innerHTML = over ? `<span style="color:#b3261e">You have ${pts(maxPts(s))} points available.</span>` : n ? `${pts(n)} points = ${aed(n/RATE)}` : '';
+  ph.querySelector('[data-a=redeem]').disabled = !n || over;
+});
+grid.addEventListener('keydown', e => {
+  const ph = e.target.closest('.phone'); if (!ph) return;
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.cc')) { e.preventDefault(); e.target.click(); }
+    if (e.key === 'Escape') { const i = +ph.id.slice(2); if (P[i].sh) { P[i].sh = null; render(i); } }
+});
+OPTS.forEach((_, i) => setState(i, 'linked'));
+}
+</script>
+</body>
+</html>
