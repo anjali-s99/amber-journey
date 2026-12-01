@@ -16,3 +16,15 @@ In the signed-in, not-linked scenario, the closed card offers a Link Account act
 Amber only shows in checkout for logged-in shoppers with a linked Amber account. There's no linking or joining in checkout. Each phone switches between Linked, Points applied, No points and Not linked, and uses the bag's redeem modal.
 
 Open either file in a browser, or view them on GitHub Pages.
+
+## Beauty Concierge
+
+`beauty-concierge/index.html` is the clickable app prototype of the Beauty Concierge hub. Open it in a browser and tap through the phone, or jump to a screen from the list beside it.
+
+- **Teaser:** hero banner, tool tiles (Fragrance Finder, Routine Builder, Shopping Assistant) and a Services & Events entry.
+- **Fragrance Finder:** chat-style search by notes, occasion, mood or a scent you love, ending in the recommended items carousel.
+- **Routine Builder:** a five-step quiz (skin type, concerns, eye area, pregnancy, size and strength) that builds a morning and night routine.
+- **Shopping Assistant:** search-style questions with an answer card, products and follow-ups.
+- **Services & Events:** category tabs, service cards, store → date → time booking and an FAQ.
+
+Tap markers can be switched off beside the phone. Brand names, product images and prices are placeholders.
