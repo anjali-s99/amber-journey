@@ -33,8 +33,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 .note{margin-top:18px;font-size:12px;color:var(--muted)}
 .stage{flex:none;display:flex;justify-content:center}
 .phone{background:#0E0E10;padding:12px;border-radius:52px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.2)}
-.screen{width:390px;height:844px;border-radius:40px;overflow:hidden;background:#fff;position:relative;transform-origin:top left}
+.screen{color-scheme:light;color:#111;width:390px;height:844px;border-radius:40px;overflow:hidden;background:#fff;position:relative;transform-origin:top left}
 .fit{overflow:hidden;border-radius:40px}
+.screen input{background:#fff;color:#111;caret-color:#111;-webkit-appearance:none;appearance:none;border-radius:0}
+.screen input::placeholder{color:#6B6B6B;opacity:1}
+.screen input:focus-visible{outline:none}
 @media(max-width:760px){.wrap{flex-direction:column;gap:20px;padding-top:20px}.side{width:100%;max-width:420px}.nav{flex-direction:row;overflow-x:auto;border-top:0;gap:6px}.nav button{flex:none;border:1px solid var(--line);padding:0 12px;min-height:40px}.nav button span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -205,7 +208,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 </div>
 <div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 14px; border: 1px solid #BDBDBD">
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Message the concierge</label>
-<input id="q" type="text" value="{{ draft }}" onChange="{{ onType }}" placeholder="Search for your perfect match…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111">
+<input id="q" type="text" enterkeyhint="search" value="{{ draft }}" onChange="{{ onType }}" onKeyDown="{{ onKey }}" placeholder="Search for your perfect match…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111">
 <button type="button" onClick="{{ send }}" aria-label="Send" style="width: 40px; height: 40px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; {{ sendStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </div>
 <div style="margin-top: 8px; font-size: 11px; color: #6B6B6B; line-height: 1.5">By using the Fragrance Finder, you accept our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy &amp; Cookie Policy</a></div>
@@ -321,12 +324,12 @@ button,input{font-family:inherit}button{cursor:pointer}
 <div style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 6px 0 14px; border: 2px solid #111">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>
 <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Ask a beauty question</label>
-<input id="ask" type="text" value="{{ draft }}" onChange="{{ onType }}" placeholder="Ask any beauty question…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111; min-width: 0">
+<input id="ask" type="text" enterkeyhint="search" value="{{ draft }}" onChange="{{ onType }}" onKeyDown="{{ onKey }}" placeholder="Ask any beauty question…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111; min-width: 0">
 <button type="button" onClick="{{ send }}" style="height: 40px; padding: 0 14px; border: 0; background: #111; color: #fff; font-size: 13px; font-weight: 600">Ask</button>
 </div>
 </div>
 
-<main style="flex: 1; overflow-y: auto">
+<main ref="{{ mainRef }}" style="flex: 1; overflow-y: auto; position: relative">
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section style="padding: 22px 16px 8px">
 <h1 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Ask us anything about beauty</h1>
@@ -351,20 +354,24 @@ button,input{font-family:inherit}button{cursor:pointer}
 <sc-if value="{{ isAnswer }}" hint-placeholder-val="{{ false }}">
 <section style="padding: 18px 16px 0">
 <button type="button" onClick="{{ home }}" style="height: 36px; padding: 0; border: 0; background: transparent; color: #444; font-size: 13px; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>New question</button>
-<h1 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.25">{{ query }}</h1>
 </section>
-<section style="margin: 16px 16px 0; padding: 16px; background: #F5F5F5">
+<sc-for list="{{ thread }}" as="t" hint-placeholder-count="1">
+<div data-entry="{{ t.n }}" style="{{ t.divider }}">
+<section style="padding: 10px 16px 0">
+<h1 style="margin: 0; font-size: {{ t.size }}; font-weight: 700; line-height: 1.25">{{ t.query }}</h1>
+</section>
+<section style="margin: 14px 16px 0; padding: 16px; background: #F5F5F5">
 <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>Concierge answer</div>
-<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">{{ answer }}</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">{{ t.answer }}</p>
 <div style="margin-top: 12px; font-size: 13px; font-weight: 700">Look for</div>
 <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{ lookFor }}" as="l" hint-placeholder-count="3"><span style="padding: 6px 10px; background: #fff; border: 1px solid #D0D0D0; font-size: 12px">{{ l.label }}</span></sc-for>
+<sc-for list="{{ t.lookFor }}" as="l" hint-placeholder-count="3"><span style="padding: 6px 10px; background: #fff; border: 1px solid #D0D0D0; font-size: 12px">{{ l.label }}</span></sc-for>
 </div>
 </section>
 <section style="padding: 22px 16px 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Shop the answer</h2><span style="font-size: 13px; color: #6B6B6B">{{ count }} picks</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Shop the answer</h2><span style="font-size: 13px; color: #6B6B6B">{{ t.count }} picks</span></div>
 <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px">
-<sc-for list="{{ items }}" as="p" hint-placeholder-count="4">
+<sc-for list="{{ t.items }}" as="p" hint-placeholder-count="4">
 <div style="display: flex; flex-direction: column">
 <div style="height: 168px; background: #F5F5F5; position: relative; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #777">[PRODUCT IMAGE]<span style="position: absolute; top: 8px; left: 8px; padding: 4px 6px; background: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase">{{ p.tag }}</span></div>
 <div style="margin-top: 8px; font-size: 13px; font-weight: 600">[BRAND]</div>
@@ -375,6 +382,9 @@ button,input{font-family:inherit}button{cursor:pointer}
 </sc-for>
 </div>
 </section>
+</div>
+</sc-for>
+<sc-if value="{{ hasFollowups }}" hint-placeholder-val="{{ true }}">
 <section style="padding: 16px 16px 24px">
 <h2 style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Ask a follow-up</h2>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -383,6 +393,8 @@ button,input{font-family:inherit}button{cursor:pointer}
 </sc-for>
 </div>
 </section>
+</sc-if>
+<div style="height: 24px"></div>
 </sc-if>
 </main>
 <div style="padding: 8px 16px 14px; font-size: 11px; color: #6B6B6B; line-height: 1.5; border-top: 1px solid #EEEEEE">Answers are suggestions, not medical advice. <a href="#">Terms &amp; Conditions</a> · <a href="#">Privacy &amp; Cookie Policy</a></div>
@@ -540,7 +552,7 @@ SCREENS["ModFragrance"] = (function () {
 
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { answers: [], liked: {}, bag: {}, draft: '', tab: 'am', routineIn: false, slide: 0, rate: null }; this.setMain = (el) => { this.mainEl = el; }; }
-  componentDidUpdate(pp, ps) { if (ps.answers.length !== this.state.answers.length && this.mainEl) { const el = this.mainEl; setTimeout(() => { el.scrollTop = el.scrollHeight; }, 30); } }
+  componentDidUpdate(pp, ps) { if ((ps.answers.length !== this.state.answers.length || ps.typed !== this.state.typed) && this.mainEl) { const el = this.mainEl; setTimeout(() => { el.scrollTop = el.scrollHeight; }, 30); } }
   config() {
     const note = (a) => (a[1] || '').toLowerCase();
     const picks = {
@@ -558,21 +570,29 @@ class Component extends DCLogic {
       ],
       result: (a) => a[0] === 'Search by notes' ? 'Here is a curated edit for ' + note(a) + ' fragrances, balancing signature scents with new discoveries. Highly suited to autumn and winter.' : a[0] === 'By occasion' ? 'Here’s an edit for ' + note(a) + ', from easy-to-wear favourites to something more daring.' : a[0] === 'By mood' ? 'Here are scents to help you feel ' + note(a) + ', mixing signatures with new discoveries.' : 'Here are scents with a similar character to ' + a[1] + ', so you can find your next favourite.',
       items: (a) => picks[a[1]] || picks['Vanilla & gourmand'],
+      typedResult: (t) => 'Here’s a curated edit inspired by “' + t + '”, balancing signature scents with new discoveries.',
+      typedItems: (t) => {
+        const q = t.toLowerCase();
+        const rules = [[/vanilla|gourmand|sweet|tonka|caramel|chocolate|honey/, 'Vanilla & gourmand'], [/citrus|fresh|bergamot|lemon|orange|neroli|clean|aqua|summer|light/, 'Fresh & citrus'], [/flor|rose|jasmine|peony|flower|lily|iris|tuberose/, 'Floral'], [/wood|amber|oud|sandal|smok|musk|leather|cedar|spice|warm|winter/, 'Woody & amber']];
+        const hit = rules.find(([re]) => re.test(q));
+        return hit ? picks[hit[1]] : [picks['Vanilla & gourmand'][0], picks['Fresh & citrus'][0], picks['Floral'][0], picks['Woody & amber'][0]];
+      },
       startActions: ['Bestsellers', 'New arrivals', 'Gift sets'],
       actions: ['Show me more', 'About [FRAGRANCE]', 'Find similar', 'Start over']
     };
   }
   baseVals() {
     const s = this.state, set = (o) => this.setState(o), C = this.config();
-    const a = s.answers, n = a.length;
+    const typed = s.typed || null;
+    const a = typed ? ['typed', typed] : s.answers, n = a.length;
     const stepAt = (i) => { const st = C.steps[i]; return { q: typeof st.q === 'function' ? st.q(a) : st.q, opts: typeof st.opts === 'function' ? st.opts(a) : st.opts }; };
-    const asking = n < C.steps.length;
-    const answer = (v) => set({ answers: a.concat(v), draft: '' });
-    const reset = () => set({ answers: [], draft: '', routineIn: false, tab: 'am', slide: 0, rate: null });
+    const asking = !typed && n < C.steps.length;
+    const answer = (v) => set({ answers: s.answers.concat(v), typed: null, draft: '' });
+    const reset = () => set({ answers: [], typed: null, draft: '', routineIn: false, tab: 'am', slide: 0, rate: null });
     const on = 'background:#111;color:#fff', off = 'background:#fff;color:#111';
     const cur = asking ? stepAt(n) : null;
     const V = [[30,64,8,'#1E1E1E','#F7EFD9','#E9C98A'],[38,56,30,'#C9A45C','#FBF7F0','#F3D9B0'],[34,60,4,'#3A2A22','#F4E3D3','#C7865A'],[26,70,14,'#9A9A9A','#F2EEF6','#D9C2E8']];
-    const items = !asking && C.items ? C.items(a).map(([name, tag], i) => {
+    const items = !asking && C.items ? (typed ? C.typedItems(typed) : C.items(a)).map(([name, tag], i) => {
       const [bw, bh, br, cap, glass, liquid] = V[i % V.length], bx = 60 - bw, by = 146 - bh * 1.5, neckY = by - 10, capH = 22, capW = 26 + (i % 2) * 8;
       const art = { bodyX: bx, bodyY: by, bodyW: bw * 2, bodyH: bh * 1.5, bodyR: br, liqX: bx + 6, liqY: by + bh * 0.45, liqW: bw * 2 - 12, liqH: bh * 1.05 - 6, liqR: Math.max(br - 4, 2), neckY, capX: 60 - capW / 2, capY: neckY - capH, capW, capH, capR: i % 3 === 1 ? 11 : 2, cap, glass, liquid, labelY: by + bh * 0.75 - 9, shadow: bw + 6 };
       const k = a.join('|') + i, liked = !!s.liked[k], inBag = !!s.bag[k];
@@ -589,10 +609,10 @@ class Component extends DCLogic {
       isUp: s.rate === 'up', isDown: s.rate === 'down',
       rateUp: () => set({ rate: s.rate === 'up' ? null : 'up' }), rateDown: () => set({ rate: s.rate === 'down' ? null : 'down' }),
       upStyle: s.rate === 'up' ? 'background:#111;color:#fff' : 'background:#fff;color:#111', downStyle: s.rate === 'down' ? 'background:#111;color:#fff' : 'background:#fff;color:#111',
-      convo: a.map((v, i) => ({ q: stepAt(i).q, a: v })),
+      convo: typed ? [{ q: '', a: typed }] : a.map((v, i) => ({ q: stepAt(i).q, a: v })),
       asking, done: !asking, currentQ: cur ? cur.q : '',
       opts: cur ? cur.opts.map((l) => ({ label: l, pick: () => answer(l) })) : [],
-      resultText: asking ? '' : C.result(a), resultTitle: C.resultTitle || 'Recommended items',
+      resultText: asking ? '' : (typed ? C.typedResult(typed) : C.result(a)), resultTitle: C.resultTitle || 'Recommended items',
       isCarousel: !C.routine, isRoutine: !!C.routine, items, steps,
       amTab: s.tab === 'am' ? 'background:#111;color:#fff;border:1px solid #111' : 'background:#fff;color:#111;border:1px solid #BDBDBD',
       pmTab: s.tab === 'pm' ? 'background:#111;color:#fff;border:1px solid #111' : 'background:#fff;color:#111;border:1px solid #BDBDBD',
@@ -602,7 +622,8 @@ class Component extends DCLogic {
       actions: (asking && n === 0 ? C.startActions : C.actions).map((l) => ({ label: l, run: l === 'Start over' ? reset : () => {} })),
       hasLikes: true, likeCount, bagCount,
       draft: s.draft, onType: (e) => set({ draft: e.target.value }),
-      send: () => { const t = (s.draft || '').trim(); if (t && asking) answer(t); },
+      send: () => { const t = (s.draft || '').trim(); if (t) set({ typed: t, answers: [], draft: '' }); },
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); const t = (e.target.value || '').trim(); if (t) set({ typed: t, answers: [], draft: '' }); } },
       sendStyle: (s.draft || '').trim() ? 'background:#111' : 'background:#BDBDBD'
     };
   }
@@ -720,7 +741,16 @@ return Component;
 SCREENS["ModAssistant"] = (function () {
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { q: null, draft: '', bag: {} }; }
+  constructor(p) { super(p); this.state = { thread: [], draft: '', bag: {} }; this.setMain = (el) => { this.mainEl = el; }; }
+  componentDidUpdate(pp, ps) {
+    const now = this.state.thread.length, before = (ps.thread || []).length, el = this.mainEl;
+    if (!el || now === before) return;
+    setTimeout(() => {
+      if (now < before || now === 1) { el.scrollTop = 0; return; }
+      const all = el.querySelectorAll('[data-entry]'), last = all[all.length - 1];
+      if (last) el.scrollTo({ top: last.offsetTop - 8, behavior: 'smooth' });
+    }, 30);
+  }
   baseVals() {
     const s = this.state, set = (o) => this.setState(o);
     const KB = {
@@ -729,20 +759,50 @@ class Component extends DCLogic {
       'What helps very dry winter skin?': ['Dry, tight skin usually means a weakened barrier. Use a cream cleanser, add ceramides by day and a richer cream or sleeping mask at night.', ['Ceramides', 'Squalane', 'No foaming cleansers'], [['Ceramide recovery cream', 'Barrier'], ['Hydrating sleeping mask', 'Overnight'], ['Cream cleanser', 'Gentle'], ['Nourishing lip balm', 'Add-on']], ['Build me a full winter routine', 'Are face oils worth it?']],
       'Which mascara won’t smudge?': ['Tubing mascaras wrap lashes in tiny polymer tubes, so they don’t smudge and slip off with warm water. Waterproof formulas also hold, but need an oil remover.', ['Tubing formula', 'Waterproof', 'Lash primer'], [['Tubing mascara', 'Smudge-proof'], ['Waterproof volume mascara', 'Bestseller'], ['Lash primer', 'Pair with'], ['Bi-phase eye remover', 'Remover']], ['Best mascara for short lashes?', 'Show more eye makeup']]
     };
+    const FU = {
+      'How do I layer retinol with vitamin C?': ['Keep them apart: vitamin C in the morning under SPF, retinol at night. Using both at once can irritate, especially while your skin is adjusting.', ['Vitamin C by day', 'Retinol at night', 'Daily SPF'], [['Vitamin C brightening serum', 'Morning'], ['Daily SPF 50', 'Morning'], ['Encapsulated retinol serum', 'Night'], ['Barrier-calming cream', 'Night']]],
+      'Is retinol safe year-round?': ['Yes, as long as you wear SPF every day. In strong summer sun, some people drop to fewer nights a week to keep skin comfortable.', ['Daily SPF', 'Fewer nights in summer'], [['Daily SPF 50', 'Must-have'], ['SPF stick', 'Top-ups'], ['Soothing aloe gel', 'After sun']]],
+      'Book an in-store shade match': ['A beauty expert can match you in store in about 15 minutes, with complimentary samples to take home. You’ll find it under Services & Events.', ['Complimentary', 'About 15 minutes', 'Samples to try'], [['Shade-match sample set', 'Free'], ['Long-wear foundation', 'Full cover'], ['Serum skin tint', 'Sheer']]],
+      'Which finish suits oily skin?': ['Matte or soft-matte finishes control shine for longer. Pair them with an oil-free primer and a light dusting of powder on the T-zone.', ['Matte or soft-matte', 'Oil-free primer', 'T-zone powder'], [['Matte long-wear foundation', 'Oily skin'], ['Pore-blurring primer', 'Prep'], ['Translucent setting powder', 'Finish']]],
+      'Build me a full winter routine': ['Morning: cream cleanser, hydrating serum, rich moisturiser, SPF. Night: cleansing balm, a barrier serum, then a sleeping mask two or three nights a week.', ['Cream cleanser', 'Ceramides', 'Sleeping mask'], [['Cleansing balm', 'Night'], ['Hyaluronic serum', 'Morning'], ['Rich barrier cream', 'Morning'], ['Hydrating sleeping mask', 'Night']]],
+      'Are face oils worth it?': ['For dry skin, yes: a few drops pressed in after moisturiser seals in hydration. Oily or breakout-prone skin may prefer a lightweight squalane.', ['Squalane', 'After moisturiser', '2–3 drops'], [['Squalane face oil', 'Lightweight'], ['Nourishing facial oil', 'Dry skin'], ['Overnight oil balm', 'Treat']]],
+      'Best mascara for short lashes?': ['Look for a slim, curved brush that reaches the root, and a lengthening formula. Curl first, then wiggle the wand up from the base.', ['Slim brush', 'Lengthening', 'Curl first'], [['Lengthening mascara', 'Short lashes'], ['Heated lash curler', 'Tool'], ['Lash serum', 'Treat']]],
+      'Talk to a beauty expert': ['Our beauty experts can help one to one, in store or by live video, and sessions are complimentary. Book from Services & Events in the Beauty Concierge.', ['Complimentary', 'In store or video'], [['Skin analysis', 'Service'], ['Makeup application', 'Service']]],
+      'Show more eye makeup': ['Here are a few eye favourites to go with your mascara, from everyday liner to a soft shimmer for evenings.', ['Long-wear', 'Smudge-proof'], [['Gel eyeliner pencil', 'Bestseller'], ['Neutral eyeshadow palette', 'Everyday'], ['Shimmer eye stick', 'Evening'], ['Brow gel', 'Finish']]]
+    };
     const keys = Object.keys(KB);
-    const go = (q) => set({ q, draft: '' });
-    const cur = s.q ? (KB[s.q] || ['Here’s what I’d suggest based on your question. In the live app this answer and the picks come from the catalogue and your past orders.', ['Top rated', 'New in'], [['Top-rated pick', 'Bestseller'], ['New arrival', 'New'], ['Editor’s pick', 'Discovery'], ['Gift-ready set', 'Set']], ['Show more like this', 'Talk to a beauty expert']]) : null;
+    const go = (q) => set({ thread: [q], draft: '' });
+    const follow = (q) => set({ thread: s.thread.concat(q), draft: '' });
+    const match = (t) => {
+      const q = t.toLowerCase();
+      const rules = [[/retin|bakuchiol|sensitive|anti.?age|wrinkle/, keys[0]], [/foundation|shade|concealer|skin tint|undertone|coverage/, keys[1]], [/dry|winter|flak|tight|hydrat|moistur|barrier/, keys[2]], [/mascara|lash|smudge|eye ?liner/, keys[3]]];
+      const hit = rules.find(([re]) => re.test(q));
+      return hit ? hit[1] : t;
+    };
+    const ask = (t) => { const v = (t || '').trim(); if (v) go(match(v)); };
+    const fallback = (q) => ['Here’s what I’d suggest for “' + q + '”. These are popular picks to start with; ask a follow-up to narrow them down by skin type, finish or budget.', ['Top rated', 'New in'], [['Top-rated pick', 'Bestseller'], ['New arrival', 'New'], ['Editor’s pick', 'Discovery'], ['Gift-ready set', 'Set']], ['Talk to a beauty expert']];
+    const entry = (q) => KB[q] || FU[q] || fallback(q);
+    const asked = new Set(s.thread);
+    const pending = [];
+    for (let i = s.thread.length - 1; i >= 0; i--) for (const q of (entry(s.thread[i])[3] || [])) if (!asked.has(q) && !pending.includes(q)) pending.push(q);
+    if (s.thread.length && !asked.has('Talk to a beauty expert') && !pending.includes('Talk to a beauty expert')) pending.push('Talk to a beauty expert');
+    pending.splice(3);
     const bagCount = 3 + Object.keys(s.bag).filter((k) => s.bag[k]).length;
     return {
-      isHome: !s.q, isAnswer: !!s.q, query: s.q || '', home: () => set({ q: null }),
+      isHome: !s.thread.length, isAnswer: s.thread.length > 0, home: () => set({ thread: [] }), mainRef: this.setMain,
       popular: keys.map((q) => ({ q, go: () => go(q) })),
       topics: [['Skincare', keys[0]], ['Makeup', keys[1]], ['Seasonal skin', keys[2]], ['Eyes & lashes', keys[3]]].map(([label, q]) => ({ label, go: () => go(q) })),
-      answer: cur ? cur[0] : '', lookFor: cur ? cur[1].map((label) => ({ label })) : [],
-      items: cur ? cur[2].map(([name, tag], i) => { const k = s.q + i, inBag = !!s.bag[k]; return { name, tag, btn: inBag ? 'background:#111;color:#fff' : 'background:#fff;color:#111', btnLabel: inBag ? 'Added' : 'Add to bag', add: () => set({ bag: { ...s.bag, [k]: !inBag } }) }; }) : [],
-      count: cur ? cur[2].length : 0,
-      followups: cur ? cur[3].map((q) => ({ q, go: () => go(q) })) : [],
+      thread: s.thread.map((q, n) => {
+        const e = entry(q);
+        return { n, query: q, size: n === 0 ? '24px' : '20px', divider: n === 0 ? '' : 'margin-top: 12px; padding-top: 14px; border-top: 1px solid #E6E6E6',
+          answer: e[0], lookFor: e[1].map((label) => ({ label })), count: e[2].length,
+          items: e[2].map(([name, tag], i) => { const k = n + q + i, inBag = !!s.bag[k]; return { name, tag, btn: inBag ? 'background:#111;color:#fff' : 'background:#fff;color:#111', btnLabel: inBag ? 'Added' : 'Add to bag', add: () => set({ bag: { ...s.bag, [k]: !inBag } }) }; }) };
+      }),
+      followups: pending.map((q) => ({ q, go: () => follow(q) })),
+      hasFollowups: pending.length > 0,
       draft: s.draft, onType: (e) => set({ draft: e.target.value }),
-      send: () => { const t = (s.draft || '').trim(); if (t) go(t); },
+      send: () => ask(s.draft),
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(e.target.value); } },
       bagCount
     };
   }
@@ -865,7 +925,7 @@ function build(node, scope, out) {
       }
       if (name === 'ref') { if (m) v.ref = lookup(scope, m[1]); continue; }
       const val = m ? lookup(scope, m[1]) : interp(a.value, scope);
-      if (val == null || val === '') { if (!m) v.attrs[name] = ''; continue; }
+      if (val == null || val === '') { if (!m || name === 'value') v.attrs[name] = ''; continue; }
       v.attrs[name] = String(val);
     }
     if (tag === 'template') continue;
