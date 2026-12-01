@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Concierge prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, retail-clean; the prototype is the star
+   IDEA: a phone on a showroom plinth, with a screen index beside it
+   PICTURE: the live 390x844 prototype, scaled to fit
+   COLOUR and TYPE: warm greige ground, ink text, Inter throughout
+   LAYOUT: index column left, phone right; stacks under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#EFEBE6,#17161A);--ink:light-dark(#111111,#F2F0EC);--muted:light-dark(#5E5A55,#A9A49D);--line:light-dark(#D8D2CA,#34313A);--card:light-dark(#FFFFFF,#222027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{min-height:100%;display:flex;gap:40px;align-items:center;justify-content:center;padding:24px max(4vw,16px)}
+.side{width:280px;flex:none}
+.side h1{margin:0;font-size:32px;line-height:1.05;font-weight:700;text-wrap:balance}
+.side p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.nav{margin:22px 0 0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line);font-size:15px}
+.nav button span{width:22px;font-size:12px;color:var(--muted)}
+.nav button[aria-current=true]{font-weight:700}
+.nav button[aria-current=true] span{color:var(--ink)}
+.nav button:focus-visible,.tools button:focus-visible,.tools label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.tools{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools button{height:40px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.tools label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;min-height:40px}
+.tools input{width:18px;height:18px;accent-color:#111}
+.note{margin-top:18px;font-size:12px;color:var(--muted)}
+.stage{flex:none;display:flex;justify-content:center}
+.phone{background:#0E0E10;padding:12px;border-radius:52px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.2)}
+.screen{width:390px;height:844px;border-radius:40px;overflow:hidden;background:#fff;position:relative;transform-origin:top left}
+.fit{overflow:hidden;border-radius:40px}
+@media(max-width:760px){.wrap{flex-direction:column;gap:20px;padding-top:20px}.side{width:100%;max-width:420px}.nav{flex-direction:row;overflow-x:auto;border-top:0;gap:6px}.nav button{flex:none;border:1px solid var(--line);padding:0 12px;min-height:40px}.nav button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+@keyframes tapPulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+a{color:#111;text-decoration:none}a:hover{color:#444}
+button{font-family:inherit;cursor:pointer}
+a{color:#111}a:hover{color:#444}
+button,input{font-family:inherit}button{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+<h1>Beauty Concierge</h1>
+<p>Clickable app prototype: a teaser hub and four modules. Tap through it on the phone, or jump to a screen.</p>
+<nav class="nav" id="nav" aria-label="Screens"></nav>
+<div class="tools">
+<button type="button" id="restart">Restart all</button>
+<label><input type="checkbox" id="taps" checked> Tap markers</label>
+</div>
+<div class="note">Brand names, product images and prices are placeholders.</div>
+</aside>
+<div class="stage"><div class="phone"><div class="fit" id="fit"><div class="screen" id="screen"></div></div></div></div>
+</div>
+<template id="tpl-Teaser"><div onPointerDownCapture="{{ onTap }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: flex; align-items: center; gap: 2px; padding: 8px 8px; border-bottom: 1px solid #D9D9D9">
+<button type="button" aria-label="Menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M1 1h20M1 8h16M1 15h20"/></svg></button>
+<button type="button" aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5L22 22"/></svg></button>
+<div style="flex: 1; display: flex; justify-content: center"><img src="assets/logo.png" alt="Bloomingdale’s" style="display: block; height: 26px; width: auto"></div>
+<button type="button" aria-label="Favourites, 24 items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5a5 5 0 0110 2.6C22 14.4 12 20.5 12 20.5z"/></svg><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 3px; box-sizing: border-box; border-radius: 10px; background: #111; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff">24</span></button>
+<button type="button" aria-label="Bag, 3 items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7.5 7V5a3.5 3.5 0 017 0v2" fill="none" stroke="#C8A27A" stroke-width="1.6"/><rect x="2" y="7" width="18" height="16" rx="1.5" fill="#C8A27A"/><text x="11" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#111">3</text></svg></button>
+</header>
+
+<main style="flex: 1; overflow-y: auto">
+<section style="position: relative; height: 190px; background: #EFE5DF; overflow: hidden">
+<img src="assets/hero-advent.png" alt="Beauty advent calendar with skincare, fragrance and makeup" style="display: block; width: 390px; height: 190px; object-fit: cover; object-position: center">
+<span style="position: absolute; top: 16px; left: 16px; padding: 6px 10px; background: #111; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">New</span>
+</section>
+<section style="padding: 20px 16px 4px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.15">Beauty Concierge</h1>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #444">Your personal beauty expert, any time. Smart tools and real people to help you find exactly what suits you.</p>
+<a href="#tools" style="margin-top: 16px; display: flex; align-items: center; justify-content: center; height: 52px; background: #111; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Explore the tools</a>
+</section>
+
+<section id="tools" style="padding: 24px 16px">
+<h2 style="margin: 0 0 12px; font-size: 20px; font-weight: 700">How can we help?</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="ModFragrance.dc.html" style="min-height: 160px; padding: 16px; background: #F5F5F5; display: flex; flex-direction: column; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" aria-hidden="true"><path d="M10 3h4v3h-4z"/><rect x="6" y="6" width="12" height="15" rx="2"/><path d="M9 12h6"/></svg>
+<div style="margin-top: auto; font-size: 16px; font-weight: 700">Fragrance Finder</div>
+<div style="font-size: 13px; color: #555; line-height: 1.4">Search by notes, mood or a scent you love</div>
+</a>
+<a href="ModRoutine.dc.html" style="min-height: 160px; padding: 16px; background: #F5F5F5; display: flex; flex-direction: column; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+<div style="margin-top: auto; font-size: 16px; font-weight: 700">Routine Builder</div>
+<div style="font-size: 13px; color: #555; line-height: 1.4">Your skincare, morning and night</div>
+</a>
+<a href="ModAssistant.dc.html" style="grid-column: 1 / -1; min-height: 120px; padding: 16px; background: #F5F5F5; display: flex; flex-direction: column; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+<div style="margin-top: auto; font-size: 16px; font-weight: 700">Shopping Assistant</div>
+<div style="font-size: 13px; color: #555; line-height: 1.4">Ask anything, get picks in seconds</div>
+</a>
+</div>
+<a href="ModExpert.dc.html" style="margin-top: 10px; display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid #BDBDBD">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 700">Services &amp; Events</div><div style="font-size: 13px; color: #555; margin-top: 2px">Book facials, makeup and consultations in store</div></div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+<h2 style="margin: 28px 0 12px; font-size: 20px; font-weight: 700">Pick up where you left off</h2>
+<div style="display: flex; gap: 10px; overflow-x: auto">
+<a href="ModFragrance.dc.html" style="flex: none; width: 220px; padding: 14px; background: #F5F5F5"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Fragrance Finder</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Vanilla &amp; gourmand edit</div><div style="margin-top: 4px; font-size: 13px; color: #555">[N] recommended items</div></a>
+<a href="ModRoutine.dc.html" style="flex: none; width: 220px; padding: 14px; background: #F5F5F5"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Routine Builder</div><div style="margin-top: 6px; font-size: 15px; font-weight: 600">Start your routine</div><div style="margin-top: 4px; font-size: 13px; color: #555">Takes about a minute</div></a>
+</div>
+</section>
+</main>
+
+<div style="padding: 10px 16px 18px; border-top: 1px solid #E6E6E6">
+<a href="ModAssistant.dc.html" style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 14px; border: 1px solid #BDBDBD; color: #6B6B6B; font-size: 15px"><span style="flex: 1">Or just ask your beauty concierge…</span><span style="width: 40px; height: 40px; border-radius: 50%; background: #BDBDBD; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></a>
+</div>
+<sc-for list="{{ taps }}" as="t" hint-placeholder-count="0"><span aria-hidden="true" style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(17,17,17,0.22); border: 2px solid rgba(17,17,17,0.55); box-sizing: border-box; pointer-events: none; z-index: 50; animation: tapPulse 650ms ease-out forwards"></span></sc-for>
+</div></template>
+<template id="tpl-ModFragrance"><div onPointerDownCapture="{{ onTap }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: flex; align-items: center; gap: 2px; padding: 8px 8px; border-bottom: 1px solid #D9D9D9">
+<button type="button" aria-label="Menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M1 1h20M1 8h16M1 15h20"/></svg></button>
+<button type="button" aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5L22 22"/></svg></button>
+<div style="flex: 1; display: flex; justify-content: center"><img src="assets/logo.png" alt="Bloomingdale’s" style="display: block; height: 26px; width: auto"></div>
+<button type="button" aria-label="Favourites, {{ likeCount }} items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5a5 5 0 0110 2.6C22 14.4 12 20.5 12 20.5z"/></svg><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 3px; box-sizing: border-box; border-radius: 10px; background: #111; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff">{{ likeCount }}</span></button>
+<button type="button" aria-label="Bag, {{ bagCount }} items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7.5 7V5a3.5 3.5 0 017 0v2" fill="none" stroke="#C8A27A" stroke-width="1.6"/><rect x="2" y="7" width="18" height="16" rx="1.5" fill="#C8A27A"/><text x="11" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#111">{{ bagCount }}</text></svg></button>
+</header>
+<div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid #EEEEEE">
+<a href="Teaser.dc.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #444; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Beauty Concierge</a>
+<span style="font-size: 13px; color: #9A9A9A">/</span>
+<span style="font-size: 13px; font-weight: 600; padding-left: 4px">Fragrance Finder</span>
+</div>
+
+<main ref="{{ mainRef }}" style="flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ intro }}</p>
+<sc-for list="{{ convo }}" as="c" hint-placeholder-count="1">
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ c.q }}</p>
+<div style="align-self: flex-end; max-width: 80%; min-height: 48px; box-sizing: border-box; padding: 12px 22px; border-radius: 0; background: #EDEDED; font-size: 16px; display: flex; align-items: center">{{ c.a }}</div>
+</sc-for>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ currentQ }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{ o.pick }}" style="min-height: 48px; padding: 10px 20px; border: 1px solid #BDBDBD; border-radius: 0; background: #fff; color: #111; font-size: 15px">{{ o.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ resultText }}</p>
+<sc-if value="{{ isCarousel }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 10px 0 0; font-size: 24px; font-weight: 700">{{ resultTitle }}</h2>
+<div onScroll="{{ onSlide }}" style="flex: none; display: flex; gap: 11px; overflow-x: auto; overflow-y: hidden; margin: 0 -16px; padding: 0 16px; scrollbar-width: none">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="3">
+<div style="flex: none; width: 164px; display: flex; flex-direction: column">
+<div style="height: 232px; background: #F5F5F5; position: relative; display: flex; align-items: center; justify-content: center"><svg width="132" height="176" viewBox="0 0 120 160" role="img" aria-label="Placeholder fragrance bottle"><ellipse cx="60" cy="150" rx="{{ p.shadow }}" ry="5" fill="#E2E2E2"/><rect x="{{ p.capX }}" y="{{ p.capY }}" width="{{ p.capW }}" height="{{ p.capH }}" rx="{{ p.capR }}" fill="{{ p.cap }}"/><rect x="52" y="{{ p.neckY }}" width="16" height="10" fill="#CFC7B8"/><rect x="{{ p.bodyX }}" y="{{ p.bodyY }}" width="{{ p.bodyW }}" height="{{ p.bodyH }}" rx="{{ p.bodyR }}" fill="{{ p.glass }}" stroke="#D8D2C8" stroke-width="1.5"/><rect x="{{ p.liqX }}" y="{{ p.liqY }}" width="{{ p.liqW }}" height="{{ p.liqH }}" rx="{{ p.liqR }}" fill="{{ p.liquid }}"/><rect x="44" y="{{ p.labelY }}" width="32" height="18" fill="#FFFFFF" opacity="0.85"/></svg><button type="button" onClick="{{ p.like }}" aria-label="Save to favourites" style="position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="20" viewBox="0 0 24 22" fill="{{ p.heart }}" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5a5 5 0 0110 2.6C22 14.4 12 20.5 12 20.5z"/></svg></button></div>
+<button type="button" onClick="{{ p.add }}" style="margin-top: 16px; height: 32px; border: 1px solid #111; font-size: 13px; {{ p.btn }}">{{ p.btnLabel }}</button>
+<div style="padding: 0 12px">
+<div style="margin-top: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.02em">[BRAND]</div>
+<div style="margin-top: 2px; font-size: 14px; line-height: 1.4">{{ p.name }}</div>
+<sc-if value="{{ p.gift }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B6B6B">Gift with purchase</div></sc-if>
+<div style="margin-top: 6px; font-size: 14px; font-weight: 700">AED [PRICE]</div>
+<sc-if value="{{ p.low }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; font-size: 12px; font-weight: 600; color: #B3261E">Only 1 left</div></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="flex: none; align-self: center; width: 160px; height: 3px; background: #E6E6E6; margin-top: 6px"><div style="height: 3px; width: 54px; background: #8A8A8A; {{ thumbPos }}"></div></div>
+<div style="flex: none; display: flex; gap: 10px; margin-top: 2px">
+<button type="button" onClick="{{ rateUp }}" aria-label="Helpful" aria-pressed="{{ isUp }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #111; display: flex; align-items: center; justify-content: center; {{ upStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 10v10H3V10zM7 10l4-7c1.5 0 2.5 1 2.2 2.5L12.5 9H19a2 2 0 012 2.3l-1.2 7A2 2 0 0117.8 20H7"/></svg></button>
+<button type="button" onClick="{{ rateDown }}" aria-label="Not helpful" aria-pressed="{{ isDown }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #111; display: flex; align-items: center; justify-content: center; {{ downStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 14V4H3v10zM7 14l4 7c1.5 0 2.5-1 2.2-2.5L12.5 15H19a2 2 0 002-2.3l-1.2-7A2 2 0 0017.8 4H7"/></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ isRoutine }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" onClick="{{ showAm }}" style="height: 44px; border-radius: 0; font-size: 14px; font-weight: 600; {{ amTab }}">Morning</button>
+<button type="button" onClick="{{ showPm }}" style="height: 44px; border-radius: 0; font-size: 14px; font-weight: 600; {{ pmTab }}">Night</button>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEEEEE">
+<div style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: #111; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ s.n }}</div>
+<div style="width: 68px; height: 80px; flex: none; background: #F5F5F5; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #777; text-align: center">[IMAGE]</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6B6B">{{ s.step }}</div>
+<div style="font-size: 13px; font-weight: 600">[BRAND]</div>
+<div style="font-size: 13px; color: #444">{{ s.name }}</div>
+<div style="font-size: 12px; color: #6B6B6B">{{ s.why }}</div>
+<div style="font-size: 13px; margin-top: 2px">[PRICE]</div>
+</div>
+</div>
+</sc-for>
+</div>
+<button type="button" onClick="{{ addRoutine }}" style="height: 52px; border: 1px solid #111; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; {{ routineBtn }}">{{ routineLabel }}</button>
+</sc-if>
+</sc-if>
+</main>
+
+<div style="padding: 10px 16px 18px">
+<div style="display: flex; gap: 8px; overflow-x: auto; margin-bottom: 10px">
+<sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+<button type="button" onClick="{{ a.run }}" style="flex: none; height: 44px; padding: 0 18px; border: 0; background: #EDEDED; color: #111; font-size: 14px">{{ a.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 14px; border: 1px solid #BDBDBD">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Message the concierge</label>
+<input id="q" type="text" value="{{ draft }}" onChange="{{ onType }}" placeholder="Search for your perfect match…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111">
+<button type="button" onClick="{{ send }}" aria-label="Send" style="width: 40px; height: 40px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; {{ sendStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+<div style="margin-top: 8px; font-size: 11px; color: #6B6B6B; line-height: 1.5">By using the Fragrance Finder, you accept our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy &amp; Cookie Policy</a></div>
+</div>
+<sc-for list="{{ taps }}" as="t" hint-placeholder-count="0"><span aria-hidden="true" style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(17,17,17,0.22); border: 2px solid rgba(17,17,17,0.55); box-sizing: border-box; pointer-events: none; z-index: 50; animation: tapPulse 650ms ease-out forwards"></span></sc-for>
+</div></template>
+<template id="tpl-ModRoutine"><div onPointerDownCapture="{{ onTap }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: flex; align-items: center; gap: 2px; padding: 8px 8px; border-bottom: 1px solid #D9D9D9">
+<button type="button" aria-label="Menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M1 1h20M1 8h16M1 15h20"/></svg></button>
+<button type="button" aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5L22 22"/></svg></button>
+<div style="flex: 1; display: flex; justify-content: center"><img src="assets/logo.png" alt="Bloomingdale’s" style="display: block; height: 26px; width: auto"></div>
+<button type="button" aria-label="Favourites, 24 items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5a5 5 0 0110 2.6C22 14.4 12 20.5 12 20.5z"/></svg><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 3px; box-sizing: border-box; border-radius: 10px; background: #111; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff">24</span></button>
+<button type="button" aria-label="Bag, {{ bagCount }} items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7.5 7V5a3.5 3.5 0 017 0v2" fill="none" stroke="#C8A27A" stroke-width="1.6"/><rect x="2" y="7" width="18" height="16" rx="1.5" fill="#C8A27A"/><text x="11" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#111">{{ bagCount }}</text></svg></button>
+</header>
+<div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid #EEEEEE">
+<a href="Teaser.dc.html" style="height: 40px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #444; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Beauty Concierge</a>
+<span style="font-size: 13px; color: #9A9A9A">/</span>
+<span style="font-size: 13px; font-weight: 600; padding-left: 4px">Routine Builder</span>
+</div>
+
+<sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 16px 0">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="5"><div style="height: 4px; {{ b.style }}"></div></sc-for>
+</div>
+<div style="margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Step {{ stepNum }} of 5</div>
+</div>
+<main style="flex: 1; overflow-y: auto; padding: 8px 16px 16px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">{{ qTitle }}</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #555">{{ qSub }}</p>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
+<sc-if value="{{ g.hasLabel }}" hint-placeholder-val="{{ false }}"><h2 style="margin: 20px 0 0; font-size: 14px; font-weight: 700">{{ g.label }}</h2></sc-if>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" style="min-height: {{ c.h }}; padding: 14px; border: 1px solid #D0D0D0; text-align: left; display: flex; flex-direction: column; gap: 6px; {{ c.sel }}">
+<span style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; {{ c.dot }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="{{ c.icon }}"/></svg></span>
+<span style="margin-top: auto; font-size: 15px; font-weight: 700">{{ c.label }}</span>
+<span style="font-size: 12px; opacity: 0.75; line-height: 1.35">{{ c.sub }}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</main>
+<div style="padding: 12px 16px 20px; border-top: 1px solid #E6E6E6; display: flex; gap: 10px">
+<button type="button" onClick="{{ back }}" style="width: 110px; height: 52px; border: 1px solid #111; background: #fff; color: #111; font-size: 14px; font-weight: 600">Back</button>
+<button type="button" onClick="{{ next }}" style="flex: 1; height: 52px; border: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; {{ nextStyle }}">{{ nextLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; overflow-y: auto">
+<section style="padding: 20px 16px; background: #F5F5F5">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Your personal routine</div>
+<h1 style="margin: 6px 0 0; font-size: 24px; font-weight: 700">{{ headline }}</h1>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ tags }}" as="t" hint-placeholder-count="3"><span style="padding: 6px 10px; background: #fff; border: 1px solid #D0D0D0; font-size: 12px; font-weight: 500">{{ t.label }}</span></sc-for>
+<button type="button" onClick="{{ restart }}" style="padding: 6px 10px; border: 0; background: transparent; color: #111; font-size: 12px; font-weight: 600; text-decoration: underline">Edit</button>
+</div>
+<sc-if value="{{ hasSafe }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; padding: 10px 12px; background: #fff; border-left: 0; border: 1px solid #111; font-size: 12px; line-height: 1.45">{{ safeNote }}</div></sc-if>
+</section>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #E6E6E6">
+<button type="button" onClick="{{ showAm }}" style="height: 50px; border: 0; background: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; {{ amTab }}">Morning · {{ amCount }}</button>
+<button type="button" onClick="{{ showPm }}" style="height: 50px; border: 0; background: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; {{ pmTab }}">Night · {{ pmCount }}</button>
+</div>
+<section style="padding: 16px 16px 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px">
+<div style="width: 28px; flex: none; display: flex; flex-direction: column; align-items: center">
+<div style="width: 28px; height: 28px; background: #111; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ s.n }}</div>
+<div style="flex: 1; width: 1px; background: #D0D0D0; {{ s.line }}"></div>
+</div>
+<div style="flex: 1; padding-bottom: 16px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">{{ s.step }}</div>
+<div style="margin-top: 8px; display: flex; gap: 12px; padding: 10px; border: 1px solid #E6E6E6">
+<div style="width: 64px; height: 76px; flex: none; background: #F5F5F5; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #777">[IMAGE]</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; font-weight: 600">[BRAND]</div>
+<div style="font-size: 13px; color: #444">{{ s.name }}</div>
+<div style="font-size: 12px; color: #6B6B6B">{{ s.why }}</div>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px">[PRICE]</span><button type="button" onClick="{{ s.swap }}" style="height: 32px; padding: 0 10px; border: 1px solid #BDBDBD; background: #fff; color: #111; font-size: 12px">Swap · {{ s.pos }}</button></div>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+<div style="padding: 14px; background: #F5F5F5; font-size: 13px; color: #333; line-height: 1.45">{{ tip }}</div>
+</section>
+</main>
+<div style="padding: 12px 16px 20px; border-top: 1px solid #E6E6E6; display: flex; align-items: center; gap: 14px">
+<div style="flex: 1"><div style="font-size: 12px; color: #6B6B6B">{{ total }} products</div><div style="font-size: 15px; font-weight: 700">[TOTAL PRICE]</div></div>
+<button type="button" onClick="{{ addAll }}" style="height: 52px; padding: 0 18px; border: 1px solid #111; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; {{ addStyle }}">{{ addLabel }}</button>
+</div>
+</sc-if>
+<sc-for list="{{ taps }}" as="t" hint-placeholder-count="0"><span aria-hidden="true" style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(17,17,17,0.22); border: 2px solid rgba(17,17,17,0.55); box-sizing: border-box; pointer-events: none; z-index: 50; animation: tapPulse 650ms ease-out forwards"></span></sc-for>
+</div></template>
+<template id="tpl-ModAssistant"><div onPointerDownCapture="{{ onTap }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: flex; align-items: center; gap: 2px; padding: 8px 8px; border-bottom: 1px solid #D9D9D9">
+<button type="button" aria-label="Menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M1 1h20M1 8h16M1 15h20"/></svg></button>
+<button type="button" aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5L22 22"/></svg></button>
+<div style="flex: 1; display: flex; justify-content: center"><img src="assets/logo.png" alt="Bloomingdale’s" style="display: block; height: 26px; width: auto"></div>
+<button type="button" aria-label="Favourites, 24 items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5a5 5 0 0110 2.6C22 14.4 12 20.5 12 20.5z"/></svg><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 3px; box-sizing: border-box; border-radius: 10px; background: #111; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff">24</span></button>
+<button type="button" aria-label="Bag, {{ bagCount }} items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7.5 7V5a3.5 3.5 0 017 0v2" fill="none" stroke="#C8A27A" stroke-width="1.6"/><rect x="2" y="7" width="18" height="16" rx="1.5" fill="#C8A27A"/><text x="11" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#111">{{ bagCount }}</text></svg></button>
+</header>
+<div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid #EEEEEE">
+<a href="Teaser.dc.html" style="height: 40px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #444; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Beauty Concierge</a>
+<span style="font-size: 13px; color: #9A9A9A">/</span>
+<span style="font-size: 13px; font-weight: 600; padding-left: 4px">Shopping Assistant</span>
+</div>
+
+<div style="padding: 14px 16px 10px; border-bottom: 1px solid #EEEEEE">
+<div style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 6px 0 14px; border: 2px solid #111">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>
+<label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Ask a beauty question</label>
+<input id="ask" type="text" value="{{ draft }}" onChange="{{ onType }}" placeholder="Ask any beauty question…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111; min-width: 0">
+<button type="button" onClick="{{ send }}" style="height: 40px; padding: 0 14px; border: 0; background: #111; color: #fff; font-size: 13px; font-weight: 600">Ask</button>
+</div>
+</div>
+
+<main style="flex: 1; overflow-y: auto">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<section style="padding: 22px 16px 8px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2">Ask us anything about beauty</h1>
+<p style="margin: 8px 0 0; font-size: 15px; color: #444; line-height: 1.5">Get a straight answer and the products that fit, picked from our edit.</p>
+</section>
+<section style="padding: 16px 16px 8px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Popular questions</h2>
+<sc-for list="{{ popular }}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{ p.go }}" style="width: 100%; min-height: 56px; padding: 12px 0; border: 0; border-bottom: 1px solid #EEEEEE; background: transparent; color: #111; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="flex: 1">{{ p.q }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+</sc-for>
+</section>
+<section style="padding: 18px 16px 24px">
+<h2 style="margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Browse by topic</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.go }}" style="height: 64px; padding: 0 14px; border: 0; background: #F5F5F5; color: #111; text-align: left; font-size: 15px; font-weight: 600">{{ t.label }}</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isAnswer }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 16px 0">
+<button type="button" onClick="{{ home }}" style="height: 36px; padding: 0; border: 0; background: transparent; color: #444; font-size: 13px; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>New question</button>
+<h1 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.25">{{ query }}</h1>
+</section>
+<section style="margin: 16px 16px 0; padding: 16px; background: #F5F5F5">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>Concierge answer</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">{{ answer }}</p>
+<div style="margin-top: 12px; font-size: 13px; font-weight: 700">Look for</div>
+<div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ lookFor }}" as="l" hint-placeholder-count="3"><span style="padding: 6px 10px; background: #fff; border: 1px solid #D0D0D0; font-size: 12px">{{ l.label }}</span></sc-for>
+</div>
+</section>
+<section style="padding: 22px 16px 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Shop the answer</h2><span style="font-size: 13px; color: #6B6B6B">{{ count }} picks</span></div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column">
+<div style="height: 168px; background: #F5F5F5; position: relative; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #777">[PRODUCT IMAGE]<span style="position: absolute; top: 8px; left: 8px; padding: 4px 6px; background: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase">{{ p.tag }}</span></div>
+<div style="margin-top: 8px; font-size: 13px; font-weight: 600">[BRAND]</div>
+<div style="font-size: 13px; color: #444; line-height: 1.35">{{ p.name }}</div>
+<div style="font-size: 13px; margin-top: 2px">[PRICE]</div>
+<button type="button" onClick="{{ p.add }}" style="margin-top: 8px; height: 40px; border: 1px solid #111; font-size: 13px; font-weight: 600; {{ p.btn }}">{{ p.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="padding: 16px 16px 24px">
+<h2 style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B">Ask a follow-up</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ followups }}" as="f" hint-placeholder-count="2">
+<button type="button" onClick="{{ f.go }}" style="min-height: 48px; padding: 10px 14px; border: 1px solid #BDBDBD; background: #fff; color: #111; text-align: left; font-size: 14px">{{ f.q }}</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+</main>
+<div style="padding: 8px 16px 14px; font-size: 11px; color: #6B6B6B; line-height: 1.5; border-top: 1px solid #EEEEEE">Answers are suggestions, not medical advice. <a href="#">Terms &amp; Conditions</a> · <a href="#">Privacy &amp; Cookie Policy</a></div>
+<sc-for list="{{ taps }}" as="t" hint-placeholder-count="0"><span aria-hidden="true" style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(17,17,17,0.22); border: 2px solid rgba(17,17,17,0.55); box-sizing: border-box; pointer-events: none; z-index: 50; animation: tapPulse 650ms ease-out forwards"></span></sc-for>
+</div></template>
+<template id="tpl-ModExpert"><div onPointerDownCapture="{{ onTap }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: flex; align-items: center; gap: 2px; padding: 8px 8px; border-bottom: 1px solid #D9D9D9">
+<button type="button" aria-label="Menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M1 1h20M1 8h16M1 15h20"/></svg></button>
+<button type="button" aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5L22 22"/></svg></button>
+<div style="flex: 1; display: flex; justify-content: center"><img src="assets/logo.png" alt="Bloomingdale’s" style="display: block; height: 26px; width: auto"></div>
+<button type="button" aria-label="Favourites, 24 items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5a5 5 0 0110 2.6C22 14.4 12 20.5 12 20.5z"/></svg><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 3px; box-sizing: border-box; border-radius: 10px; background: #111; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff">24</span></button>
+<button type="button" aria-label="Bag, 3 items" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7.5 7V5a3.5 3.5 0 017 0v2" fill="none" stroke="#C8A27A" stroke-width="1.6"/><rect x="2" y="7" width="18" height="16" rx="1.5" fill="#C8A27A"/><text x="11" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#111">3</text></svg></button>
+</header>
+<div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid #EEEEEE">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<a href="Teaser.dc.html" style="height: 40px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #444; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Beauty Concierge</a>
+</sc-if>
+<sc-if value="{{ notList }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ back }}" style="height: 40px; padding: 0 8px; border: 0; background: transparent; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #444"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All services</button>
+</sc-if>
+<span style="font-size: 13px; color: #9A9A9A">/</span>
+<span style="font-size: 13px; font-weight: 600; padding-left: 4px">Services &amp; Events</span>
+</div>
+
+<main style="flex: 1; overflow-y: auto">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<section style="height: 190px; background: #E6D9C2; overflow: hidden"><img src="assets/hero-services.png" alt="Two models wearing bright, colourful makeup" style="display: block; width: 390px; height: 190px; object-fit: cover; object-position: 51% center"></section>
+<section style="padding: 20px 16px 8px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B6B6B">What’s happening in store</div>
+<h1 style="margin: 6px 0 0; font-size: 26px; font-weight: 700; line-height: 1.2">Services &amp; Events</h1>
+<p style="margin: 8px 0 0; font-size: 15px; color: #444; line-height: 1.5">Treatments, consultations and personal services from our beauty partners. Book online and we’ll have everything ready when you arrive.</p>
+</section>
+<nav aria-label="Service categories" style="display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{ c.pick }}" style="flex: none; height: 40px; padding: 0 16px; border-radius: 0; font-size: 14px; {{ c.sel }}">{{ c.label }}</button>
+</sc-for>
+</nav>
+<section style="padding: 4px 16px 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px">
+<sc-for list="{{ cards }}" as="s" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column">
+<div style="height: 150px; background: #F5F5F5; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #777">[SERVICE IMAGE]</div>
+<div style="margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6B6B">{{ s.cat }} · [BRAND]</div>
+<div style="margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 1.3">{{ s.name }}</div>
+<div style="margin-top: 2px; font-size: 12px; color: #555; line-height: 1.4">{{ s.desc }}</div>
+<button type="button" onClick="{{ s.book }}" style="margin-top: 8px; height: 40px; border: 1px solid #111; background: #fff; color: #111; font-size: 13px; font-weight: 600">{{ s.cta }}</button>
+</div>
+</sc-for>
+</section>
+<section style="padding: 20px 16px 28px">
+<h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Good to know</h2>
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+<div style="border-bottom: 1px solid #E6E6E6">
+<button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width: 100%; min-height: 52px; padding: 12px 0; border: 0; background: transparent; color: #111; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 15px; font-weight: 600">{{ f.q }}<span style="font-size: 20px; font-weight: 400">{{ f.sign }}</span></button>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px; font-size: 14px; color: #444; line-height: 1.5">{{ f.a }}</p></sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+<section style="height: 170px; background: #F5F5F5; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #777">[SERVICE IMAGE]</section>
+<section style="padding: 18px 16px 24px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6B6B">{{ svcCat }} · [BRAND]</div>
+<h1 style="margin: 4px 0 0; font-size: 24px; font-weight: 700">{{ svcName }}</h1>
+<div style="margin-top: 6px; font-size: 14px; color: #444">{{ svcLen }} · {{ svcPrice }}</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #444; line-height: 1.5">{{ svcDesc }}</p>
+<h2 style="margin: 22px 0 10px; font-size: 16px; font-weight: 700">1 · Choose a store</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ stores }}" as="st" hint-placeholder-count="2">
+<button type="button" onClick="{{ st.pick }}" style="min-height: 56px; padding: 10px 16px; border: 1px solid #BDBDBD; text-align: left; {{ st.sel }}"><span style="display: block; font-size: 15px; font-weight: 600">{{ st.label }}</span><span style="display: block; font-size: 12px; opacity: 0.75; margin-top: 2px">Beauty floor · [ADDRESS]</span></button>
+</sc-for>
+</div>
+<h2 style="margin: 22px 0 10px; font-size: 16px; font-weight: 700">2 · Pick a date</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+<button type="button" onClick="{{ d.pick }}" style="height: 62px; border: 1px solid #BDBDBD; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; {{ d.sel }}"><span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em">{{ d.dow }}</span><span style="font-size: 17px; font-weight: 700">{{ d.num }}</span></button>
+</sc-for>
+</div>
+<h2 style="margin: 22px 0 10px; font-size: 16px; font-weight: 700">3 · Pick a time</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ times }}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{ t.pick }}" style="height: 44px; border-radius: 0; font-size: 14px; {{ t.sel }}">{{ t.label }}</button>
+</sc-for>
+</div>
+<p style="margin: 18px 0 0; font-size: 12px; color: #6B6B6B; line-height: 1.5">Free to change or cancel up to 24 hours before. Later changes and no-shows aren’t refundable.</p>
+<button type="button" onClick="{{ confirm }}" style="margin-top: 14px; width: 100%; height: 52px; border: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; {{ bookCta }}">Confirm booking</button>
+</section>
+</sc-if>
+
+<sc-if value="{{ isEnquire }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 28px 16px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">{{ svcName }}</h1>
+<p style="margin: 10px 0 0; font-size: 15px; color: #444; line-height: 1.5">This service is arranged directly with the store. Get in touch and our team will set it up for you.</p>
+<button type="button" style="margin-top: 20px; width: 100%; height: 52px; border: 0; background: #111; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Call the store</button>
+<button type="button" style="margin-top: 10px; width: 100%; height: 52px; border: 1px solid #111; background: #fff; color: #111; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Find a store</button>
+</section>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 36px 16px 24px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="width: 72px; height: 72px; border-radius: 50%; background: #111; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 style="margin: 18px 0 0; font-size: 26px; font-weight: 700">You’re booked</h1>
+<p style="margin: 8px 0 0; font-size: 15px; color: #444; line-height: 1.5">A confirmation email is on its way, and we’ll send a reminder before your appointment.</p>
+</div>
+<div style="margin-top: 22px; border: 1px solid #D9D9D9">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #EEE; font-size: 14px"><span style="color: #6B6B6B">Service</span><span style="font-weight: 600; text-align: right">{{ svcName }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #EEE; font-size: 14px"><span style="color: #6B6B6B">When</span><span style="font-weight: 600">{{ whenLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 16px; font-size: 14px"><span style="color: #6B6B6B">Where</span><span style="font-weight: 600">{{ storeLabel }}</span></div>
+</div>
+<button type="button" style="margin-top: 20px; width: 100%; height: 52px; border: 0; background: #111; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Add to calendar</button>
+<button type="button" onClick="{{ back }}" style="margin-top: 10px; width: 100%; height: 52px; border: 1px solid #111; background: #fff; color: #111; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Explore more services</button>
+</section>
+</sc-if>
+</main>
+<sc-for list="{{ taps }}" as="t" hint-placeholder-count="0"><span aria-hidden="true" style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(17,17,17,0.22); border: 2px solid rgba(17,17,17,0.55); box-sizing: border-box; pointer-events: none; z-index: 50; animation: tapPulse 650ms ease-out forwards"></span></sc-for>
+</div></template>
+<script>
+{
+const SCREENS = {};
+class DCLogic {
+  constructor(props) { this.props = props || {}; }
+  setState(u) {
+    const prev = this.state;
+    const patch = typeof u === 'function' ? u(this.state, this.props) : u;
+    this.state = Object.assign({}, this.state, patch);
+    this.__host && this.__host.schedule(this, prev);
+  }
+  forceUpdate() { this.__host && this.__host.schedule(this, this.state); }
+}
+SCREENS["Teaser"] = (function () {
+
+class Component extends DCLogic {
+  baseVals() { return {}; }
+  tapVals() {
+    const show = this.props.showTaps ?? true;
+    return {
+      taps: show ? ((this.state && this.state.taps) || []) : [],
+      onTap: (e) => {
+        if (!show) return;
+        const r = e.currentTarget.getBoundingClientRect(), k = r.width / 390 || 1, id = Date.now() + Math.random();
+        const t = { id, x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k) };
+        this.setState((st) => ({ taps: ((st && st.taps) || []).concat(t) }));
+        setTimeout(() => this.setState((st) => ({ taps: ((st && st.taps) || []).filter((x) => x.id !== id) })), 700);
+      }
+    };
+  }
+  renderVals() { return Object.assign(this.baseVals(), this.tapVals()); }
+}
+
+return Component;
+})();
+SCREENS["ModFragrance"] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { answers: [], liked: {}, bag: {}, draft: '', tab: 'am', routineIn: false, slide: 0, rate: null }; this.setMain = (el) => { this.mainEl = el; }; }
+  componentDidUpdate(pp, ps) { if (ps.answers.length !== this.state.answers.length && this.mainEl) { const el = this.mainEl; setTimeout(() => { el.scrollTop = el.scrollHeight; }, 30); } }
+  config() {
+    const note = (a) => (a[1] || '').toLowerCase();
+    const picks = {
+      'Vanilla & gourmand': [['Vanilla eau de parfum', 'Signature'], ['Amber gourmand intense', 'Bestseller'], ['Tonka & cream EDP', 'Discovery'], ['Vanilla citrus cologne', 'Discovery']],
+      'Fresh & citrus': [['Bergamot eau de toilette', 'Signature'], ['Neroli cologne', 'Bestseller'], ['Grapefruit & vetiver EDP', 'Discovery']],
+      'Floral': [['White floral EDP', 'Signature'], ['Rose & oud parfum', 'Bestseller'], ['Peony eau de toilette', 'Discovery']],
+      'Woody & amber': [['Sandalwood parfum', 'Signature'], ['Cedar & amber EDP', 'Bestseller'], ['Smoky vetiver extrait', 'Discovery']]
+    };
+    return {
+      intro: 'Welcome to the Fragrance Finder. Let’s find a scent you’ll love.',
+      steps: [
+        { q: 'How would you like to search?', opts: ['Search by notes', 'By occasion', 'By mood', 'Similar to a scent I love'] },
+        { q: (a) => a[0] === 'Search by notes' ? 'Which note or scent direction interests you most?' : a[0] === 'By occasion' ? 'What’s the occasion?' : a[0] === 'By mood' ? 'How do you want to feel?' : 'Which fragrance do you love? Pick one or type it below.',
+          opts: (a) => a[0] === 'Search by notes' ? ['Vanilla & gourmand', 'Fresh & citrus', 'Floral', 'Woody & amber'] : a[0] === 'By occasion' ? ['Date night', 'Everyday office', 'Holiday', 'Special event'] : a[0] === 'By mood' ? ['Confident', 'Calm', 'Romantic', 'Energised'] : ['[FRAGRANCE A]', '[FRAGRANCE B]', '[FRAGRANCE C]'] }
+      ],
+      result: (a) => a[0] === 'Search by notes' ? 'Here is a curated edit for ' + note(a) + ' fragrances, balancing signature scents with new discoveries. Highly suited to autumn and winter.' : a[0] === 'By occasion' ? 'Here’s an edit for ' + note(a) + ', from easy-to-wear favourites to something more daring.' : a[0] === 'By mood' ? 'Here are scents to help you feel ' + note(a) + ', mixing signatures with new discoveries.' : 'Here are scents with a similar character to ' + a[1] + ', so you can find your next favourite.',
+      items: (a) => picks[a[1]] || picks['Vanilla & gourmand'],
+      startActions: ['Bestsellers', 'New arrivals', 'Gift sets'],
+      actions: ['Show me more', 'About [FRAGRANCE]', 'Find similar', 'Start over']
+    };
+  }
+  baseVals() {
+    const s = this.state, set = (o) => this.setState(o), C = this.config();
+    const a = s.answers, n = a.length;
+    const stepAt = (i) => { const st = C.steps[i]; return { q: typeof st.q === 'function' ? st.q(a) : st.q, opts: typeof st.opts === 'function' ? st.opts(a) : st.opts }; };
+    const asking = n < C.steps.length;
+    const answer = (v) => set({ answers: a.concat(v), draft: '' });
+    const reset = () => set({ answers: [], draft: '', routineIn: false, tab: 'am', slide: 0, rate: null });
+    const on = 'background:#111;color:#fff', off = 'background:#fff;color:#111';
+    const cur = asking ? stepAt(n) : null;
+    const V = [[30,64,8,'#1E1E1E','#F7EFD9','#E9C98A'],[38,56,30,'#C9A45C','#FBF7F0','#F3D9B0'],[34,60,4,'#3A2A22','#F4E3D3','#C7865A'],[26,70,14,'#9A9A9A','#F2EEF6','#D9C2E8']];
+    const items = !asking && C.items ? C.items(a).map(([name, tag], i) => {
+      const [bw, bh, br, cap, glass, liquid] = V[i % V.length], bx = 60 - bw, by = 146 - bh * 1.5, neckY = by - 10, capH = 22, capW = 26 + (i % 2) * 8;
+      const art = { bodyX: bx, bodyY: by, bodyW: bw * 2, bodyH: bh * 1.5, bodyR: br, liqX: bx + 6, liqY: by + bh * 0.45, liqW: bw * 2 - 12, liqH: bh * 1.05 - 6, liqR: Math.max(br - 4, 2), neckY, capX: 60 - capW / 2, capY: neckY - capH, capW, capH, capR: i % 3 === 1 ? 11 : 2, cap, glass, liquid, labelY: by + bh * 0.75 - 9, shadow: bw + 6 };
+      const k = a.join('|') + i, liked = !!s.liked[k], inBag = !!s.bag[k];
+      return { ...art, gift: i % 3 === 1, low: i % 3 === 0, name, tag, heart: liked ? '#111' : 'none', like: () => set({ liked: { ...s.liked, [k]: !liked } }), btn: inBag ? on : off, btnLabel: inBag ? 'Added to Bag' : 'Add to Bag', add: () => set({ bag: { ...s.bag, [k]: !inBag } }) };
+    }) : [];
+    const r = !asking && C.routine ? C.routine(a) : null;
+    const steps = r ? (s.tab === 'am' ? r.am : r.pm).map(([step, name, why], i) => ({ n: i + 1, step, name, why })) : [];
+    const likeCount = 24 + Object.keys(s.liked).filter((k) => s.liked[k]).length;
+    const bagCount = 3 + Object.keys(s.bag).filter((k) => s.bag[k]).length + (s.routineIn && r ? r.am.length + r.pm.length : 0);
+    return {
+      intro: C.intro, mainRef: this.setMain,
+      onSlide: (e) => { const t = e.currentTarget, m = t.scrollWidth - t.clientWidth; set({ slide: m > 0 ? t.scrollLeft / m : 0 }); },
+      thumbPos: 'margin-left:' + Math.round((s.slide || 0) * 106) + 'px',
+      isUp: s.rate === 'up', isDown: s.rate === 'down',
+      rateUp: () => set({ rate: s.rate === 'up' ? null : 'up' }), rateDown: () => set({ rate: s.rate === 'down' ? null : 'down' }),
+      upStyle: s.rate === 'up' ? 'background:#111;color:#fff' : 'background:#fff;color:#111', downStyle: s.rate === 'down' ? 'background:#111;color:#fff' : 'background:#fff;color:#111',
+      convo: a.map((v, i) => ({ q: stepAt(i).q, a: v })),
+      asking, done: !asking, currentQ: cur ? cur.q : '',
+      opts: cur ? cur.opts.map((l) => ({ label: l, pick: () => answer(l) })) : [],
+      resultText: asking ? '' : C.result(a), resultTitle: C.resultTitle || 'Recommended items',
+      isCarousel: !C.routine, isRoutine: !!C.routine, items, steps,
+      amTab: s.tab === 'am' ? 'background:#111;color:#fff;border:1px solid #111' : 'background:#fff;color:#111;border:1px solid #BDBDBD',
+      pmTab: s.tab === 'pm' ? 'background:#111;color:#fff;border:1px solid #111' : 'background:#fff;color:#111;border:1px solid #BDBDBD',
+      showAm: () => set({ tab: 'am' }), showPm: () => set({ tab: 'pm' }),
+      routineBtn: s.routineIn ? off : on, routineLabel: s.routineIn ? 'Routine added ✓' : 'Add full routine to bag',
+      addRoutine: () => set({ routineIn: !s.routineIn }),
+      actions: (asking && n === 0 ? C.startActions : C.actions).map((l) => ({ label: l, run: l === 'Start over' ? reset : () => {} })),
+      hasLikes: true, likeCount, bagCount,
+      draft: s.draft, onType: (e) => set({ draft: e.target.value }),
+      send: () => { const t = (s.draft || '').trim(); if (t && asking) answer(t); },
+      sendStyle: (s.draft || '').trim() ? 'background:#111' : 'background:#BDBDBD'
+    };
+  }
+  tapVals() {
+    const show = this.props.showTaps ?? true;
+    return {
+      taps: show ? ((this.state && this.state.taps) || []) : [],
+      onTap: (e) => {
+        if (!show) return;
+        const r = e.currentTarget.getBoundingClientRect(), k = r.width / 390 || 1, id = Date.now() + Math.random();
+        const t = { id, x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k) };
+        this.setState((st) => ({ taps: ((st && st.taps) || []).concat(t) }));
+        setTimeout(() => this.setState((st) => ({ taps: ((st && st.taps) || []).filter((x) => x.id !== id) })), 700);
+      }
+    };
+  }
+  renderVals() { return Object.assign(this.baseVals(), this.tapVals()); }
+}
+
+return Component;
+})();
+SCREENS["ModRoutine"] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, type: null, concerns: [], eye: [], preg: null, size: null, level: null, tab: 'am', swap: {}, inBag: false }; }
+  baseVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const on = 'background:#111;color:#fff;border-color:#111', off = 'background:#fff;color:#111';
+    const I = { drop: 'M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z', sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3', half: 'M12 3a9 9 0 100 18V3z', circle: 'M12 3a9 9 0 100 18 9 9 0 000-18z', spark: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', line: 'M4 8h16M4 12h10M4 16h6', dot: 'M8 8h.01M16 10h.01M10 15h.01', leaf: 'M5 19C5 9 11 5 19 5c0 8-4 14-14 14z', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z', x: 'M6 6l12 12M18 6L6 18', heart: 'M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z', bars1: 'M6 18V14', bars2: 'M6 18V14M12 18V10', bars3: 'M6 18V14M12 18V10M18 18V6', three: 'M6 6h12M6 12h12M6 18h12', five: 'M6 5h12M6 9.5h12M6 14h12M6 18.5h12', six: 'M6 4h12M6 8h12M6 12h12M6 16h12M6 20h12' };
+    const Q = [
+      { t: 'What’s your skin type?', sub: 'Pick the one that sounds most like you.', groups: [{ key: 'type', max: 1, opts: [['Dry', 'Feels tight, can flake', I.drop], ['Oily', 'Shiny by midday', I.sun], ['Combination', 'Oily T-zone, dry cheeks', I.half], ['Balanced', 'Rarely fussy', I.circle]] }] },
+      { t: 'What are your top concerns?', sub: 'Choose up to three.', groups: [{ key: 'concerns', max: 3, opts: [['Dullness', 'Brighter, even tone', I.spark], ['Fine lines', 'Smoother, firmer', I.line], ['Breakouts', 'Clearer skin', I.dot], ['Redness', 'Calmer skin', I.leaf], ['Dark spots', 'Fade marks', I.circle], ['Dehydration', 'Plump, bouncy', I.drop]] }] },
+      { t: 'Anything around your eyes?', sub: 'Choose any that apply.', groups: [{ key: 'eye', max: 3, none: 'None', opts: [['Fine lines', 'Crow’s feet', I.line], ['Dark circles', 'Shadows, tiredness', I.eye], ['Puffiness', 'Morning puffiness', I.drop], ['None', 'Skip the eye step', I.x]] }] },
+      { t: 'Are you pregnant or breastfeeding?', sub: 'We’ll leave out ingredients that aren’t recommended.', groups: [{ key: 'preg', max: 1, opts: [['No', '', I.circle], ['Yes', 'Pregnancy-safe picks only', I.heart], ['Prefer not to say', 'We’ll keep it gentle', I.x]] }] },
+      { t: 'Your routine', sub: 'Size and strength.', groups: [{ key: 'size', label: 'How many products?', max: 1, opts: [['Simple', '3 products', I.three], ['Essentials', '4–5 products', I.five], ['Advanced', '6+ products', I.six]] }, { key: 'level', label: 'Experience with acids, retinoids or vitamin C', max: 1, opts: [['Beginner', 'New to actives', I.bars1], ['Intermediate', 'Use them sometimes', I.bars2], ['Advanced', 'Use them often', I.bars3]] }] }
+    ];
+    const isQuiz = s.step < Q.length, q = Q[Math.min(s.step, Q.length - 1)];
+    const has = (g, l) => g.max > 1 ? s[g.key].includes(l) : s[g.key] === l;
+    const pick = (g, l) => {
+      if (g.max === 1) return set({ [g.key]: l });
+      const cur = s[g.key];
+      if (g.none && l === g.none) return set({ [g.key]: cur.includes(l) ? [] : [l] });
+      const base = cur.filter((x) => x !== g.none);
+      set({ [g.key]: base.includes(l) ? base.filter((x) => x !== l) : base.concat(l).slice(-g.max) });
+    };
+    const filled = (g) => g.max > 1 ? s[g.key].length > 0 : !!s[g.key];
+    const canNext = q.groups.every(filled);
+    const cleanse = { Dry: ['Cream cleanser', 'Cleansing balm'], Oily: ['Gel cleanser', 'Clay foam cleanser'], Combination: ['Gentle foam cleanser', 'Low-pH gel cleanser'], Balanced: ['Milky cleanser', 'Gel cleanser'] };
+    const moist = { Dry: ['Rich barrier cream', 'Ceramide balm'], Oily: ['Oil-free gel cream', 'Water cream'], Combination: ['Light lotion', 'Gel cream'], Balanced: ['Daily moisturiser', 'Light lotion'] };
+    const safe = s.preg && s.preg !== 'No';
+    const amT = { Dullness: 'Vitamin C serum', 'Fine lines': 'Peptide serum', Breakouts: 'Niacinamide serum', Redness: 'Centella serum', 'Dark spots': 'Vitamin C serum', Dehydration: 'Hyaluronic serum' };
+    const pmT = { Dullness: safe ? 'Lactic acid 5% serum' : 'Glycolic toning serum', 'Fine lines': safe ? 'Bakuchiol night serum' : 'Retinol night serum', Breakouts: safe ? 'Azelaic acid cream' : 'BHA treatment', Redness: 'Azelaic acid cream', 'Dark spots': safe ? 'Azelaic acid cream' : 'Retinol night serum', Dehydration: 'Overnight hydrating mask' };
+    const lv = s.level || 'Beginner', strength = { Beginner: 'Low strength', Intermediate: 'Medium strength', Advanced: 'High strength' }[lv];
+    const t = s.type || 'Balanced', cs = s.concerns.length ? s.concerns : ['Dullness'];
+    const eyeOn = s.eye.length && !s.eye.includes('None');
+    const size = s.size || 'Simple', ess = size !== 'Simple', adv = size === 'Advanced';
+    const two = (a, b) => [a, b && b !== a ? b : a];
+    const AM = [['am-c', 'Cleanse', cleanse[t], 'Clean without stripping']]
+      .concat(ess ? [['am-t', 'Treat', two(amT[cs[0]], cs[1] && amT[cs[1]]), 'Targets ' + cs[0].toLowerCase()]] : [])
+      .concat(adv && eyeOn ? [['am-e', 'Eye', ['Caffeine eye gel', 'Brightening eye cream'], 'For ' + s.eye[0].toLowerCase()]] : [])
+      .concat([['am-m', 'Moisturise', moist[t], 'Hydrates and protects'], ['am-s', 'Protect', ['Daily SPF 50', 'Tinted SPF 30'], 'Every morning, even when cloudy']]);
+    const PM = [['pm-c', 'Cleanse', cleanse[t].slice().reverse(), 'Removes SPF and makeup']]
+      .concat(adv ? [['pm-x', 'Exfoliate', [safe ? 'Gentle enzyme peel' : 'AHA exfoliating peel', 'Polishing enzyme mask'], '1–2 nights a week']] : [])
+      .concat([['pm-t', 'Treat', two(pmT[cs[0]], cs[2] ? pmT[cs[2]] : cs[1] && pmT[cs[1]]), strength + ' · ' + (lv === 'Beginner' ? 'start 2–3 nights a week' : 'use most nights')]])
+      .concat(ess && eyeOn ? [['pm-e', 'Eye', ['Eye repair cream', 'Peptide eye serum'], 'For ' + s.eye.join(' & ').toLowerCase()]] : [])
+      .concat([['pm-m', 'Moisturise', moist[t].slice().reverse(), 'Seals in your treatment']]);
+    const list = s.tab === 'am' ? AM : PM;
+    const pickName = (id, opts) => opts[(s.swap[id] || 0) % opts.length];
+    const steps = list.map(([id, step, opts, why], i) => { const k = (s.swap[id] || 0) % opts.length; return { n: i + 1, step, name: opts[k], why, pos: (k + 1) + '/' + opts.length, line: i === list.length - 1 ? 'opacity:0' : '', swap: () => set({ swap: { ...s.swap, [id]: k + 1 }, inBag: false }) }; });
+    const unique = new Set(AM.concat(PM).map(([id, , opts]) => pickName(id, opts)));
+    const total = unique.size;
+    return {
+      isQuiz, isResult: !isQuiz, stepNum: s.step + 1,
+      bars: Q.map((_, i) => ({ style: i <= s.step ? 'background:#111' : 'background:#E0E0E0' })),
+      qTitle: q.t, qSub: q.sub,
+      groups: q.groups.map((g) => ({ hasLabel: !!g.label, label: g.label || '', cards: g.opts.map(([label, sub, icon]) => ({ label, sub, icon, h: q.groups.length > 1 ? '104px' : '128px', sel: has(g, label) ? on : off, dot: has(g, label) ? 'background:#fff;color:#111' : 'background:#F5F5F5;color:#111', pick: () => pick(g, label) })) })),
+      back: () => { if (s.step > 0) set({ step: s.step - 1 }); },
+      next: () => { if (canNext) set({ step: s.step + 1, tab: 'am', swap: {}, inBag: false }); },
+      nextStyle: canNext ? 'background:#111;color:#fff' : 'background:#E6E6E6;color:#6B6B6B',
+      nextLabel: s.step === Q.length - 1 ? 'Build my routine' : 'Continue',
+      headline: 'Your ' + t.toLowerCase() + ' skin routine',
+      tags: [{ label: t + ' skin' }].concat(cs.map((c) => ({ label: c }))).concat(eyeOn ? [{ label: 'Eye care' }] : []).concat([{ label: size }, { label: strength }]),
+      hasSafe: safe, safeNote: 'Pregnancy-safe: retinoids and strong acids are left out. Check with your doctor before starting new products.',
+      restart: () => set({ step: 0 }),
+      amTab: s.tab === 'am' ? 'color:#111;box-shadow:inset 0 -2px 0 #111' : 'color:#6B6B6B',
+      pmTab: s.tab === 'pm' ? 'color:#111;box-shadow:inset 0 -2px 0 #111' : 'color:#6B6B6B',
+      amCount: AM.length + ' steps', pmCount: PM.length + ' steps',
+      showAm: () => set({ tab: 'am' }), showPm: () => set({ tab: 'pm' }),
+      steps, total,
+      tip: s.tab === 'am' ? 'Apply thinnest to thickest and finish with SPF every day.' : 'Introduce one new treatment at a time and patch test first.',
+      addAll: () => set({ inBag: !s.inBag }),
+      addStyle: s.inBag ? 'background:#fff;color:#111' : 'background:#111;color:#fff',
+      addLabel: s.inBag ? 'Added ✓' : 'Add all to bag',
+      bagCount: 3 + (s.inBag ? total : 0)
+    };
+  }
+  tapVals() {
+    const show = this.props.showTaps ?? true;
+    return {
+      taps: show ? ((this.state && this.state.taps) || []) : [],
+      onTap: (e) => {
+        if (!show) return;
+        const r = e.currentTarget.getBoundingClientRect(), k = r.width / 390 || 1, id = Date.now() + Math.random();
+        const t = { id, x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k) };
+        this.setState((st) => ({ taps: ((st && st.taps) || []).concat(t) }));
+        setTimeout(() => this.setState((st) => ({ taps: ((st && st.taps) || []).filter((x) => x.id !== id) })), 700);
+      }
+    };
+  }
+  renderVals() { return Object.assign(this.baseVals(), this.tapVals()); }
+}
+
+return Component;
+})();
+SCREENS["ModAssistant"] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: null, draft: '', bag: {} }; }
+  baseVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const KB = {
+      'What’s a gentle retinol for sensitive skin?': ['Go for encapsulated retinol or a retinol alternative like bakuchiol, which release slowly and irritate less. Start 2–3 nights a week and wear SPF every morning.', ['Low strength', 'Encapsulated', 'Fragrance-free'], [['Encapsulated retinol serum', 'Beginner'], ['Bakuchiol night oil', 'Alternative'], ['Barrier-calming cream', 'Pair with'], ['Daily SPF 50', 'Must-have']], ['How do I layer retinol with vitamin C?', 'Is retinol safe year-round?']],
+      'How do I find my foundation shade?': ['Match your undertone first (cool, warm or neutral), then test three shades along your jawline in daylight. The one that disappears is your match.', ['Undertone', 'Jawline test', 'Daylight'], [['Long-wear foundation', 'Full cover'], ['Serum skin tint', 'Sheer'], ['Shade-match concealer', 'Pair with'], ['Setting powder', 'Finish']], ['Book an in-store shade match', 'Which finish suits oily skin?']],
+      'What helps very dry winter skin?': ['Dry, tight skin usually means a weakened barrier. Use a cream cleanser, add ceramides by day and a richer cream or sleeping mask at night.', ['Ceramides', 'Squalane', 'No foaming cleansers'], [['Ceramide recovery cream', 'Barrier'], ['Hydrating sleeping mask', 'Overnight'], ['Cream cleanser', 'Gentle'], ['Nourishing lip balm', 'Add-on']], ['Build me a full winter routine', 'Are face oils worth it?']],
+      'Which mascara won’t smudge?': ['Tubing mascaras wrap lashes in tiny polymer tubes, so they don’t smudge and slip off with warm water. Waterproof formulas also hold, but need an oil remover.', ['Tubing formula', 'Waterproof', 'Lash primer'], [['Tubing mascara', 'Smudge-proof'], ['Waterproof volume mascara', 'Bestseller'], ['Lash primer', 'Pair with'], ['Bi-phase eye remover', 'Remover']], ['Best mascara for short lashes?', 'Show more eye makeup']]
+    };
+    const keys = Object.keys(KB);
+    const go = (q) => set({ q, draft: '' });
+    const cur = s.q ? (KB[s.q] || ['Here’s what I’d suggest based on your question. In the live app this answer and the picks come from the catalogue and your past orders.', ['Top rated', 'New in'], [['Top-rated pick', 'Bestseller'], ['New arrival', 'New'], ['Editor’s pick', 'Discovery'], ['Gift-ready set', 'Set']], ['Show more like this', 'Talk to a beauty expert']]) : null;
+    const bagCount = 3 + Object.keys(s.bag).filter((k) => s.bag[k]).length;
+    return {
+      isHome: !s.q, isAnswer: !!s.q, query: s.q || '', home: () => set({ q: null }),
+      popular: keys.map((q) => ({ q, go: () => go(q) })),
+      topics: [['Skincare', keys[0]], ['Makeup', keys[1]], ['Seasonal skin', keys[2]], ['Eyes & lashes', keys[3]]].map(([label, q]) => ({ label, go: () => go(q) })),
+      answer: cur ? cur[0] : '', lookFor: cur ? cur[1].map((label) => ({ label })) : [],
+      items: cur ? cur[2].map(([name, tag], i) => { const k = s.q + i, inBag = !!s.bag[k]; return { name, tag, btn: inBag ? 'background:#111;color:#fff' : 'background:#fff;color:#111', btnLabel: inBag ? 'Added' : 'Add to bag', add: () => set({ bag: { ...s.bag, [k]: !inBag } }) }; }) : [],
+      count: cur ? cur[2].length : 0,
+      followups: cur ? cur[3].map((q) => ({ q, go: () => go(q) })) : [],
+      draft: s.draft, onType: (e) => set({ draft: e.target.value }),
+      send: () => { const t = (s.draft || '').trim(); if (t) go(t); },
+      bagCount
+    };
+  }
+  tapVals() {
+    const show = this.props.showTaps ?? true;
+    return {
+      taps: show ? ((this.state && this.state.taps) || []) : [],
+      onTap: (e) => {
+        if (!show) return;
+        const r = e.currentTarget.getBoundingClientRect(), k = r.width / 390 || 1, id = Date.now() + Math.random();
+        const t = { id, x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k) };
+        this.setState((st) => ({ taps: ((st && st.taps) || []).concat(t) }));
+        setTimeout(() => this.setState((st) => ({ taps: ((st && st.taps) || []).filter((x) => x.id !== id) })), 700);
+      }
+    };
+  }
+  renderVals() { return Object.assign(this.baseVals(), this.tapVals()); }
+}
+
+return Component;
+})();
+SCREENS["ModExpert"] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { screen: 'list', cat: 'All', svc: null, store: null, day: null, time: null, faq: null }; }
+  baseVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const box = 'background:#111;color:#fff;border-color:#111', boxOff = 'background:#fff;color:#111';
+    const pill = 'background:#111;color:#fff;border:1px solid #111', pillOff = 'background:#fff;color:#111;border:1px solid #BDBDBD';
+    const svcs = [
+      ['facial', 'Skin', 'Signature facial', 'A tailored facial for radiant, rested skin', '60 min', '[PRICE]', true],
+      ['analysis', 'Skin', 'Skin analysis', 'A one-to-one skin check with routine advice', '30 min', 'Complimentary', true],
+      ['eye', 'Skin', 'Eye revitalising treatment', 'Targets puffiness and fine lines', '30 min', '[PRICE]', true],
+      ['mu', 'Makeup', 'Makeup application', 'A full look for a day or evening event', '45 min', '[PRICE]', true],
+      ['mulesson', 'Makeup', 'Makeup masterclass', 'Learn techniques for your features', '60 min', '[PRICE]', true],
+      ['frag', 'Fragrance', 'Fragrance consultation', 'Find your signature scent with an expert', '30 min', 'Complimentary', true],
+      ['hair', 'Hair', 'Scalp & hair analysis', 'A consultation for healthier hair', '30 min', 'Complimentary', true],
+      ['ps', 'Gifting & Shopping', 'Personal shopping', 'A stylist curates pieces just for you', '60 min', 'Complimentary', false],
+      ['wrap', 'Gifting & Shopping', 'Gift wrapping', 'Signature wrapping for any purchase', '—', '[PRICE]', false]
+    ];
+    const catList = ['All', 'Makeup', 'Skin', 'Fragrance', 'Hair', 'Gifting & Shopping', 'What’s on'];
+    const shown = svcs.filter((x) => s.cat === 'All' || x[1] === s.cat);
+    const cur = svcs.find((x) => x[0] === s.svc);
+    const days = [['Tue', '1'], ['Wed', '2'], ['Thu', '3'], ['Fri', '4'], ['Sat', '5']];
+    const times = ['10:00', '11:30', '13:00', '14:30', '16:00', '18:00'];
+    const stores = ['[STORE 1]', '[STORE 2]'];
+    const ready = s.store && s.day && s.time;
+    const dy = days.find((x) => x[1] === s.day);
+    const faqList = [
+      ['How do I book?', 'Choose a service, pick a store, then a date and time, and confirm. Some services are arranged directly with the store.'],
+      ['Will I get a confirmation?', 'Yes. We email a confirmation straight away and send a reminder before your appointment.'],
+      ['What if I’m running late?', 'Let the store know as soon as you can. Your session may be shortened to keep the next booking on time.'],
+      ['Can I change or cancel?', 'Changes or cancellations made 24 hours or more ahead are refundable. Later changes and no-shows are not.']
+    ];
+    return {
+      isList: s.screen === 'list', notList: s.screen !== 'list', isBook: s.screen === 'book', isEnquire: s.screen === 'enquire', isDone: s.screen === 'done',
+      back: () => set({ screen: 'list' }),
+      cats: catList.map((c) => ({ label: c, sel: s.cat === c ? pill : pillOff, pick: () => set({ cat: c }) })),
+      cards: shown.map((x) => ({ cat: x[1], name: x[2], desc: x[3], cta: x[6] ? 'Book now' : 'Enquire', book: () => set({ svc: x[0], screen: x[6] ? 'book' : 'enquire', store: null, day: null, time: null }) })),
+      faqs: faqList.map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => set({ faq: s.faq === i ? null : i }) })),
+      svcCat: cur ? cur[1] : '', svcName: cur ? cur[2] : '', svcDesc: cur ? cur[3] : '', svcLen: cur ? cur[4] : '', svcPrice: cur ? cur[5] : '',
+      stores: stores.map((l) => ({ label: l, sel: s.store === l ? box : boxOff, pick: () => set({ store: l }) })),
+      days: days.map(([dow, num]) => ({ dow, num, sel: s.day === num ? box : boxOff, pick: () => set({ day: num }) })),
+      times: times.map((t) => ({ label: t, sel: s.time === t ? pill : pillOff, pick: () => set({ time: t }) })),
+      bookCta: ready ? 'background:#111;color:#fff' : 'background:#E6E6E6;color:#6B6B6B',
+      confirm: () => { if (ready) set({ screen: 'done' }); },
+      whenLabel: dy ? dy[0] + ' ' + dy[1] + ' Dec · ' + s.time : '', storeLabel: s.store || ''
+    };
+  }
+  tapVals() {
+    const show = this.props.showTaps ?? true;
+    return {
+      taps: show ? ((this.state && this.state.taps) || []) : [],
+      onTap: (e) => {
+        if (!show) return;
+        const r = e.currentTarget.getBoundingClientRect(), k = r.width / 390 || 1, id = Date.now() + Math.random();
+        const t = { id, x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k) };
+        this.setState((st) => ({ taps: ((st && st.taps) || []).concat(t) }));
+        setTimeout(() => this.setState((st) => ({ taps: ((st && st.taps) || []).filter((x) => x.id !== id) })), 700);
+      }
+    };
+  }
+  renderVals() { return Object.assign(this.baseVals(), this.tapVals()); }
+}
+
+return Component;
+})();
+const META = {"Teaser": {"label": "Teaser", "hash": "teaser", "defaults": {"showTaps": true}}, "ModFragrance": {"label": "Fragrance Finder", "hash": "fragrance", "defaults": {"showTaps": true}}, "ModRoutine": {"label": "Routine Builder", "hash": "routine", "defaults": {"showTaps": true}}, "ModAssistant": {"label": "Shopping Assistant", "hash": "assistant", "defaults": {"showTaps": true}}, "ModExpert": {"label": "Services & Events", "hash": "services", "defaults": {"showTaps": true}}};
+const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g, WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+const lookup = (scope, path) => {
+  if (path === 'true') return true; if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  let v = scope;
+  for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+  return v;
+};
+const interp = (str, scope) => str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+function build(node, scope, out) {
+  for (const n of node.childNodes) {
+    if (n.nodeType === 3) { if (n.data.trim() || n.data.includes(' ')) out.push({ text: interp(n.data, scope) }); continue; }
+    if (n.nodeType !== 1) continue;
+    const tag = n.localName;
+    if (tag === 'sc-if') { const m = WHOLE.exec(n.getAttribute('value') || ''); if (m && lookup(scope, m[1])) build(n, scope, out); continue; }
+    if (tag === 'sc-for') {
+      const m = WHOLE.exec(n.getAttribute('list') || ''), as = n.getAttribute('as') || 'item';
+      const list = (m && lookup(scope, m[1])) || [];
+      list.forEach((it, i) => { const s2 = Object.create(scope); s2[as] = it; s2.$index = i; build(n, s2, out); });
+      continue;
+    }
+    const v = { tag, ns: n.namespaceURI, attrs: {}, ev: {}, kids: [] };
+    for (const a of n.attributes) {
+      const name = a.name, m = WHOLE.exec(a.value);
+      if (name.startsWith('hint-')) continue;
+      if (name.startsWith('on') && m) {
+        let type = name.slice(2), cap = false;
+        if (type.endsWith('capture')) { cap = true; type = type.slice(0, -7); }
+        if (type === 'change') type = 'input';
+        const fn = lookup(scope, m[1]); if (typeof fn === 'function') v.ev[type + (cap ? '!' : '')] = fn;
+        continue;
+      }
+      if (name === 'ref') { if (m) v.ref = lookup(scope, m[1]); continue; }
+      const val = m ? lookup(scope, m[1]) : interp(a.value, scope);
+      if (val == null || val === '') { if (!m) v.attrs[name] = ''; continue; }
+      v.attrs[name] = String(val);
+    }
+    if (tag === 'template') continue;
+    build(n.localName === 'template' ? n.content : n, scope, v.kids);
+    out.push(v);
+  }
+  return out;
+}
+function create(v) {
+  if ('text' in v) return document.createTextNode(v.text);
+  const el = v.ns && v.ns !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
+  el.__a = {}; el.__h = {};
+  update(el, v); return el;
+}
+function same(el, v) { return 'text' in v ? el.nodeType === 3 : (el.nodeType === 1 && el.localName === v.tag); }
+function update(el, v) {
+  if ('text' in v) { if (el.data !== v.text) el.data = v.text; return; }
+  const old = el.__a || {};
+  for (const k in old) if (!(k in v.attrs)) el.removeAttribute(k);
+  for (const k in v.attrs) {
+    const val = v.attrs[k];
+    if (k === 'value' && 'value' in el && el.localName !== 'button') { if (el.value !== val) el.value = val; continue; }
+    if (old[k] !== val) el.setAttribute(k, val);
+  }
+  el.__a = v.attrs;
+  el.__h = el.__h || {};
+  for (const key in el.__h) if (!(key in v.ev)) el.__h[key] = null;
+  for (const key in v.ev) {
+    if (!(key in el.__h)) {
+      const cap = key.endsWith('!'), type = cap ? key.slice(0, -1) : key;
+      el.addEventListener(type, (e) => { const f = el.__h[key]; if (f) f(e); }, cap);
+    }
+    el.__h[key] = v.ev[key];
+  }
+  if (v.tag === 'a') link(el);
+  patchKids(el, v.kids);
+  if (typeof v.ref === 'function') v.ref(el);
+}
+function patchKids(el, kids) {
+  const nodes = el.childNodes;
+  for (let i = 0; i < kids.length; i++) {
+    const cur = nodes[i], v = kids[i];
+    if (!cur) el.appendChild(create(v));
+    else if (same(cur, v)) update(cur, v);
+    else el.replaceChild(create(v), cur);
+  }
+  while (el.childNodes.length > kids.length) el.removeChild(el.lastChild);
+}
+function link(el) {
+  if (el.__linked) return; el.__linked = true;
+  el.addEventListener('click', (e) => {
+    const href = el.getAttribute('href') || '';
+    if (/^https?:/.test(href)) return;
+    e.preventDefault();
+    const m = /^([A-Za-z0-9_-]+)\.dc\.html$/.exec(href);
+    if (m && SCREENS[m[1]]) return go(m[1]);
+    if (href.length > 1 && href[0] === '#') { const t = el.closest('#screen').querySelector('[id="' + href.slice(1) + '"]'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+}
+const screenEl = document.getElementById('screen'), fitEl = document.getElementById('fit'), navEl = document.getElementById('nav');
+let showTaps = true, current = null;
+const live = {};
+const host = {
+  pending: new Map(),
+  schedule(inst, prev) {
+    if (!this.pending.has(inst)) this.pending.set(inst, prev);
+    if (!this.t) this.t = Promise.resolve().then(() => { this.t = null; const p = this.pending; this.pending = new Map(); for (const [i, pv] of p) render(i, pv); });
+  }
+};
+function instance(name) {
+  if (!live[name]) {
+    const props = Object.assign({}, META[name].defaults, { showTaps });
+    const inst = new SCREENS[name](props); inst.__host = host; inst.__name = name;
+    live[name] = { inst, root: document.createElement('div'), mounted: false };
+  }
+  return live[name];
+}
+function render(inst, prev) {
+  const rec = live[inst.__name]; if (!rec) return;
+  inst.props = Object.assign({}, inst.props, { showTaps });
+  const tpl = document.getElementById('tpl-' + inst.__name);
+  const kids = build(tpl.content, inst.renderVals() || {}, []);
+  patchKids(rec.root, kids);
+  if (!rec.mounted) { rec.mounted = true; inst.componentDidMount && inst.componentDidMount(); }
+  else if (prev !== undefined || true) inst.componentDidUpdate && inst.componentDidUpdate(inst.props, prev || {});
+}
+function go(name, push = true) {
+  const rec = instance(name);
+  if (current !== name) { screenEl.replaceChildren(rec.root); current = name; }
+  render(rec.inst);
+  for (const b of navEl.children) b.setAttribute('aria-current', String(b.dataset.s === name));
+  if (push) { try { history.replaceState(null, '', '#' + META[name].hash); } catch (e) {} }
+}
+Object.keys(META).forEach((name, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.s = name;
+  const n = document.createElement('span'); n.textContent = String(i + 1); b.append(n, document.createTextNode(META[name].label));
+  b.addEventListener('click', () => go(name)); navEl.appendChild(b);
+});
+document.getElementById('restart').addEventListener('click', () => { for (const k in live) delete live[k]; current = null; go('Teaser'); });
+document.getElementById('taps').addEventListener('change', (e) => { showTaps = e.target.checked; if (current) render(live[current].inst); });
+const fromHash = () => { const h = (location.hash || '').slice(1); return Object.keys(META).find((k) => META[k].hash === h) || 'Teaser'; };
+window.addEventListener('hashchange', () => go(fromHash(), false));
+function fit() {
+  const narrow = innerWidth <= 760;
+  const availH = innerHeight - (narrow ? 40 : 48) - 24, availW = Math.min(innerWidth - 32, 440) - 24;
+  const k = Math.min(1, availH / 844, availW / 390, narrow ? 1 : 1);
+  const kk = narrow ? Math.min(1, availW / 390) : k;
+  screenEl.style.transform = 'scale(' + kk + ')';
+  fitEl.style.width = (390 * kk) + 'px'; fitEl.style.height = (844 * kk) + 'px';
+  fitEl.style.borderRadius = screenEl.style.borderRadius = (40 * kk >= 20 ? 40 : 20) + 'px';
+}
+const ro = new ResizeObserver(fit); ro.observe(document.body); fit();
+go(fromHash(), false);
+}
+</script>
+</body>
+</html>
