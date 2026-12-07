@@ -132,17 +132,28 @@ button,input{font-family:inherit}button{cursor:pointer}
 </header>
 <div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid #EEEEEE">
 <a href="Teaser.dc.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #444; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Beauty Concierge</a>
-<span style="font-size: 13px; color: #9A9A9A">/</span>
-<span style="font-size: 13px; font-weight: 600; padding-left: 4px">Fragrance Finder</span>
+<span style="flex: 1"></span>
+<a href="#" style="padding: 6px 4px; font-size: 13px; color: #555; text-underline-offset: 3px">About Fragrance Finder</a>
+<a href="#" style="padding: 6px 8px; font-size: 13px; color: #555; text-underline-offset: 3px">FAQ’s</a>
 </div>
 
 <main ref="{{ mainRef }}" style="flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ intro }}</p>
+<sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: 24px">
+<h1 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1.05; letter-spacing: -0.01em">Find <em style="font-style: italic">your</em><br><span style="font-weight: 500">perfect scent</span></h1>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #222; max-width: 330px">Thoughtfully curated by fragrance experts to help you find your signature scent.</p>
+<div style="margin: 26px -16px 0; padding: 0 16px; align-self: stretch; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{ startOpts }}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{ o.pick }}" style="flex: none; height: 48px; padding: 0 20px; border: 0; background: #EDEDED; color: #111; font-size: 16px">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-for list="{{ convo }}" as="c" hint-placeholder-count="1">
-<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ c.q }}</p>
+<sc-if value="{{ c.hasQ }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 16px; line-height: 1.5">{{ c.q }}</p></sc-if>
 <div style="align-self: flex-end; max-width: 80%; min-height: 48px; box-sizing: border-box; padding: 12px 22px; border-radius: 0; background: #EDEDED; font-size: 16px; display: flex; align-items: center">{{ c.a }}</div>
 </sc-for>
-<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ showAsk }}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 16px; line-height: 1.5">{{ currentQ }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
 <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
@@ -201,11 +212,13 @@ button,input{font-family:inherit}button{cursor:pointer}
 </main>
 
 <div style="padding: 10px 16px 18px">
+<sc-if value="{{ hasActions }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; gap: 8px; overflow-x: auto; margin-bottom: 10px">
 <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
 <button type="button" onClick="{{ a.run }}" style="flex: none; height: 44px; padding: 0 18px; border: 0; background: #EDEDED; color: #111; font-size: 14px">{{ a.label }}</button>
 </sc-for>
 </div>
+</sc-if>
 <div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 14px; border: 1px solid #BDBDBD">
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Message the concierge</label>
 <input id="q" type="text" enterkeyhint="search" value="{{ draft }}" onChange="{{ onType }}" onKeyDown="{{ onKey }}" placeholder="Search for your perfect match…" style="flex: 1; border: 0; outline: none; font-size: 15px; color: #111">
@@ -564,11 +577,11 @@ class Component extends DCLogic {
     return {
       intro: 'Welcome to the Fragrance Finder. Let’s find a scent you’ll love.',
       steps: [
-        { q: 'How would you like to search?', opts: ['Search by notes', 'By occasion', 'By mood', 'Similar to a scent I love'] },
-        { q: (a) => a[0] === 'Search by notes' ? 'Which note or scent direction interests you most?' : a[0] === 'By occasion' ? 'What’s the occasion?' : a[0] === 'By mood' ? 'How do you want to feel?' : 'Which fragrance do you love? Pick one or type it below.',
-          opts: (a) => a[0] === 'Search by notes' ? ['Vanilla & gourmand', 'Fresh & citrus', 'Floral', 'Woody & amber'] : a[0] === 'By occasion' ? ['Date night', 'Everyday office', 'Holiday', 'Special event'] : a[0] === 'By mood' ? ['Confident', 'Calm', 'Romantic', 'Energised'] : ['[FRAGRANCE A]', '[FRAGRANCE B]', '[FRAGRANCE C]'] }
+        { q: 'How would you like to search?', opts: ['Search by notes', 'Search favorites', 'Women’s fragrances', 'Men’s fragrances', 'By occasion', 'By mood'] },
+        { q: (a) => a[0] === 'Search by notes' ? 'Which note or scent direction interests you most?' : /fragrances$/.test(a[0]) ? 'Which scent family do you prefer?' : a[0] === 'By occasion' ? 'What’s the occasion?' : a[0] === 'By mood' ? 'How do you want to feel?' : 'Which fragrance do you love? Pick one or type it below.',
+          opts: (a) => a[0] === 'Search by notes' || /fragrances$/.test(a[0]) ? ['Vanilla & gourmand', 'Fresh & citrus', 'Floral', 'Woody & amber'] : a[0] === 'By occasion' ? ['Date night', 'Everyday office', 'Holiday', 'Special event'] : a[0] === 'By mood' ? ['Confident', 'Calm', 'Romantic', 'Energised'] : ['[FRAGRANCE A]', '[FRAGRANCE B]', '[FRAGRANCE C]'] }
       ],
-      result: (a) => a[0] === 'Search by notes' ? 'Here is a curated edit for ' + note(a) + ' fragrances, balancing signature scents with new discoveries. Highly suited to autumn and winter.' : a[0] === 'By occasion' ? 'Here’s an edit for ' + note(a) + ', from easy-to-wear favourites to something more daring.' : a[0] === 'By mood' ? 'Here are scents to help you feel ' + note(a) + ', mixing signatures with new discoveries.' : 'Here are scents with a similar character to ' + a[1] + ', so you can find your next favourite.',
+      result: (a) => /fragrances$/.test(a[0]) ? 'Here is a curated edit of ' + a[0].toLowerCase() + ' in the ' + note(a) + ' family, balancing signature scents with new discoveries.' : a[0] === 'Search by notes' ? 'Here is a curated edit for ' + note(a) + ' fragrances, balancing signature scents with new discoveries. Highly suited to autumn and winter.' : a[0] === 'By occasion' ? 'Here’s an edit for ' + note(a) + ', from easy-to-wear favourites to something more daring.' : a[0] === 'By mood' ? 'Here are scents to help you feel ' + note(a) + ', mixing signatures with new discoveries.' : 'Here are scents with a similar character to ' + a[1] + ', so you can find your next favourite.',
       items: (a) => picks[a[1]] || picks['Vanilla & gourmand'],
       typedResult: (t) => 'Here’s a curated edit inspired by “' + t + '”, balancing signature scents with new discoveries.',
       typedItems: (t) => {
@@ -609,7 +622,9 @@ class Component extends DCLogic {
       isUp: s.rate === 'up', isDown: s.rate === 'down',
       rateUp: () => set({ rate: s.rate === 'up' ? null : 'up' }), rateDown: () => set({ rate: s.rate === 'down' ? null : 'down' }),
       upStyle: s.rate === 'up' ? 'background:#111;color:#fff' : 'background:#fff;color:#111', downStyle: s.rate === 'down' ? 'background:#111;color:#fff' : 'background:#fff;color:#111',
-      convo: typed ? [{ q: '', a: typed }] : a.map((v, i) => ({ q: stepAt(i).q, a: v })),
+      convo: typed ? [{ q: '', hasQ: false, a: typed }] : a.map((v, i) => ({ q: stepAt(i).q, hasQ: i > 0, a: v })),
+      isStart: !typed && n === 0, showAsk: asking && n > 0, hasActions: !asking,
+      startOpts: stepAt(0).opts.map((l) => ({ label: l, pick: () => answer(l) })),
       asking, done: !asking, currentQ: cur ? cur.q : '',
       opts: cur ? cur.opts.map((l) => ({ label: l, pick: () => answer(l) })) : [],
       resultText: asking ? '' : (typed ? C.typedResult(typed) : C.result(a)), resultTitle: C.resultTitle || 'Recommended items',
