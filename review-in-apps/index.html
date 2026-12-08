@@ -38,7 +38,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .small{font-size:13px;color:var(--dim)}
 .phone-slot{flex:0 0 auto}
 .phone{width:414px;height:868px;background:#0b0b0d;border-radius:56px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px #2a2a30;transform-origin:top left}
-#screen{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:#fff;color:#000;font-family:Inter,system-ui,sans-serif}
+#screen{color-scheme:light;width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:#fff;color:#000;font-family:Inter,system-ui,sans-serif}
 @media(max-width:600px){.wrap{gap:36px;padding:28px 16px}}
 </style>
 <main class="wrap">
@@ -76,7 +76,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .cap{font-size:13px;color:#6b6b6b}
 .tag{background:#eaf1fb;color:#1c3f7a;font-size:10px;font-weight:600;letter-spacing:.06em;padding:4px 6px}
 .brand{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-input.f,textarea.f{border:1px solid #bdbdbd;border-radius:0;padding:14px 16px;font:16px Inter,system-ui,sans-serif;color:#000;width:100%}
+input.f,textarea.f{background:#fff;-webkit-appearance:none;appearance:none;border:1px solid #bdbdbd;border-radius:0;padding:14px 16px;font:16px Inter,system-ui,sans-serif;color:#000;width:100%}
 label.lb{font-size:16px;font-weight:600}
 @keyframes up{0%{transform:translateY(160%);opacity:0}65%{transform:translateY(-6px);opacity:1}100%{transform:none;opacity:1}}
 @keyframes down{to{transform:translateY(160%);opacity:0}}
@@ -183,7 +183,7 @@ const form=()=>{const p=st.product;return `<div style="position:absolute;inset:0
 <div style="display:flex;flex-direction:column;gap:10px"><label class="lb" for="rt">Review title</label><input class="f" id="rt" placeholder="What's most important to know?"></div>
 <div style="display:flex;flex-direction:column;gap:10px"><label class="lb" for="rn">Nickname</label><input class="f" id="rn"></div>
 <div>${[['quality','How would you rate the quality of this product?'],['value','How would you rate the value of this product?']].map(([k,q])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid #e6e6e6"><div style="font-size:15px;font-weight:500;line-height:1.45;max-width:160px">${q}</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div data-g="${k}" style="display:flex">${stars(k,28,36)}</div><div class="cap" id="cap-${k}">Click to rate</div></div></div>`).join('')}</div>
-<label style="display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;line-height:1.4"><input type="checkbox" style="width:24px;height:24px;margin:0;accent-color:#111;flex-shrink:0"><span>I have read and agreed to the <u>Terms of Use</u> and <u>Privacy Notice.</u></span></label>
+<label style="display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;line-height:1.4"><input type="checkbox" style="width:24px;height:24px;margin:0;accent-color:#111;flex-shrink:0;background:#fff"><span>I have read and agreed to the <u>Terms of Use</u> and <u>Privacy Notice.</u></span></label>
 </div></div>
 <div style="flex-shrink:0;border-top:1px solid #e6e6e6;padding:14px 16px 26px"><button class="btn" style="width:100%" data-act="submit">Submit Review</button></div></div>`};
 
