@@ -28,3 +28,12 @@ Open either file in a browser, or view them on GitHub Pages.
 - **Services & Events:** category tabs, service cards, store → date → time booking and an FAQ.
 
 Tap markers can be switched off beside the phone. Brand names, product images and prices are placeholders.
+
+## Review in-app messages
+
+`review-in-apps/index.html` is the clickable prototype of the Bazaarvoice review prompts shown over the app homepage. Pick an option from the list beside the phone and switch between the two scenarios with the tabs:
+
+- **1 product:** the message's main button opens the Write a Review form.
+- **2+ products:** it opens Order Details, where each item has its own Write a Review button.
+
+Options: A animated bottom pill, B expanding pill, C bottom sheet, D centre modal, E side slide-in card, F corner mini pill, G docked bar above the tab bar. Restart replays the current option; after closing a message, tap Home in the tab bar to show it again. Brand names, order details and dates are placeholders.
