@@ -31,8 +31,8 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .panel h1{margin:0;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 .panel p{margin:0;color:var(--mute);font-size:17px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #3a3a42}
-.tabs button{height:58px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.tabs button b{font-size:15px;font-weight:600}.tabs button span{font-size:12px;opacity:.7}
+.tabs button{min-height:64px;padding:8px;border:0;border-left:1px solid #3a3a42;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}.tabs button:first-child{border-left:0}
+.tabs button b{font-size:14px;font-weight:600;line-height:1.25;text-wrap:balance}.tabs button span{font-size:12px;line-height:1.2;opacity:.7}
 .tabs button[aria-selected=true]{background:#fff;color:#111}
 .list{border-top:1px solid var(--line)}
 .list button{width:100%;display:flex;gap:24px;align-items:center;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);text-align:left}
@@ -64,9 +64,9 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <p>Clickable prototypes of the Bazaarvoice review prompts on the homepage. Pick an option and a scenario on the left, adjust its settings on the right, then tap through it on the phone.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Scenario">
-<button role="tab" data-multi="1" aria-selected="true"><b>Multiple products</b><span>Opens order details</span></button>
-<button role="tab" data-multi="5" aria-selected="false"><b>More than 2 products</b><span>Opens order details</span></button>
-<button role="tab" data-multi="0" aria-selected="false"><b>Only 1 product</b><span>Opens the review form</span></button>
+<button role="tab" data-multi="1" aria-selected="true"><b>Multiple products</b><span>Order details</span></button>
+<button role="tab" data-multi="5" aria-selected="false"><b>More than 2 products</b><span>Order details</span></button>
+<button role="tab" data-multi="0" aria-selected="false"><b>Only 1 product</b><span>Review form</span></button>
 </div>
 <div class="list" id="list"></div>
 <div class="row"><button class="restart" id="restart">Restart</button><span class="small">After closing a message, tap Home in the tab bar to show it again.</span></div>
@@ -140,11 +140,11 @@ const X='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="cur
 const XS='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const star=(size,fill)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="#000" stroke-width="1.1" aria-hidden="true"><path d="${S}"/></svg>`;
-const DRESS={brand:'Zimmermann',name:'Sleeveless Lace Dress',img:'assets/dress.png',meta:'Ivory · Size [SIZE] · Qty 1'};
+const DRESS={brand:'Zimmermann',name:'Sleeveless Lace Dress',img:'assets/dress-v2.png',meta:'Ivory · Size [SIZE] · Qty 1'};
 const LIP={brand:'Chanel',name:'Rouge Coco Lipstick',img:'assets/lipstick.png',meta:'Shade [SHADE] · Qty 1'};
 const COLOGNE={brand:'Jo Malone London',name:'Myrrh & Tonka Cologne Intense',img:'assets/cologne.png',meta:'100ml · Qty 1'};
-const MIDI={brand:'Zimmermann',name:'Lace Midi Dress',img:'assets/dress.png',meta:'Ivory · Size [SIZE] · Qty 1'};
-const CLUTCH={brand:'Zimmermann',name:'Shell Clutch',img:'assets/clutch.png',meta:'Pearl · Qty 1'};
+const MIDI={brand:'Zimmermann',name:'Lace Midi Dress',img:'assets/dress-v2.png',meta:'Ivory · Size [SIZE] · Qty 1'};
+const CLUTCH={brand:'Zimmermann',name:'Shell Clutch',img:'assets/clutch-v2.png',meta:'Pearl · Qty 1'};
 const OPTS=[
  ['A','Corner mini pill','Slides in from the right to a bottom corner'],
  ['B','Animated bottom pill','Slides in from the right, just above the tab bar'],
@@ -164,7 +164,7 @@ const ptext=()=>`<span style="font-size:14px;font-weight:600;line-height:1.3;tex
 const SUB=()=>st.multi?`${NI()} items delivered [DATE]`:'Zimmermann Sleeveless Lace Dress · Delivered [DATE]';
 const CTA=()=>st.multi?'Review Items':'Write a Review';
 /* Multiple products: three overlapping images. stackR = 3:4 portrait tiles, stackC = round (pills) */
-const PICS=['assets/dress.png','assets/clutch.png','assets/lipstick.png'];
+const PICS=['assets/dress-v2.png','assets/clutch-v2.png','assets/lipstick.png'];
 const NI=()=>st.more?5:2;
 const ITEMS=()=>st.more?[DRESS,CLUTCH,LIP,COLOGNE,MIDI]:[DRESS,CLUTCH];
 const SLOTS=()=>st.more?[PICS[0],PICS[1],'+N']:[PICS[0],PICS[1]];  /* max 2 images; +N tile only when there are more than 3 */
@@ -173,7 +173,7 @@ const MORE=(fs,cover,vis,b)=>`<span style="position:absolute;top:50%;left:${cove
 const stackR=w=>{const h=Math.round(w*4/3),o=Math.round(w/2);return `<div style="position:relative;width:${w+o*(SLOTS().length-1)}px;height:${h}px;flex-shrink:0">${SLOTS().map((src,i)=>`<div style="position:absolute;left:${i*o}px;top:0;width:${w}px;height:${h}px;z-index:${5-i};background:${src=='+N'?'#dedede':'#f5f5f5'};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.max(10,Math.min(14,Math.round(o/2.2))),w-o,o,2):`<img src="${src}" alt="" style="max-width:${w-12}px;max-height:${h-12}px;display:block">`}</div>`).join('')}</div>`};
 const rowR=w=>{const h=Math.round(w*4/3);return `<div style="display:flex;flex-shrink:0">${SLOTS().map((src,i)=>`<div style="position:relative;z-index:${5-i};margin-left:${i?-16:0}px;width:${w}px;height:${h}px;background:${src=='+N'?'#dedede':'#f5f5f5'};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.max(12,Math.min(16,Math.round(w/6))),16,w-16,2):`<img src="${src}" alt="" style="max-width:${w-12}px;max-height:${h-12}px;display:block">`}</div>`).join('')}</div>`};
 const stackC=(d,ring)=>{const o=Math.round(d*.55);return `<span style="position:relative;display:block;width:${d+o*(SLOTS().length-1)}px;height:${d}px;flex-shrink:0">${SLOTS().map((src,i)=>`<span style="position:absolute;left:${i*o}px;top:0;width:${d}px;height:${d}px;z-index:${5-i};box-sizing:border-box;border-radius:50%;border:2px solid ${ring};background:${src=='+N'?'#dedede':'#f5f5f5'};display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(10,d-o,o,2):`<img src="${src}" alt="" style="max-width:${d-10}px;max-height:${d-8}px;display:block">`}</span>`).join('')}</span>`};
-const thumbs=(w,h)=>st.multi?stackR(Math.round(h*3/4)):`<div class="tile" style="width:${w}px;height:${h}px;flex-shrink:0"><img src="assets/dress.png" alt="" style="max-height:${h-8}px"></div>`;
+const thumbs=(w,h)=>st.multi?stackR(Math.round(h*3/4)):`<div class="tile" style="width:${w}px;height:${h}px;flex-shrink:0"><img src="assets/dress-v2.png" alt="" style="max-height:${h-8}px"></div>`;
 const out=()=>st.msg==='out';
 
 /* Pill settings (options A and E): colour, transparency, image, position */
@@ -187,7 +187,7 @@ const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
 const icon=()=>{const d=cfg.color==='black';
   if(cfg.img==='star')return `<span style="width:40px;height:40px;border-radius:50%;background:${d?'#fff':'#111'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="${d?'#111':'#fff'}" aria-hidden="true"><path d="${S}"/></svg></span>`;
   if(st.multi)return stackC(36,d?'#111':'#fff');
-  return `<span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/dress.png" alt="" style="max-height:33px"></span>`};
+  return `<span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/dress-v2.png" alt="" style="max-height:33px"></span>`};
 
 const MSG={
 A:()=>{const r=cfg.pos==='right';return `<div class="${r?(out()?'a-outR':'a-inR'):(out()?'a-outL':'a-inL')}" style="position:absolute;bottom:103px;${r?'right':'left'}:16px;display:flex;align-items:center;height:58px;border-radius:29px;${skin()}">
@@ -200,18 +200,18 @@ C:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria
 <div class="handle"><i></i></div><div class="hdr">${st.multi?'Review Your Purchases':'Rate Your Purchase'}</div>
 ${st.multi?`<div class="tile" style="height:170px">${rowR(88)}</div>
 <div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${NI()} items from order #[NUMBER] were delivered on [DATE].</div></div>`
-:`<div class="tile" style="height:170px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:142px"></div>
+:`<div class="tile" style="height:170px"><img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:142px"></div>
 <div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:600">${T()}</div><div class="cap" style="margin-top:4px">${SUB()}</div>
 <div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:8px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:4px">Click to rate</div></div>`}
 <div style="padding:24px 16px 32px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 D:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div class="${out()?'a-popOut':'a-pop'}" role="dialog" style="position:absolute;left:16px;right:16px;top:160px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div class="hdr" style="height:56px">${st.multi?'Review Your Purchases':'Review Your Purchase'}<button class="x" data-act="close" aria-label="Close" style="top:6px">${X}</button></div>
-<div class="tile" style="height:180px">${st.multi?rowR(92):'<img src="assets/dress.png" alt="Sleeveless lace dress" style="height:150px">'}</div>
+<div class="tile" style="height:180px">${st.multi?rowR(92):'<img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:150px">'}</div>
 <div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?`${NI()} items from order #[NUMBER] were delivered.`:'Zimmermann Sleeveless Lace Dress · Delivered [DATE]'}</div></div>
 <div style="padding:24px 16px 16px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 E:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:${cfg.shadow==='on'?'0 16px 40px rgba(0,0,0,.25),':''}0 0 0 1px rgba(0,0,0,.06);display:flex">
-<div class="tile" style="width:${st.multi?112:104}px;flex-shrink:0;position:relative">${st.multi?stackR(48):'<img src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">'}</div>
+<div class="tile" style="width:${st.multi?112:104}px;flex-shrink:0;position:relative">${st.multi?stackR(48):'<img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:118px">'}</div>
 <div style="flex:1;padding:16px 16px 16px 16px;display:flex;flex-direction:column;gap:4px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
 <div style="font-size:15px;font-weight:600;line-height:1.3;padding-right:24px">${T()}</div><div style="font-size:12px;color:#6b6b6b;line-height:1.4">${st.multi?`${NI()} items from order #[NUMBER] were delivered.`:SUB()}</div>
 <button class="btn sm" style="margin-top:4px;font-size:14px" data-act="primary">${CTA()}</button></div></div>`,
