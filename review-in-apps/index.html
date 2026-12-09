@@ -21,25 +21,25 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 </head>
 <body>
 <style>
-.wrap{min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:72px;padding:48px 32px}
-.panel{flex:0 1 440px;display:flex;flex-direction:column;gap:26px}
+.wrap{min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px;padding:32px 32px}
+.panel{flex:0 1 440px;display:flex;flex-direction:column;gap:24px}
 .panel h1{margin:0;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 .panel p{margin:0;color:var(--mute);font-size:17px}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #3a3a42}
-.tabs button{height:58px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs button{height:58px;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .tabs button b{font-size:15px;font-weight:600}.tabs button span{font-size:12px;opacity:.7}
 .tabs button[aria-selected=true]{background:#fff;color:#111}
 .list{border-top:1px solid var(--line)}
-.list button{width:100%;display:flex;gap:22px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);text-align:left}
+.list button{width:100%;display:flex;gap:24px;align-items:center;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);text-align:left}
 .list .l{width:18px;font-size:15px}.list .n{display:block;font-size:19px}.list .d{display:block;font-size:13px;color:var(--dim)}
 .list button[aria-pressed=true]{color:#fff}.list button[aria-pressed=true] .n,.list button[aria-pressed=true] .l{font-weight:700}
-.row{display:flex;align-items:center;gap:18px}
-.restart{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;padding:14px;line-height:1;border:1.5px solid #fff;background:none;color:#fff;font-size:16px;font-weight:600}
+.row{display:flex;align-items:center;gap:16px}
+.restart{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;height:44px;padding:0 16px;line-height:1;border:1.5px solid #fff;background:none;color:#fff;font-size:15px;font-weight:600}
 .small{font-size:13px;color:var(--dim)}
-.cfg[hidden],.cfg-row[hidden]{display:none}.cfg{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);background:#1c1c21}
-.cfg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cfg[hidden],.cfg-row[hidden]{display:none}.cfg{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);background:#1c1c21}
+.cfg-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .cfg h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.02em}
-.cfg-row{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px}
+.cfg-row{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:16px}
 .cfg-row>span{font-size:14px;color:var(--mute)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #3a3a42}
 .seg button{height:38px;border:0;background:transparent;color:#fff;font-size:14px;font-weight:500}
@@ -48,19 +48,19 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .cfg-note{font-size:13px;color:var(--dim)}.cfg-note button{border:0;background:none;color:#fff;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
 .share{border:0;background:none;color:var(--mute);font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
 .phone-slot{flex:0 0 auto}
-.phone{width:414px;height:868px;background:#0b0b0d;border-radius:56px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px #2a2a30;transform-origin:top left}
+.phone{width:414px;height:868px;background:#0b0b0d;border-radius:56px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px #2a2a30;transform-origin:top left}
 #screen{color-scheme:light;width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:#fff;color:#000;font-family:Inter,system-ui,sans-serif}
-@media(max-width:600px){.wrap{gap:36px;padding:28px 16px}}
+@media(max-width:600px){.wrap{gap:32px;padding:32px 16px}}
 </style>
 <main class="wrap">
 <section class="panel" aria-label="Prototype controls">
-<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:16px">
 <h1>Review In-App Messages</h1>
 <p>Clickable prototypes of the Bazaarvoice review prompts on the homepage. Pick an option and a scenario, tune the pill settings, then tap through it on the phone.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Scenario">
-<button role="tab" data-multi="0" aria-selected="true"><b>1 product</b><span>Opens the review form</span></button>
-<button role="tab" data-multi="1" aria-selected="false"><b>2+ products</b><span>Opens order details</span></button>
+<button role="tab" data-multi="1" aria-selected="true"><b>Multiple products</b><span>Opens order details</span></button>
+<button role="tab" data-multi="0" aria-selected="false"><b>Only 1 product</b><span>Opens the review form</span></button>
 </div>
 <div class="list" id="list"></div>
 <section class="cfg" aria-labelledby="cfg-h">
@@ -71,7 +71,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <div class="cfg-row" data-row="pos"><span id="lb-pos">Position</span><div class="seg" role="group" aria-labelledby="lb-pos" data-k="pos"><button data-v="left">Bottom left</button><button data-v="right">Bottom right</button></div></div>
 </section>
 <div class="row"><button class="restart" id="restart">Restart</button><span class="small">After closing a message, tap Home in the tab bar to show it again.</span></div>
-<p class="small" style="font-size:13px">Brand names, order details and dates are placeholders. The page address keeps your choices, so you can <button class="share" id="copy">copy a link</button> to this exact variant.</p>
+<p class="small" style="font-size:13px">Order details and dates are placeholders. The page address keeps your choices, so you can <button class="share" id="copy">copy a link</button> to this exact variant.</p>
 </section>
 <div class="phone-slot" id="slot"><div class="phone" id="phone"><div id="screen" aria-live="polite"></div></div></div>
 </main>
@@ -80,7 +80,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 /* phone screen UI */
 #screen .home{width:390px;display:block}
 .ghost{position:absolute;left:0;top:758px;width:78px;height:60px;border:0;background:transparent;opacity:0}
-.btn{height:54px;border:0;border-radius:0;background:#111;color:#fff;font:500 16px Inter,system-ui,sans-serif}
+.btn{height:44px;padding:0 16px;border:0;border-radius:0;background:#111;color:#fff;font:500 15px Inter,system-ui,sans-serif}
 .btn.sm{height:44px;font-size:15px}.btn.out{background:#fff;color:#111;border:1px solid #111}
 .x{width:44px;height:44px;border:0;background:transparent;color:#000;display:flex;align-items:center;justify-content:center}
 .badge{position:absolute;top:-16px;right:-16px;width:44px;height:44px;border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
@@ -89,12 +89,12 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .scrim{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,.55)}
 .hdr{position:relative;height:54px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e6e6e6;font-size:18px;font-weight:600}
 .hdr .x{position:absolute;right:4px;top:5px}.hdr .back{position:absolute;left:4px;top:5px}
-.handle{padding-top:10px;display:flex;justify-content:center}.handle i{width:40px;height:4px;border-radius:2px;background:#111}
+.handle{padding-top:8px;display:flex;justify-content:center}.handle i{width:40px;height:4px;border-radius:2px;background:#111}
 .star{border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center}
 .cap{font-size:13px;color:#6b6b6b}
-.tag{background:#eaf1fb;color:#1c3f7a;font-size:10px;font-weight:600;letter-spacing:.06em;padding:4px 6px}
+.tag{background:#eaf1fb;color:#1c3f7a;font-size:10px;font-weight:600;letter-spacing:.06em;padding:4px 8px}
 .brand{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-input.f,textarea.f{background:#fff;-webkit-appearance:none;appearance:none;border:1px solid #bdbdbd;border-radius:0;padding:14px 16px;font:16px Inter,system-ui,sans-serif;color:#000;width:100%}
+input.f,textarea.f{background:#fff;-webkit-appearance:none;appearance:none;border:1px solid #bdbdbd;border-radius:0;padding:16px 16px;font:16px Inter,system-ui,sans-serif;color:#000;width:100%}
 label.lb{font-size:16px;font-weight:600}
 /* iOS-native motion only: UIKit/SwiftUI default spring (no overshoot), sheet presentation, alert presentation,
    navigation push/pop, dimming fade and the SF Symbols wiggle effect. --ios approximates the system spring. */
@@ -124,8 +124,8 @@ const X='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="cur
 const XS='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const star=(size,fill)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="#000" stroke-width="1.1" aria-hidden="true"><path d="${S}"/></svg>`;
-const DRESS={brand:'[Brand]',name:'Sleeveless Lace Dress',img:'assets/dress.png',meta:'Ivory · Size [SIZE] · Qty 1'};
-const CLUTCH={brand:'[Brand]',name:'Shell Clutch',img:'assets/clutch.png',meta:'Pearl · Qty 1'};
+const DRESS={brand:'Zimmermann',name:'Sleeveless Lace Dress',img:'assets/dress.png',meta:'Ivory · Size [SIZE] · Qty 1'};
+const CLUTCH={brand:'Zimmermann',name:'Shell Clutch',img:'assets/clutch.png',meta:'Pearl · Qty 1'};
 const OPTS=[
  ['A','Corner mini pill','Slides in from the right to a bottom corner'],
  ['B','Animated bottom pill','Slides up just above the tab bar'],
@@ -133,16 +133,18 @@ const OPTS=[
  ['D','Centre modal','Pops in over a dimmed page'],
  ['E','Side slide-in card','Slides in from the right edge'],
  ['F','Docked bar','Rises from behind the tab bar']];
-let st={opt:'A',multi:false};
+let st={opt:'A',multi:true};
 const fresh=()=>({screen:'home',msg:'in',card:false,product:DRESS,rating:0,fromOrder:false});
 Object.assign(st,fresh());
 const scr=document.getElementById('screen');
 let timer;
 
-const T=()=>st.multi?'Review your recent purchase':'Review your new dress from [Brand]';
-const SUB=()=>st.multi?'2 items delivered [DATE]':'[Brand] Sleeveless Lace Dress · Delivered [DATE]';
+const T=()=>st.multi?'Review your recent purchase':'Review your new dress';
+const PSUB=()=>st.multi?'2 items delivered [DATE]':'Zimmermann Sleeveless Lace Dress';
+const ptext=()=>`<span style="font-size:14px;font-weight:600;line-height:1.3;text-align:left">${T()}</span>`;
+const SUB=()=>st.multi?'2 items delivered [DATE]':'Zimmermann Sleeveless Lace Dress · Delivered [DATE]';
 const CTA=()=>st.multi?'Review Items':'Write a Review';
-const thumbs=(w,h)=>`<div style="position:relative;width:${w+10}px;height:${h+10}px;flex-shrink:0">${st.multi?`<div class="tile" style="position:absolute;left:10px;top:0;width:${w}px;height:${h}px;background:#ececec"><img src="assets/clutch.png" alt="" style="max-width:${w-8}px"></div>`:''}<div class="tile" style="position:absolute;left:0;bottom:0;width:${w}px;height:${h}px;border:2px solid #fff"><img src="assets/dress.png" alt="" style="max-height:${h-8}px"></div></div>`;
+const thumbs=(w,h)=>`<div style="position:relative;width:${w}px;height:${h}px;flex-shrink:0"><div class="tile" style="width:${w}px;height:${h}px"><img src="assets/dress.png" alt="" style="max-height:${h-8}px"></div>${st.multi?`<div style="position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;border:2px solid #fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">+1</div>`:''}</div>`;
 const out=()=>st.msg==='out';
 
 /* Pill settings (options A and E): colour, transparency, image, position */
@@ -155,37 +157,37 @@ const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
    :`background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 55%),rgba(255,255,255,.7);color:#111;border:.5px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.04);backdrop-filter:blur(18px) saturate(190%) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.04),0 12px 30px rgba(0,0,0,.16);`};
 const icon=()=>{const d=cfg.color==='black';
   if(cfg.img==='star')return `<span style="width:40px;height:40px;border-radius:50%;background:${d?'#fff':'#111'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="${d?'#111':'#fff'}" aria-hidden="true"><path d="${S}"/></svg></span>`;
-  return `<span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/dress.png" alt="" style="max-height:33px">${st.multi?`<span style="position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:${d?'#fff':'#111'};color:${d?'#111':'#fff'};font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span>`:''}</span>`};
+  return `<span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:${st.multi?8:0}px"><img src="assets/dress.png" alt="" style="max-height:33px">${st.multi?`<span style="position:absolute;right:-8px;top:-4px;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:2px solid ${d?'#111':'#fff'};background:${d?'#fff':'#111'};color:${d?'#111':'#fff'};font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">+1</span>`:''}</span>`};
 
 const MSG={
 A:()=>{const r=cfg.pos==='right';return `<div class="${r?(out()?'a-outR':'a-inR'):(out()?'a-outL':'a-inL')}" style="position:absolute;bottom:103px;${r?'right':'left'}:16px;display:flex;align-items:center;height:58px;border-radius:29px;${skin()}">
-<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:10px;font:600 13px Inter,sans-serif;color:inherit">${icon()}${st.multi?'Review your recent purchase':'Review your new dress'}</button></div>`},
-B:()=>`<div style="position:absolute;left:16px;right:16px;bottom:103px;display:flex"><div role="button" tabindex="0" data-act="primary" class="${out()?'a-down':'a-up'}" style="position:relative;flex:1;display:flex;align-items:center;min-height:52px;padding:4px 8px 4px 6px;cursor:pointer;border-radius:30px;${skin()}">
+<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:inherit">${icon()}${ptext()}</button></div>`},
+B:()=>`<div style="position:absolute;left:16px;right:16px;bottom:103px;display:flex"><div role="button" tabindex="0" data-act="primary" class="${out()?'a-down':'a-up'}" style="position:relative;flex:1;display:flex;align-items:center;min-height:52px;padding:4px 8px 4px 4px;cursor:pointer;border-radius:30px;${skin()}">
 ${icon()}
-<div style="flex:1;min-width:0;padding:0 10px 0 12px;font-size:14px;font-weight:500;line-height:1.3">${T()}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-right:8px"><path d="M9 6l6 6-6 6"/></svg></div></div>`,
+<div style="flex:1;min-width:0;padding:0 8px 0 16px">${ptext()}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-right:8px"><path d="M9 6l6 6-6 6"/></svg></div></div>`,
 C:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
 <div class="${out()?'a-sheetOut':'a-sheet'}" role="dialog" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">${st.multi?'Review Your Purchases':'Rate Your Purchase'}</div>
-${st.multi?`<div class="tile" style="height:170px;gap:28px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:138px"><img src="assets/clutch.png" alt="Shell clutch" style="width:120px"></div>
-<div style="padding:20px 24px 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">2 items from order #[NUMBER] were delivered on [DATE]. Tell other shoppers what you think.</div></div>`
+${st.multi?`<div class="tile" style="height:170px;gap:32px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:138px"><img src="assets/clutch.png" alt="Shell clutch" style="width:120px"></div>
+<div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">2 items from order #[NUMBER] were delivered on [DATE].</div></div>`
 :`<div class="tile" style="height:170px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:142px"></div>
-<div style="padding:20px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:600">${T()}</div><div class="cap" style="margin-top:4px">${SUB()}</div>
-<div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:10px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:6px">Click to rate</div></div>`}
-<div style="padding:24px 16px 30px;display:flex;flex-direction:column;gap:10px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
+<div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:600">${T()}</div><div class="cap" style="margin-top:4px">${SUB()}</div>
+<div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:8px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:4px">Click to rate</div></div>`}
+<div style="padding:24px 16px 32px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 D:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div class="${out()?'a-popOut':'a-pop'}" role="dialog" style="position:absolute;left:16px;right:16px;top:160px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div class="hdr" style="height:56px">${st.multi?'Review Your Purchases':'Review Your Purchase'}<button class="x" data-act="close" aria-label="Close" style="top:6px">${X}</button></div>
 <div class="tile" style="height:180px;gap:24px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:${st.multi?146:150}px">${st.multi?'<img src="assets/clutch.png" alt="Shell clutch" style="width:116px">':''}</div>
-<div style="padding:20px 20px 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?'2 items from order #[NUMBER] were delivered. Review them from your order.':'Delivered [DATE]. Your review helps other shoppers find the right fit.'}</div></div>
-<div style="padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
+<div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?'2 items from order #[NUMBER] were delivered.':'Zimmermann Sleeveless Lace Dress · Delivered [DATE]'}</div></div>
+<div style="padding:24px 16px 16px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 E:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.06);display:flex">
-<div class="tile" style="width:104px;flex-shrink:0;position:relative"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">${st.multi?'<div style="position:absolute;right:6px;bottom:6px;background:#111;color:#fff;font-size:11px;font-weight:600;padding:3px 6px">+1</div>':''}</div>
-<div style="flex:1;padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:6px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
-<div style="font-size:15px;font-weight:600;line-height:1.3;padding-right:26px">${T()}</div><div style="font-size:12px;color:#6b6b6b;line-height:1.4">${st.multi?'[Brand] Sleeveless Lace Dress and 1 more item · Delivered [DATE]':SUB()}</div>
+<div class="tile" style="width:104px;flex-shrink:0;position:relative"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">${st.multi?'<div style="position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">+1</div>':''}</div>
+<div style="flex:1;padding:16px 16px 16px 16px;display:flex;flex-direction:column;gap:4px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
+<div style="font-size:15px;font-weight:600;line-height:1.3;padding-right:24px">${T()}</div><div style="font-size:12px;color:#6b6b6b;line-height:1.4">${st.multi?'Zimmermann Sleeveless Lace Dress and 1 more item · Delivered [DATE]':SUB()}</div>
 <button class="btn sm" style="margin-top:4px;font-size:14px" data-act="primary">${CTA()}</button></div></div>`,
-F:()=>`<div style="position:absolute;left:0;right:0;bottom:87px;height:200px;overflow:hidden;pointer-events:none"><div class="${out()?'a-sink':'a-rise'}" role="status" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e3e3;box-shadow:0 -8px 20px rgba(0,0,0,.08);padding:14px 16px;display:flex;flex-direction:column;gap:12px;pointer-events:auto">
+F:()=>`<div style="position:absolute;left:0;right:0;bottom:87px;height:200px;overflow:hidden;pointer-events:none"><div class="${out()?'a-sink':'a-rise'}" role="status" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e3e3;box-shadow:0 -8px 20px rgba(0,0,0,.08);padding:16px 16px;display:flex;flex-direction:column;gap:16px;pointer-events:auto">
 <button class="x" data-act="close" aria-label="Close" style="position:absolute;right:4px;top:4px;width:40px;height:40px">${X}</button>
-<div style="display:flex;gap:12px;align-items:center;padding-right:28px">${thumbs(42,50)}<div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600;line-height:1.3">${T()}</div><div style="font-size:12px;color:#6b6b6b">${SUB()}</div></div></div>
+<div style="display:flex;gap:16px;align-items:center;padding-right:32px">${thumbs(42,50)}<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="font-size:15px;font-weight:600;line-height:1.3">${T()}</div><div style="font-size:12px;color:#6b6b6b">${SUB()}</div></div></div>
 <button class="btn sm" data-act="primary">${CTA()}</button></div></div>`
 };
 
@@ -196,29 +198,29 @@ const under=()=>st.fromOrder?order():'<img class="home" src="assets/home-beauty.
 const form=()=>{const p=st.product;return `${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden">
 <div class="handle"><i></i></div><div class="hdr" style="flex-shrink:0">Write a Review<button class="x" data-act="formBack" aria-label="Close">${X}</button></div>
 <div style="flex:1;overflow-y:auto">
-<div class="tile" style="height:170px;flex-direction:column;gap:8px"><img src="${p.img}" alt="${p.name}" style="height:116px;max-width:220px;object-fit:contain"><div style="text-align:center"><div class="brand">${p.brand}</div><div style="font-size:13px;color:#555">${p.name}</div></div></div>
-<div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:500">Overall Rating</div><div data-g="overall" style="display:flex;gap:8px;margin-top:10px">${stars('overall',46,52)}</div><div class="cap" id="cap-overall" style="margin-top:6px">Click to rate</div></div>
-<div style="padding:24px 16px;display:flex;flex-direction:column;gap:22px">
-<div style="border:1px solid #2e5aa7;background:#eef4fc;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:14px;color:#1c2b4a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Please write your review in English.</div>
-<div style="display:flex;flex-direction:column;gap:10px"><label class="lb" for="rv">Write a review</label><textarea class="f" id="rv" rows="3" maxlength="400" placeholder="What should other customers know?" style="resize:none"></textarea><div style="display:flex;justify-content:space-between;font-size:12px;color:#6b6b6b"><span>Message cannot contain emoji characters</span><span id="cnt">0/400</span></div></div>
-<div style="display:flex;flex-direction:column;gap:10px"><label class="lb" for="rt">Review title</label><input class="f" id="rt" placeholder="What's most important to know?"></div>
-<div style="display:flex;flex-direction:column;gap:10px"><label class="lb" for="rn">Nickname</label><input class="f" id="rn"></div>
-<div>${[['quality','How would you rate the quality of this product?'],['value','How would you rate the value of this product?']].map(([k,q])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid #e6e6e6"><div style="font-size:15px;font-weight:500;line-height:1.45;max-width:160px">${q}</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div data-g="${k}" style="display:flex">${stars(k,28,36)}</div><div class="cap" id="cap-${k}">Click to rate</div></div></div>`).join('')}</div>
-<label style="display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;line-height:1.4"><input type="checkbox" style="width:24px;height:24px;margin:0;accent-color:#111;flex-shrink:0;background:#fff"><span>I have read and agreed to the <u>Terms of Use</u> and <u>Privacy Notice.</u></span></label>
+<div class="tile" style="height:170px;flex-direction:column;gap:8px"><img src="${p.img}" alt="${p.name}" style="height:116px;max-width:220px;object-fit:contain"></div>
+<div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:500">Overall Rating</div><div data-g="overall" style="display:flex;gap:8px;margin-top:8px">${stars('overall',46,52)}</div><div class="cap" id="cap-overall" style="margin-top:4px">Click to rate</div></div>
+<div style="padding:24px 16px;display:flex;flex-direction:column;gap:24px">
+<div style="border:1px solid #2e5aa7;background:#eef4fc;padding:16px 16px;display:flex;align-items:center;gap:8px;font-size:14px;color:#1c2b4a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Please write your review in English.</div>
+<div style="display:flex;flex-direction:column;gap:8px"><label class="lb" for="rv">Write a review</label><textarea class="f" id="rv" rows="3" maxlength="400" placeholder="What should other customers know?" style="resize:none"></textarea><div style="display:flex;justify-content:space-between;font-size:12px;color:#6b6b6b"><span>Message cannot contain emoji characters</span><span id="cnt">0/400</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label class="lb" for="rt">Review title</label><input class="f" id="rt" placeholder="What's most important to know?"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label class="lb" for="rn">Nickname</label><input class="f" id="rn"></div>
+<div>${[['quality','How would you rate the quality of this product?'],['value','How would you rate the value of this product?']].map(([k,q])=>`<div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #e6e6e6"><div style="font-size:15px;font-weight:500;line-height:1.45;max-width:160px">${q}</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div data-g="${k}" style="display:flex">${stars(k,28,36)}</div><div class="cap" id="cap-${k}">Click to rate</div></div></div>`).join('')}</div>
+<label style="display:flex;align-items:center;gap:16px;font-size:15px;font-weight:500;line-height:1.4"><input type="checkbox" style="width:24px;height:24px;margin:0;accent-color:#111;flex-shrink:0;background:#fff"><span>I have read and agreed to the <u>Terms of Use</u> and <u>Privacy Notice.</u></span></label>
 </div></div>
-<div style="flex-shrink:0;border-top:1px solid #e6e6e6;padding:14px 16px 26px"><button class="btn" style="width:100%" data-act="submit">Submit Review</button></div></div>`};
+<div style="flex-shrink:0;border-top:1px solid #e6e6e6;padding:16px 16px 24px"><button class="btn" style="width:100%" data-act="submit">Submit Review</button></div></div>`};
 
 const done=()=>`${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">Review Submitted<button class="x" data-act="formBack" aria-label="Close">${X}</button></div>
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px;text-align:center"><div style="width:64px;height:64px;border:1.5px solid #111;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 32px;text-align:center"><div style="width:64px;height:64px;border:1.5px solid #111;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <div style="font-size:20px;font-weight:600">Thank you for your review</div><div style="font-size:14px;line-height:1.5;color:#555">Your review of the ${st.product.brand} ${st.product.name} has been submitted and will appear once it has been checked.</div></div>
-<div style="padding:14px 16px 26px"><button class="btn" style="width:100%" data-act="formBack">${st.fromOrder?'Back to Order':'Back to Home'}</button></div></div>`;
+<div style="padding:16px 16px 24px"><button class="btn" style="width:100%" data-act="formBack">${st.fromOrder?'Back to Order':'Back to Home'}</button></div></div>`;
 
 const order=()=>`<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#fff"><div style="height:48px;flex-shrink:0"></div>
 <div class="hdr" style="flex-shrink:0"><button class="x back" data-act="home" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>Order Details</div>
-<div style="flex:1;overflow-y:auto"><div style="background:#f5f5f5;padding:20px 16px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:16px;font-weight:600">Order #[NUMBER]</div><span class="tag">DELIVERED</span></div><div style="font-size:14px;color:#555">Placed [DATE] · Delivered [DATE]</div><div style="font-size:14px;color:#555">2 items · [TOTAL]</div></div>
-<div style="padding:22px 16px 8px"><div style="font-size:18px;font-weight:600">Review your items</div><div style="font-size:14px;color:#555">Tell other shoppers what you think.</div></div>
-<div style="padding:0 16px 24px">${[DRESS,CLUTCH].map((p,i)=>`<div style="display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #e6e6e6"><div class="tile" style="width:92px;height:116px;flex-shrink:0"><img src="${p.img}" alt="${p.name}" style="max-width:76px;max-height:100px"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="brand">${p.brand}</div><div style="font-size:15px;font-weight:500;margin-top:-4px">${p.name}</div><div style="font-size:13px;color:#6b6b6b">${p.meta}</div><span class="tag" style="align-self:flex-start">VERIFIED PURCHASE</span><button class="btn sm" style="margin-top:auto" data-act="item" data-i="${i}">Write a Review</button></div></div>`).join('')}</div></div></div>`;
+<div style="flex:1;overflow-y:auto"><div style="background:#f5f5f5;padding:24px 16px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:16px;font-weight:600">Order #[NUMBER]</div><span class="tag">DELIVERED</span></div><div style="font-size:14px;color:#555">Placed [DATE] · Delivered [DATE]</div><div style="font-size:14px;color:#555">2 items · [TOTAL]</div></div>
+<div style="padding:24px 16px 8px"><div style="font-size:18px;font-weight:600">Review your items</div></div>
+<div style="padding:0 16px 24px">${[DRESS,CLUTCH].map((p,i)=>`<div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #e6e6e6"><div class="tile" style="width:92px;height:116px;flex-shrink:0"><img src="${p.img}" alt="${p.name}" style="max-width:76px;max-height:100px"></div><div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="brand">${p.brand}</div><div style="font-size:15px;font-weight:500;margin-top:-4px">${p.name}</div><div style="font-size:13px;color:#6b6b6b">${p.meta}</div><span class="tag" style="align-self:flex-start">VERIFIED PURCHASE</span><button class="btn sm" style="margin-top:auto" data-act="item" data-i="${i}">Write a Review</button></div></div>`).join('')}</div></div></div>`;
 
 let prev='home';
 function render(){
@@ -283,7 +285,7 @@ document.querySelector('.cfg').addEventListener('click',e=>{
   cfg[k]=b.dataset.v;drawCfg();restart()});
 function syncURL(){try{const q=new URLSearchParams({option:st.opt,products:st.multi?'2':'1',colour:cfg.color,transparency:cfg.alpha,image:cfg.img,position:cfg.pos});history.replaceState(null,'','#'+q)}catch(e){}}
 function readURL(){try{const q=new URLSearchParams(location.hash.slice(1));const o=q.get('option');if(OPTS.some(x=>x[0]===o))st.opt=o;
-  if(q.get('products')==='2'){st.multi=true;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.multi==='1')))}
+  const pr=q.get('products');if(pr==='1'||pr==='2'){st.multi=pr==='2';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String((x.dataset.multi==='1')===st.multi)))}
   const pick=(k,p,vals)=>{const v=q.get(p);if(vals.includes(v))cfg[k]=v};
   pick('color','colour',['white','black']);pick('alpha','transparency',['100','70']);pick('img','image',['star','product']);pick('pos','position',['left','right'])}catch(e){}}
 document.getElementById('copy').addEventListener('click',e=>{const b=e.currentTarget;syncURL();const done=()=>{b.textContent='link copied';setTimeout(()=>b.textContent='copy a link',1600)};
