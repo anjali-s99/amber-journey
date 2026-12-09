@@ -78,25 +78,25 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .brand{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 input.f,textarea.f{background:#fff;-webkit-appearance:none;appearance:none;border:1px solid #bdbdbd;border-radius:0;padding:14px 16px;font:16px Inter,system-ui,sans-serif;color:#000;width:100%}
 label.lb{font-size:16px;font-weight:600}
-@keyframes up{0%{transform:translateY(160%);opacity:0}65%{transform:translateY(-6px);opacity:1}100%{transform:none;opacity:1}}
-@keyframes down{to{transform:translateY(160%);opacity:0}}
+/* iOS-native motion only: UIKit/SwiftUI default spring (no overshoot), sheet presentation, alert presentation,
+   navigation push/pop, dimming fade and the SF Symbols wiggle effect. --ios approximates the system spring. */
+@keyframes up{from{transform:translateY(calc(100% + 110px))}}@keyframes down{to{transform:translateY(calc(100% + 110px))}}
 @keyframes fade{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
 @keyframes sheet{from{transform:translateY(100%)}}@keyframes sheetOut{to{transform:translateY(100%)}}
-@keyframes pop{0%{transform:translateY(16px) scale(.92);opacity:0}}@keyframes popOut{to{transform:scale(.94);opacity:0}}
-@keyframes grow{0%{transform:translateY(24px) scale(.55,.35);opacity:0}}
-@keyframes inR{0%{transform:translateX(130%)}70%{transform:translateX(-5px)}100%{transform:none}}@keyframes outR{to{transform:translateX(130%)}}@keyframes inL{0%{transform:translateX(-130%)}70%{transform:translateX(5px)}100%{transform:none}}@keyframes outL{to{transform:translateX(-130%)}}
-@keyframes rise{from{transform:translateY(100%)}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(17,17,17,.35)}70%,100%{box-shadow:0 0 0 10px rgba(17,17,17,0)}}
-@keyframes wiggle{0%,82%,100%{transform:none}86%{transform:rotate(-14deg) scale(1.15)}91%{transform:rotate(12deg) scale(1.15)}}
-@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
-.a-up{animation:up .65s cubic-bezier(.2,.9,.3,1.15) .6s both}.a-down{animation:down .28s ease-in both}
-.a-fade{animation:fade .3s ease .5s both}.a-fadeOut{animation:fadeOut .25s ease both}
-.a-sheet{animation:sheet .42s cubic-bezier(.2,.9,.3,1) .5s both}.a-sheetOut{animation:sheetOut .25s ease-in both}
-.a-pop{animation:pop .38s cubic-bezier(.2,.9,.3,1.1) .55s both}.a-popOut{animation:popOut .22s ease-in both}
-.a-grow{animation:grow .35s cubic-bezier(.2,.9,.3,1.05) both;transform-origin:50% 100%}
-.a-inR{animation:inR .6s cubic-bezier(.2,.9,.3,1.1) .6s both}.a-outR{animation:outR .28s ease-in both}.a-inL{animation:inL .6s cubic-bezier(.2,.9,.3,1.1) .6s both}.a-outL{animation:outL .28s ease-in both}
-.a-rise{animation:rise .45s cubic-bezier(.2,.9,.3,1) .6s both}.a-sink{animation:sheetOut .25s ease-in both}
-.ring{animation:ring 2.4s ease-out 1.3s 3}.wig{animation:wiggle 3.2s ease-in-out 1.4s infinite}.bob{animation:bob 2.8s ease-in-out 1.3s infinite}
+@keyframes pop{from{transform:scale(1.15);opacity:0}}@keyframes popOut{to{opacity:0}}
+@keyframes inR{from{transform:translateX(calc(100% + 24px))}}@keyframes outR{to{transform:translateX(calc(100% + 24px))}}
+@keyframes inL{from{transform:translateX(calc(-100% - 24px))}}@keyframes outL{to{transform:translateX(calc(-100% - 24px))}}
+@keyframes push{from{transform:translateX(100%)}}@keyframes popNav{to{transform:translateX(100%)}}
+@keyframes wiggle{0%,80%,100%{transform:none}84%{transform:rotate(-10deg)}88%{transform:rotate(10deg)}92%{transform:rotate(-6deg)}96%{transform:rotate(4deg)}}
+.a-up{animation:up .5s cubic-bezier(.32,.72,0,1) .6s both}.a-down{animation:down .35s cubic-bezier(.32,.72,0,1) both}
+.a-fade{animation:fade .3s cubic-bezier(.42,0,.58,1) .5s both}.a-fadeOut{animation:fadeOut .3s cubic-bezier(.42,0,.58,1) both}
+.a-sheet{animation:sheet .5s cubic-bezier(.32,.72,0,1) .5s both}.a-sheetOut{animation:sheetOut .35s cubic-bezier(.32,.72,0,1) both}
+.a-pop{animation:pop .3s cubic-bezier(.32,.72,0,1) .55s both}.a-popOut{animation:popOut .2s cubic-bezier(.42,0,.58,1) both}
+.a-inR{animation:inR .5s cubic-bezier(.32,.72,0,1) .6s both}.a-outR{animation:outR .35s cubic-bezier(.32,.72,0,1) both}.a-inL{animation:inL .5s cubic-bezier(.32,.72,0,1) .6s both}.a-outL{animation:outL .35s cubic-bezier(.32,.72,0,1) both}
+.a-rise{animation:sheet .5s cubic-bezier(.32,.72,0,1) .6s both}.a-sink{animation:sheetOut .35s cubic-bezier(.32,.72,0,1) both}
+.nav-sheet{animation:sheet .5s cubic-bezier(.32,.72,0,1) both}.nav-sheetOut{animation:sheetOut .35s cubic-bezier(.32,.72,0,1) both}.nav-dim{animation:fade .3s cubic-bezier(.42,0,.58,1) both}.nav-dimOut{animation:fadeOut .3s cubic-bezier(.42,0,.58,1) both}
+.nav-push{animation:push .5s cubic-bezier(.32,.72,0,1) both}.nav-pop{animation:popNav .35s cubic-bezier(.32,.72,0,1) both}.nav-fade{animation:fade .25s cubic-bezier(.42,0,.58,1) both}
+.wig{animation:wiggle 3.2s cubic-bezier(.42,0,.58,1) 1.4s infinite}
 </style>
 
 <script>
@@ -129,7 +129,7 @@ const out=()=>st.msg==='out';
 
 const MSG={
 A:()=>`<div style="position:absolute;left:0;right:0;bottom:100px;display:flex;justify-content:center"><div class="${out()?'a-down':'a-up'}" style="position:relative;display:flex;align-items:center;min-height:52px;max-width:366px;padding:4px 8px 4px 6px;background:#fff;color:#111;border:1px solid #e3e3e3;border-radius:30px;box-shadow:0 10px 26px rgba(0,0,0,.18)">
-<div class="ring" style="width:40px;height:40px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="${S}"/></svg></div>
+<div style="width:40px;height:40px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="${S}"/></svg></div>
 <div style="padding:0 12px 0 10px;max-width:190px;font-size:13px;font-weight:500;line-height:1.3">${T()}</div>
 <button data-act="primary" style="height:52px;padding:0 12px;border:0;border-left:1px solid #e3e3e3;background:transparent;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">Review</button></div></div>`,
 B:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
@@ -148,12 +148,12 @@ C:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div style="padding:20px 20px 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?'2 items from order #[NUMBER] were delivered. Review them from your order.':'Delivered [DATE]. Your review helps other shoppers find the right fit.'}</div></div>
 <div style="padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px"><button class="btn" data-act="primary">${CTA()}</button><button class="btn out" data-act="close">Cancel</button></div></div>`,
 D:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.06);display:flex">
-<div class="tile" style="width:104px;flex-shrink:0;position:relative"><img class="bob" src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">${st.multi?'<div style="position:absolute;right:6px;bottom:6px;background:#111;color:#fff;font-size:11px;font-weight:600;padding:3px 6px">+1</div>':''}</div>
+<div class="tile" style="width:104px;flex-shrink:0;position:relative"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">${st.multi?'<div style="position:absolute;right:6px;bottom:6px;background:#111;color:#fff;font-size:11px;font-weight:600;padding:3px 6px">+1</div>':''}</div>
 <div style="flex:1;padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:6px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
 <div style="font-size:15px;font-weight:600;line-height:1.3;padding-right:26px">${T()}</div><div style="font-size:12px;color:#6b6b6b;line-height:1.4">${st.multi?'[Brand] Sleeveless Lace Dress and 1 more item · Delivered [DATE]':SUB()}</div>
 <button class="btn sm" style="margin-top:4px;font-size:14px" data-act="primary">${CTA()}</button></div></div>`,
 E:()=>`<div class="${out()?'a-outL':'a-inL'}" style="position:absolute;bottom:100px;left:12px;display:flex;align-items:center;height:58px;background:#fff;border:1px solid #e3e3e3;border-radius:29px;box-shadow:0 8px 22px rgba(0,0,0,.18)">
-<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#000"><span class="ring" style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center"><img src="assets/dress.png" alt="" style="max-height:33px">${st.multi?'<span style="position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:#111;color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span>':''}</span>${st.multi?'Review your latest order':'Review your new dress'}</button></div>`,
+<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#000"><span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center"><img src="assets/dress.png" alt="" style="max-height:33px">${st.multi?'<span style="position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:#111;color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span>':''}</span>${st.multi?'Review your latest order':'Review your new dress'}</button></div>`,
 F:()=>`<div style="position:absolute;left:0;right:0;bottom:87px;height:200px;overflow:hidden;pointer-events:none"><div class="${out()?'a-sink':'a-rise'}" role="status" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e3e3;box-shadow:0 -8px 20px rgba(0,0,0,.08);padding:14px 16px;display:flex;flex-direction:column;gap:12px;pointer-events:auto">
 <button class="x" data-act="close" aria-label="Close" style="position:absolute;right:4px;top:4px;width:40px;height:40px">${X}</button>
 <div style="display:flex;gap:12px;align-items:center;padding-right:28px">${thumbs(42,50)}<div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600;line-height:1.3">${T()}</div><div style="font-size:12px;color:#6b6b6b">${SUB()}</div></div></div>
@@ -163,7 +163,8 @@ F:()=>`<div style="position:absolute;left:0;right:0;bottom:87px;height:200px;ove
 const home=()=>`<img class="home" src="assets/home-beauty.jpg" alt="Shopping app homepage, Beauty tab"><button class="ghost" data-act="replay" aria-label="Home tab: show the message again"></button>${st.msg!=='hidden'?MSG[st.opt]():''}`;
 
 const stars=(key,size,box)=>[1,2,3,4,5].map(n=>`<button class="star" style="width:${box}px;height:${box}px" data-act="fstar" data-k="${key}" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(size,'none')}</button>`).join('');
-const form=()=>{const p=st.product;return `<div style="position:absolute;inset:0;background:#4a4a4a"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden">
+const under=()=>st.fromOrder?order():'<img class="home" src="assets/home-beauty.jpg" alt="">';
+const form=()=>{const p=st.product;return `${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden">
 <div class="handle"><i></i></div><div class="hdr" style="flex-shrink:0">Write a Review<button class="x" data-act="formBack" aria-label="Close">${X}</button></div>
 <div style="flex:1;overflow-y:auto">
 <div class="tile" style="height:170px;flex-direction:column;gap:8px"><img src="${p.img}" alt="${p.name}" style="height:116px;max-width:220px;object-fit:contain"><div style="text-align:center"><div class="brand">${p.brand}</div><div style="font-size:13px;color:#555">${p.name}</div></div></div>
@@ -178,7 +179,7 @@ const form=()=>{const p=st.product;return `<div style="position:absolute;inset:0
 </div></div>
 <div style="flex-shrink:0;border-top:1px solid #e6e6e6;padding:14px 16px 26px"><button class="btn" style="width:100%" data-act="submit">Submit Review</button></div></div>`};
 
-const done=()=>`<div style="position:absolute;inset:0;background:#4a4a4a"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
+const done=()=>`${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">Review Submitted<button class="x" data-act="formBack" aria-label="Close">${X}</button></div>
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px;text-align:center"><div style="width:64px;height:64px;border:1.5px solid #111;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <div style="font-size:20px;font-weight:600">Thank you for your review</div><div style="font-size:14px;line-height:1.5;color:#555">Your review of the ${st.product.brand} ${st.product.name} has been submitted and will appear once it has been checked.</div></div>
@@ -190,13 +191,26 @@ const order=()=>`<div style="position:absolute;inset:0;display:flex;flex-directi
 <div style="padding:22px 16px 8px"><div style="font-size:18px;font-weight:600">Review your items</div><div style="font-size:14px;color:#555">Tell other shoppers what you think.</div></div>
 <div style="padding:0 16px 24px">${[DRESS,CLUTCH].map((p,i)=>`<div style="display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #e6e6e6"><div class="tile" style="width:92px;height:116px;flex-shrink:0"><img src="${p.img}" alt="${p.name}" style="max-width:76px;max-height:100px"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="brand">${p.brand}</div><div style="font-size:15px;font-weight:500;margin-top:-4px">${p.name}</div><div style="font-size:13px;color:#6b6b6b">${p.meta}</div><span class="tag" style="align-self:flex-start">VERIFIED PURCHASE</span><button class="btn sm" style="margin-top:auto" data-act="item" data-i="${i}">Write a Review</button></div></div>`).join('')}</div></div></div>`;
 
+let prev='home';
 function render(){
   scr.innerHTML=st.screen==='home'?home():st.screen==='form'?form():st.screen==='done'?done():order();
   if(st.screen==='form'&&st.rating)paint('overall',st.rating);
+  const k=scr.children,cur=st.screen;
+  if(cur!==prev){
+    if(cur==='form'&&k[2]){k[1].classList.add('nav-dim');k[2].classList.add('nav-sheet')}       /* page sheet presentation */
+    else if(cur==='order'&&prev==='home'&&k[0])k[0].classList.add('nav-push');                 /* navigation push */
+    else if(cur==='done'&&k[2])k[2].firstElementChild&&[...k[2].children].forEach(c=>c.classList.add('nav-fade'));                                 /* content change inside the sheet */
+  }
+  prev=cur;
 }
+function leave(next){const k=scr.children,cur=st.screen;
+  if((cur==='form'||cur==='done')&&k[2]){k[2].classList.add('nav-sheetOut');k[1].classList.add('nav-dimOut')}  /* sheet dismissal */
+  else if(cur==='order'&&k[0])k[0].classList.add('nav-pop');                                  /* navigation pop */
+  else return go(next);
+  clearTimeout(timer);timer=setTimeout(()=>{prev=next.screen;go(next)},340)}
 function paint(k,n){const g=scr.querySelector(`[data-g="${k}"]`);if(!g)return;[...g.children].forEach((b,i)=>b.querySelector('svg').setAttribute('fill',i<n?'#000':'none'));const c=document.getElementById('cap-'+k);if(c)c.textContent=n+' out of 5'}
 const go=p=>{Object.assign(st,p);render()};
-function close(){go({msg:'out'});clearTimeout(timer);timer=setTimeout(()=>go({msg:'hidden',card:false}),300)}
+function close(){go({msg:'out'});clearTimeout(timer);timer=setTimeout(()=>go({msg:'hidden',card:false}),340)}
 function primary(){st.multi?go({screen:'order',fromOrder:false}):go({screen:'form',product:DRESS,rating:0,fromOrder:false})}
 
 scr.addEventListener('click',e=>{
@@ -209,15 +223,15 @@ scr.addEventListener('click',e=>{
   else if(a==='rate')go({screen:'form',product:DRESS,rating:+b.dataset.n,fromOrder:false});
   else if(a==='fstar')paint(b.dataset.k,+b.dataset.n);
   else if(a==='submit')go({screen:'done'});
-  else if(a==='formBack')st.fromOrder?go({screen:'order'}):go({screen:'home',msg:'hidden'});
-  else if(a==='home')go({screen:'home',msg:'hidden'});
+  else if(a==='formBack')st.fromOrder?leave({screen:'order'}):leave({screen:'home',msg:'hidden'});
+  else if(a==='home')leave({screen:'home',msg:'hidden'});
   else if(a==='item')go({screen:'form',product:[DRESS,CLUTCH][+b.dataset.i],rating:0,fromOrder:true});
 });
 scr.addEventListener('input',e=>{if(e.target.id==='rv')document.getElementById('cnt').textContent=e.target.value.length+'/400'});
 
 const list=document.getElementById('list');
 function drawList(){list.innerHTML=OPTS.map(([l,n,d])=>`<button data-o="${l}" aria-pressed="${st.opt===l}"><span class="l">${l}</span><span><span class="n">${n}</span><span class="d">${d}</span></span></button>`).join('')}
-function restart(){clearTimeout(timer);Object.assign(st,fresh());scr.innerHTML='';requestAnimationFrame(render)}
+function restart(){clearTimeout(timer);prev='home';Object.assign(st,fresh());scr.innerHTML='';requestAnimationFrame(render)}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.dataset.o===st.opt)return;st.opt=b.dataset.o;drawList();restart()});
 document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',()=>{const m=t.dataset.multi==='1';if(m===st.multi)return;st.multi=m;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===t)));restart()}));
 document.getElementById('restart').addEventListener('click',restart);
