@@ -31,7 +31,7 @@ Tap markers can be switched off beside the phone. Brand names, product images an
 
 ## Review in-app messages
 
-`review-in-apps/index.html` is the clickable prototype of the Bazaarvoice review prompts shown over the app homepage. Pick an option from the list beside the phone and switch between the two scenarios with the tabs:
+`review-in-apps/index.html` is the clickable prototype of the Bazaarvoice review prompts shown over the app homepage. Pick an option from the list on the left of the phone, adjust its settings on the right and switch between the two scenarios with the tabs:
 
 - **Multiple products** (the default): the message opens Order Details, where each item has its own Write a Review button.
 - **Only 1 product:** the message opens the Write a Review form.

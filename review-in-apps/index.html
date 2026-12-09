@@ -21,8 +21,13 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 </head>
 <body>
 <style>
-.wrap{min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px;padding:32px 32px}
-.panel{flex:0 1 440px;display:flex;flex-direction:column;gap:24px}
+.wrap{min-height:100vh;display:grid;grid-template-columns:minmax(0,360px) auto minmax(0,320px);align-items:center;justify-content:center;gap:32px;padding:32px}
+@media(max-width:1199px){.wrap{display:flex;flex-wrap:wrap}.side{flex:0 1 440px}}
+.side{display:flex;flex-direction:column;gap:16px;align-self:center}
+.side .cfg-row{grid-template-columns:minmax(0,1fr);gap:8px}
+.cfg-empty{margin:0;padding:16px;border:1px dashed var(--line);color:var(--dim);font-size:14px}
+.cfg-empty[hidden]{display:none}
+.panel{flex:0 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .panel h1{margin:0;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 .panel p{margin:0;color:var(--mute);font-size:17px}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #3a3a42}
@@ -56,13 +61,18 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <section class="panel" aria-label="Prototype controls">
 <div style="display:flex;flex-direction:column;gap:16px">
 <h1>Review In-App Messages</h1>
-<p>Clickable prototypes of the Bazaarvoice review prompts on the homepage. Pick an option and a scenario, tune the pill settings, then tap through it on the phone.</p>
+<p>Clickable prototypes of the Bazaarvoice review prompts on the homepage. Pick an option and a scenario on the left, adjust its settings on the right, then tap through it on the phone.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Scenario">
 <button role="tab" data-multi="1" aria-selected="true"><b>Multiple products</b><span>Opens order details</span></button>
 <button role="tab" data-multi="0" aria-selected="false"><b>Only 1 product</b><span>Opens the review form</span></button>
 </div>
 <div class="list" id="list"></div>
+<div class="row"><button class="restart" id="restart">Restart</button><span class="small">After closing a message, tap Home in the tab bar to show it again.</span></div>
+<p class="small" style="font-size:13px">Order details and dates are placeholders. The page address keeps your choices, so you can <button class="share" id="copy">copy a link</button> to this exact variant.</p>
+</section>
+<div class="phone-slot" id="slot"><div class="phone" id="phone"><div id="screen" aria-live="polite"></div></div></div>
+<aside class="side" aria-label="Settings">
 <section class="cfg" aria-labelledby="cfg-h">
 <div class="cfg-head"><h2 id="cfg-h">Pill settings</h2><span class="cfg-note" id="cfg-note"></span></div>
 <div class="cfg-row" data-row="color"><span id="lb-color">Colour</span><div class="seg" role="group" aria-labelledby="lb-color" data-k="color"><button data-v="white">White</button><button data-v="black">Black</button></div></div>
@@ -71,10 +81,8 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <div class="cfg-row" data-row="shadow"><span id="lb-shadow">Shadow</span><div class="seg" role="group" aria-labelledby="lb-shadow" data-k="shadow"><button data-v="off">No shadow</button><button data-v="on">Shadow</button></div></div>
 <div class="cfg-row" data-row="pos"><span id="lb-pos">Position</span><div class="seg" role="group" aria-labelledby="lb-pos" data-k="pos"><button data-v="left">Bottom left</button><button data-v="right">Bottom right</button></div></div>
 </section>
-<div class="row"><button class="restart" id="restart">Restart</button><span class="small">After closing a message, tap Home in the tab bar to show it again.</span></div>
-<p class="small" style="font-size:13px">Order details and dates are placeholders. The page address keeps your choices, so you can <button class="share" id="copy">copy a link</button> to this exact variant.</p>
-</section>
-<div class="phone-slot" id="slot"><div class="phone" id="phone"><div id="screen" aria-live="polite"></div></div></div>
+<p class="cfg-empty" id="cfg-empty" hidden>This option has no settings. Pick A or B (the pills) or E (the slide-in card) to adjust it.</p>
+</aside>
 </main>
 
 <style>
@@ -286,7 +294,7 @@ function drawCfg(){
   document.querySelectorAll('.cfg-row').forEach(r=>{if(r.dataset.row!=='pos')r.hidden=card&&r.dataset.row!=='shadow'});
   document.querySelectorAll('.seg').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(cfg[k]===b.dataset.v)))});
   document.querySelectorAll('.cfg-row').forEach(r=>{const dis=!on||false;r.setAttribute('aria-disabled',String(dis));r.querySelectorAll('button').forEach(b=>b.disabled=dis)});
-  document.querySelector('.cfg').hidden=!on;
+  document.querySelector('.cfg').hidden=!on;document.getElementById('cfg-empty').hidden=on;
   document.querySelector('[data-row=pos]').hidden=st.opt!=='A';
   document.getElementById('cfg-note').textContent='Option '+st.opt;
   syncURL();
