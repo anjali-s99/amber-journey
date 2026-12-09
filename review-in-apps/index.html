@@ -85,7 +85,7 @@ label.lb{font-size:16px;font-weight:600}
 @keyframes sheet{from{transform:translateY(100%)}}@keyframes sheetOut{to{transform:translateY(100%)}}
 @keyframes pop{from{transform:scale(1.15);opacity:0}}@keyframes popOut{to{opacity:0}}
 @keyframes inR{from{transform:translateX(calc(100% + 24px))}}@keyframes outR{to{transform:translateX(calc(100% + 24px))}}
-@keyframes inL{from{transform:translateX(calc(-100% - 24px))}}@keyframes outL{to{transform:translateX(calc(-100% - 24px))}}
+@keyframes inL{from{transform:translateX(390px)}}@keyframes outL{to{transform:translateX(calc(-100% - 24px))}}
 @keyframes push{from{transform:translateX(100%)}}@keyframes popNav{to{transform:translateX(100%)}}
 @keyframes wiggle{0%,80%,100%{transform:none}84%{transform:rotate(-10deg)}88%{transform:rotate(10deg)}92%{transform:rotate(-6deg)}96%{transform:rotate(4deg)}}
 .a-up{animation:up .5s cubic-bezier(.32,.72,0,1) .6s both}.a-down{animation:down .35s cubic-bezier(.32,.72,0,1) both}
@@ -131,7 +131,7 @@ const MSG={
 A:()=>`<div style="position:absolute;left:0;right:0;bottom:100px;display:flex;justify-content:center"><div class="${out()?'a-down':'a-up'}" style="position:relative;display:flex;align-items:center;min-height:52px;max-width:366px;padding:4px 8px 4px 6px;background:#fff;color:#111;border:1px solid #e3e3e3;border-radius:30px;box-shadow:0 10px 26px rgba(0,0,0,.18)">
 <div style="width:40px;height:40px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="${S}"/></svg></div>
 <div style="padding:0 12px 0 10px;max-width:190px;font-size:13px;font-weight:500;line-height:1.3">${T()}</div>
-<button data-act="primary" style="height:52px;padding:0 12px;border:0;border-left:1px solid #e3e3e3;background:transparent;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">Review</button></div></div>`,
+<button data-act="primary" style="height:44px;padding:0 12px;border:0;border-left:1px solid #e3e3e3;background:transparent;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">Review</button></div></div>`,
 B:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
 <div class="${out()?'a-sheetOut':'a-sheet'}" role="dialog" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">${st.multi?'Review Your Purchases':'Rate Your Purchase'}</div>
@@ -140,13 +140,13 @@ ${st.multi?`<div class="tile" style="height:170px;gap:28px"><img src="assets/dre
 :`<div class="tile" style="height:170px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:142px"></div>
 <div style="padding:20px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:600">${T()}</div><div class="cap" style="margin-top:4px">${SUB()}</div>
 <div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:10px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:6px">Click to rate</div></div>`}
-<div style="padding:24px 16px 30px;display:flex;flex-direction:column;gap:10px"><button class="btn" data-act="primary">${CTA()}</button><button class="btn out" data-act="close">Cancel</button></div></div>`,
+<div style="padding:24px 16px 30px;display:flex;flex-direction:column;gap:10px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 C:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div class="${out()?'a-popOut':'a-pop'}" role="dialog" style="position:absolute;left:16px;right:16px;top:160px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div class="hdr" style="height:56px">${st.multi?'Review Your Purchases':'Review Your Purchase'}<button class="x" data-act="close" aria-label="Close" style="top:6px">${X}</button></div>
 <div class="tile" style="height:180px;gap:24px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:${st.multi?146:150}px">${st.multi?'<img src="assets/clutch.png" alt="Shell clutch" style="width:116px">':''}</div>
 <div style="padding:20px 20px 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?'2 items from order #[NUMBER] were delivered. Review them from your order.':'Delivered [DATE]. Your review helps other shoppers find the right fit.'}</div></div>
-<div style="padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px"><button class="btn" data-act="primary">${CTA()}</button><button class="btn out" data-act="close">Cancel</button></div></div>`,
+<div style="padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 D:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.06);display:flex">
 <div class="tile" style="width:104px;flex-shrink:0;position:relative"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">${st.multi?'<div style="position:absolute;right:6px;bottom:6px;background:#111;color:#fff;font-size:11px;font-weight:600;padding:3px 6px">+1</div>':''}</div>
 <div style="flex:1;padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:6px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
