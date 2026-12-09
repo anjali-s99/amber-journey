@@ -33,7 +33,8 @@ Tap markers can be switched off beside the phone. Brand names, product images an
 
 `review-in-apps/index.html` is the clickable prototype of the Bazaarvoice review prompts shown over the app homepage. Pick an option from the list on the left of the phone, adjust its settings on the right and switch between the two scenarios with the tabs:
 
-- **Multiple products** (the default): the message opens Order Details, where each item has its own Write a Review button.
+- **Multiple products** (the default, 2 items): the message opens Order Details, where each item has its own Write a Review button.
+- **More than 2 products** (5 items): shows two product images and a grey +3 tile, then opens Order Details.
 - **Only 1 product:** the message opens the Write a Review form.
 
 Options: A corner mini pill, B animated bottom pill, C bottom sheet, D centre modal, E side slide-in card, F docked bar above the tab bar. For the two pills (A and B), the Pill settings panel switches colour (white or black), transparency (100% or 70% iOS-style glass), image (star or product), shadow (none or on) and, for A, position (bottom left or right). The slide-in card (E) has a shadow setting too. The homepage scrolls under a fixed tab bar. The page address keeps the chosen option, scenario and settings, so a copied link opens that exact variant. Restart replays the current option; after closing a message, tap Home in the tab bar to show it again. Order details and dates are placeholders.
