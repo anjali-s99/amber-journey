@@ -36,4 +36,4 @@ Tap markers can be switched off beside the phone. Brand names, product images an
 - **1 product:** the message's main button opens the Write a Review form.
 - **2+ products:** it opens Order Details, where each item has its own Write a Review button.
 
-Options: A bottom pill, B bottom sheet, C centre modal, D side slide-in card, E product pill, F docked bar above the tab bar. Restart replays the current option; after closing a message, tap Home in the tab bar to show it again. Brand names, order details and dates are placeholders.
+Options: A animated bottom pill, B bottom sheet, C centre modal, D side slide-in card, E corner mini pill, F docked bar above the tab bar. Restart replays the current option; after closing a message, tap Home in the tab bar to show it again. Brand names, order details and dates are placeholders.
