@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <div class="cfg-row" data-row="color"><span id="lb-color">Colour</span><div class="seg" role="group" aria-labelledby="lb-color" data-k="color"><button data-v="white">White</button><button data-v="black">Black</button></div></div>
 <div class="cfg-row" data-row="alpha"><span id="lb-alpha">Transparency</span><div class="seg" role="group" aria-labelledby="lb-alpha" data-k="alpha"><button data-v="100">100%</button><button data-v="70">70%</button></div></div>
 <div class="cfg-row" data-row="img"><span id="lb-img">Image</span><div class="seg" role="group" aria-labelledby="lb-img" data-k="img"><button data-v="product">Product image</button><button data-v="star">Star</button></div></div>
-<div class="cfg-row" data-row="shadow"><span id="lb-shadow">Shadow</span><div class="seg" role="group" aria-labelledby="lb-shadow" data-k="shadow"><button data-v="off">No shadow</button><button data-v="on">Shadow</button></div></div>
+<div class="cfg-row" data-row="shadow"><span id="lb-shadow">Shadow</span><div class="seg" role="group" aria-labelledby="lb-shadow" data-k="shadow"><button data-v="on">Shadow</button><button data-v="off">No shadow</button></div></div>
 <div class="cfg-row" data-row="pos"><span id="lb-pos">Position</span><div class="seg" role="group" aria-labelledby="lb-pos" data-k="pos"><button data-v="left">Bottom left</button><button data-v="right">Bottom right</button></div></div>
 </section>
 <p class="cfg-empty" id="cfg-empty" hidden>This option has no settings. It follows the configuration of the existing component.</p>
@@ -95,6 +95,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 #screen .feed>div{padding:56px 0 96px}#screen .feed img{width:390px;display:block}
 #screen .sbar{position:absolute;top:0;left:0;width:390px;display:block}
 #screen .tbar{position:absolute;left:0;bottom:0;width:390px;background:#fff;border-top:1px solid #d4d4d4;box-shadow:0 -4px 16px rgba(0,0,0,.06)}#screen .tbar img{width:390px;display:block}
+#screen img[src*="lipstick"]{object-fit:contain}
 .mw{position:absolute;inset:0;pointer-events:none}.mw>*{pointer-events:auto}
 .ghost{position:absolute;left:0;top:758px;width:78px;height:60px;border:0;background:transparent;opacity:0}
 .btn{height:44px;padding:0 16px;border:0;border-radius:0;background:#111;color:#fff;font:500 15px Inter,system-ui,sans-serif}
@@ -145,7 +146,7 @@ const DRESS={brand:'Zimmermann',name:'Sleeveless Lace Dress',img:'assets/dress-v
 const LIP={brand:'Chanel',name:'Rouge Coco Lipstick',img:'assets/lipstick.png',meta:'Shade [SHADE] · Qty 1'};
 const COLOGNE={brand:'Jo Malone London',name:'Myrrh & Tonka Cologne Intense',img:'assets/cologne.png',meta:'100ml · Qty 1'};
 const MIDI={brand:'Zimmermann',name:'Lace Midi Dress',img:'assets/dress-v2.png',meta:'Ivory · Size [SIZE] · Qty 1'};
-const CLUTCH={brand:'Zimmermann',name:'Shell Clutch',img:'assets/clutch-v2.png',meta:'Pearl · Qty 1'};
+const CLUTCH={brand:'Zimmermann',name:'Shell Clutch',img:'assets/clutch-v3.png',meta:'Pearl · Qty 1'};
 const OPTS=[
  ['A','Corner mini pill','Slides in from the right to a bottom corner'],
  ['B','Animated bottom pill','Slides in from the right, just above the tab bar'],
@@ -165,7 +166,7 @@ const ptext=()=>`<span style="font-size:14px;font-weight:600;line-height:1.3;tex
 const SUB=()=>st.multi?`${NI()} items delivered [DATE]`:'Zimmermann Sleeveless Lace Dress · Delivered [DATE]';
 const CTA=()=>st.multi?'Review Items':'Write a Review';
 /* Multiple products: three overlapping images. stackR = 3:4 portrait tiles, stackC = round (pills) */
-const PICS=['assets/dress-v2.png','assets/clutch-v2.png','assets/lipstick.png'];
+const PICS=['assets/dress-v2.png','assets/clutch-v3.png','assets/lipstick.png'];
 const NI=()=>st.more?5:2;
 const ITEMS=()=>st.more?[DRESS,CLUTCH,LIP,COLOGNE,MIDI]:[DRESS,CLUTCH];
 const SLOTS=()=>st.more?[PICS[0],PICS[1],'+N']:[PICS[0],PICS[1]];  /* max 2 images; +N tile only when there are more than 3 */
@@ -175,12 +176,12 @@ const MORE=(fs,cover,vis,b)=>`<span style="position:absolute;top:50%;left:${cove
 const PLUSOV=8;
 const stackR=w=>{const h=Math.round(w*4/3),o=Math.round(w/2),sl=SLOTS(),ni=sl.filter(x=>x!='+N').length,pos=i=>sl[i]=='+N'?(ni-1)*o+w-PLUSOV:i*o,tw=pos(sl.length-1)+w;return `<div style="position:relative;width:${tw}px;height:${h}px;flex-shrink:0">${sl.map((src,i)=>`<div style="position:absolute;left:${pos(i)}px;top:0;width:${w}px;height:${h}px;z-index:${5-i};background:${src=='+N'?'#cbcbcb':'#f5f5f5'};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.max(10,Math.min(15,Math.round(w*.26))),PLUSOV,w-PLUSOV,2):`<img src="${src}" alt="" style="max-width:${w-12}px;max-height:${h-12}px;display:block">`}</div>`).join('')}</div>`};
 const rowR=w=>{const h=Math.round(w*4/3);return `<div style="display:flex;flex-shrink:0">${SLOTS().map((src,i)=>`<div style="position:relative;z-index:${5-i};margin-left:${i?-16:0}px;width:${w}px;height:${h}px;background:${src=='+N'?'#cbcbcb':'#f5f5f5'};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.max(14,Math.min(18,Math.round(w*.2))),16,w-16,2):`<img src="${src}" alt="" style="max-width:${w-12}px;max-height:${h-12}px;display:block">`}</div>`).join('')}</div>`};
-const stackC=(d,ring)=>{const o=Math.round(d*.55),sl=SLOTS(),ni=sl.filter(x=>x!='+N').length,pos=i=>sl[i]=='+N'?(ni-1)*o+d-PLUSOV:i*o,tw=pos(sl.length-1)+d;return `<span style="position:relative;display:block;width:${tw}px;height:${d}px;flex-shrink:0">${sl.map((src,i)=>`<span style="position:absolute;left:${pos(i)}px;top:0;width:${d}px;height:${d}px;z-index:${src=='+N'?6:5-i};box-sizing:border-box;border-radius:50%;border:2px solid ${ring};background:${src=='+N'?'#cbcbcb':'#f5f5f5'};display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.round(d*.28),0,d,2):`<img src="${src}" alt="" style="max-width:${d-10}px;max-height:${d-8}px;display:block">`}</span>`).join('')}</span>`};
+const stackC=(d,ring)=>{const o=Math.round(d*.55),sl=SLOTS(),ni=sl.filter(x=>x!='+N').length,pos=i=>sl[i]=='+N'?(ni-1)*o+d-PLUSOV:i*o,tw=pos(sl.length-1)+d;return `<span style="position:relative;display:block;width:${tw}px;height:${d}px;flex-shrink:0">${sl.map((src,i)=>`<span style="position:absolute;left:${pos(i)}px;top:0;width:${d}px;height:${d}px;z-index:${src=='+N'?6:5-i};box-sizing:border-box;border-radius:50%;border:2px solid ${ring};background:${src=='+N'?'#cbcbcb':'#f5f5f5'};display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.round(d*.28),0,d,2):`<img src="${src}" alt="" style="max-width:${Math.round(d*.62)}px;max-height:${Math.round(d*.66)}px;object-fit:contain;display:block">`}</span>`).join('')}</span>`};
 const thumbs=(w,h)=>st.multi?stackR(Math.round(h*3/4)):`<div class="tile" style="width:${w}px;height:${h}px;flex-shrink:0"><img src="assets/dress-v2.png" alt="" style="max-height:${h-8}px"></div>`;
 const out=()=>st.msg==='out';
 
 /* Pill settings (options A and E): colour, transparency, image, position */
-const cfg={color:'white',alpha:'100',img:'product',pos:'left',shadow:'off'};
+const cfg={color:'white',alpha:'100',img:'product',pos:'left',shadow:'on'};
 const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
   if(!t)return `background:${d?'#111':'#fff'};color:${d?'#fff':'#111'};border:1px solid ${d?'#111':'#e3e3e3'};${cfg.shadow==='on'?`box-shadow:0 10px 26px rgba(0,0,0,${d?.28:.18});`:''}`;
   /* iOS-style glass: 70% tint over a blurred, saturated backdrop, a soft top sheen, a hairline light rim and inner highlights */
@@ -229,7 +230,7 @@ const home=()=>`${homeBase()}<button class="ghost" data-act="replay" aria-label=
 
 const stars=(key,size,box)=>[1,2,3,4,5].map(n=>`<button class="star" style="width:${box}px;height:${box}px" data-act="fstar" data-k="${key}" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(size,'none')}</button>`).join('');
 const under=()=>st.fromOrder?order():homeBase();
-const form=()=>{const p=st.product;return `${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden">
+const form=()=>{const p=st.product;return `${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.7)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden">
 <div class="handle"><i></i></div><div class="hdr" style="flex-shrink:0">Write a Review<button class="x" data-act="formBack" aria-label="Close">${X}</button></div>
 <div style="flex:1;overflow-y:auto">
 <div class="tile" style="height:170px;flex-direction:column;gap:8px"><img src="${p.img}" alt="${p.name}" style="height:116px;max-width:220px;object-fit:contain"></div>
@@ -244,7 +245,7 @@ const form=()=>{const p=st.product;return `${under()}<div style="position:absolu
 </div></div>
 <div style="flex-shrink:0;border-top:1px solid #e6e6e6;padding:16px 16px 24px"><button class="btn" style="width:100%" data-act="submit">Submit Review</button></div></div>`};
 
-const done=()=>`${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
+const done=()=>`${under()}<div style="position:absolute;inset:0;background:rgba(0,0,0,.7)"></div><div style="position:absolute;left:0;right:0;top:48px;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">Review Submitted<button class="x" data-act="formBack" aria-label="Close">${X}</button></div>
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 32px;text-align:center"><div style="width:64px;height:64px;border:1.5px solid #111;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <div style="font-size:20px;font-weight:600">Thank you for your review</div><div style="font-size:14px;line-height:1.5;color:#555">Your review of the ${st.product.brand} ${st.product.name} has been submitted and will appear once it has been checked.</div></div>
