@@ -169,7 +169,7 @@ const thumbs=(w,h)=>st.multi?stackR(Math.round(h*3/4)):`<div class="tile" style=
 const out=()=>st.msg==='out';
 
 /* Pill settings (options A and E): colour, transparency, image, position */
-const cfg={color:'white',alpha:'100',img:'star',pos:'left',shadow:'off'};
+const cfg={color:'white',alpha:'100',img:'product',pos:'left',shadow:'off'};
 const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
   if(!t)return `background:${d?'#111':'#fff'};color:${d?'#fff':'#111'};border:1px solid ${d?'#111':'#e3e3e3'};${cfg.shadow==='on'?`box-shadow:0 10px 26px rgba(0,0,0,${d?.28:.18});`:''}`;
   /* iOS-style glass: 70% tint over a blurred, saturated backdrop, a soft top sheen, a hairline light rim and inner highlights */
