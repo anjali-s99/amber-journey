@@ -69,7 +69,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <button role="tab" data-multi="0" aria-selected="false"><b>Only 1 product</b><span>Opens review form</span></button>
 </div>
 <div class="list" id="list"></div>
-<div class="row"><button class="restart" id="restart">Restart</button><span class="small">After closing a message, tap Home in the tab bar to show it again.</span></div>
+<div class="row"><button class="restart" id="restart">Restart</button><span class="small">Tap anywhere outside a message to close it, then tap Home in the tab bar to show it again.</span></div>
 <p class="small" style="font-size:13px">Order details and dates are placeholders. The page address keeps your choices, so you can <button class="share" id="copy">copy a link</button> to this exact variant.</p>
 </section>
 <div class="phone-slot" id="slot"><div class="phone" id="phone"><div id="screen" aria-live="polite"></div></div></div>
@@ -95,6 +95,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 #screen .feed>div{padding:56px 0 96px}#screen .feed img{width:390px;display:block}
 #screen .sbar{position:absolute;top:0;left:0;width:390px;display:block}
 #screen .tbar{position:absolute;left:0;bottom:0;width:390px;background:#fff;border-top:1px solid #d4d4d4;box-shadow:0 -4px 16px rgba(0,0,0,.06)}#screen .tbar img{width:390px;display:block}
+.mw{position:absolute;inset:0;pointer-events:none}.mw>*{pointer-events:auto}
 .ghost{position:absolute;left:0;top:758px;width:78px;height:60px;border:0;background:transparent;opacity:0}
 .btn{height:44px;padding:0 16px;border:0;border-radius:0;background:#111;color:#fff;font:500 15px Inter,system-ui,sans-serif}
 .btn.sm{height:44px;font-size:15px}.btn.out{background:#fff;color:#111;border:1px solid #111}
@@ -102,7 +103,7 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .badge{position:absolute;top:-16px;right:-16px;width:44px;height:44px;border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
 .badge span{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #cfcfcf;box-shadow:0 2px 6px rgba(0,0,0,.22);color:#111;display:flex;align-items:center;justify-content:center}
 .tile{background:#f5f5f5;display:flex;align-items:center;justify-content:center}
-.scrim{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,.55)}
+.scrim{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,.7)}
 .hdr{position:relative;height:54px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e6e6e6;font-size:18px;font-weight:600}
 .hdr .x{position:absolute;right:4px;top:5px}.hdr .back{position:absolute;left:4px;top:5px}
 .handle{padding-top:8px;display:flex;justify-content:center}.handle i{width:40px;height:4px;border-radius:2px;background:#111}
@@ -201,16 +202,16 @@ C:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria
 <div class="${out()?'a-sheetOut':'a-sheet'}" role="dialog" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">${st.multi?'Review Your Purchases':'Rate Your Purchase'}</div>
 ${st.multi?`<div class="tile" style="height:170px">${rowR(88)}</div>
-<div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${NI()} items from order #[NUMBER] were delivered on [DATE].</div></div>`
+<div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:14px;line-height:1.45;color:#555">${NI()} items from order #[NUMBER] were delivered on [DATE].</div></div>`
 :`<div class="tile" style="height:170px"><img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:142px"></div>
-<div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:600">${T()}</div><div class="cap" style="margin-top:4px">${SUB()}</div>
+<div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div class="cap" style="margin-top:4px">${SUB()}</div>
 <div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:8px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:4px">Click to rate</div></div>`}
 <div style="padding:24px 16px 32px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 D:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div class="${out()?'a-popOut':'a-pop'}" role="dialog" style="position:absolute;left:16px;right:16px;top:160px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div class="hdr" style="height:56px">${st.multi?'Review Your Purchases':'Review Your Purchase'}<button class="x" data-act="close" aria-label="Close" style="top:6px">${X}</button></div>
 <div class="tile" style="height:180px">${st.multi?rowR(92):'<img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:150px">'}</div>
-<div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?`${NI()} items from order #[NUMBER] were delivered.`:'Zimmermann Sleeveless Lace Dress · Delivered [DATE]'}</div></div>
+<div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?`${NI()} items from order #[NUMBER] were delivered.`:'Zimmermann Sleeveless Lace Dress · Delivered [DATE]'}</div></div>
 <div style="padding:24px 16px 16px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
 E:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:${cfg.shadow==='on'?'0 16px 40px rgba(0,0,0,.25),':''}0 0 0 1px rgba(0,0,0,.06);display:flex">
 <div class="tile" style="width:${st.multi?112:104}px;flex-shrink:0;position:relative">${st.multi?stackR(48):'<img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:118px">'}</div>
@@ -224,7 +225,7 @@ F:()=>`<div style="position:absolute;left:0;right:0;bottom:89px;height:200px;ove
 };
 
 const homeBase=()=>`<div class="hb"><div class="feed"><div><img src="assets/home-feed.jpg" alt="Shopping app homepage, Beauty tab"></div></div><img class="sbar" src="assets/home-status.png" alt=""><div class="tbar"><img src="assets/home-tabbar.png" alt="Tab bar: Home, Categories, Bag, Designers, Account"></div></div>`;
-const home=()=>`${homeBase()}<button class="ghost" data-act="replay" aria-label="Home tab: show the message again"></button>${st.msg!=='hidden'?MSG[st.opt]():''}`;
+const home=()=>`${homeBase()}<button class="ghost" data-act="replay" aria-label="Home tab: show the message again"></button>${st.msg!=='hidden'?`<div class="mw">${MSG[st.opt]()}</div>`:''}`;
 
 const stars=(key,size,box)=>[1,2,3,4,5].map(n=>`<button class="star" style="width:${box}px;height:${box}px" data-act="fstar" data-k="${key}" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(size,'none')}</button>`).join('');
 const under=()=>st.fromOrder?order():homeBase();
@@ -280,6 +281,8 @@ function close(){go({msg:'out'});clearTimeout(timer);timer=setTimeout(()=>go({ms
 function primary(){st.multi?go({screen:'order',fromOrder:false}):go({screen:'form',product:DRESS,rating:0,fromOrder:false})}
 
 scr.addEventListener('click',e=>{
+  /* Tapping anywhere outside the in-app message closes it (dimmed backgrounds count as outside) */
+  if(st.screen==='home'&&st.msg==='in'){const t=e.target,inMsg=t.closest('.mw')&&!t.closest('.scrim');if(!inMsg){e.preventDefault();close();return}}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='primary')primary();
   else if(a==='close')close();
