@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review In-App Messages</title>
-<meta name="claude:search" content="A clickable phone prototype of review-request in-app messages shown over a shopping app homepage. Pick one of six message designs and a one-product or multi-product scenario, then tap through the message, the write-a-review form and the order details page. Dark presentation stage with an option list on the left and a phone on the right, like a product design handoff.">
+<meta name="claude:search" content="A clickable phone prototype of review-request in-app messages shown over a shopping app homepage. Pick one of six message designs and a one-product or multi-product scenario, switch pill colour, transparency, image and position, then tap through the message, the write-a-review form and the order details page. Dark presentation stage with an option list on the left and a phone on the right, like a product design handoff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,17 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .row{display:flex;align-items:center;gap:18px}
 .restart{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;padding:14px;line-height:1;border:1.5px solid #fff;background:none;color:#fff;font-size:16px;font-weight:600}
 .small{font-size:13px;color:var(--dim)}
+.cfg[hidden],.cfg-row[hidden]{display:none}.cfg{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);background:#1c1c21}
+.cfg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cfg h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.02em}
+.cfg-row{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px}
+.cfg-row>span{font-size:14px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #3a3a42}
+.seg button{height:38px;border:0;background:transparent;color:#fff;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:#111;font-weight:600}
+.cfg-row[aria-disabled=true]{opacity:.35}.cfg-row[aria-disabled=true] button{cursor:not-allowed}
+.cfg-note{font-size:13px;color:var(--dim)}.cfg-note button{border:0;background:none;color:#fff;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.share{border:0;background:none;color:var(--mute);font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
 .phone-slot{flex:0 0 auto}
 .phone{width:414px;height:868px;background:#0b0b0d;border-radius:56px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px #2a2a30;transform-origin:top left}
 #screen{color-scheme:light;width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:#fff;color:#000;font-family:Inter,system-ui,sans-serif}
@@ -45,15 +56,22 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 <section class="panel" aria-label="Prototype controls">
 <div style="display:flex;flex-direction:column;gap:14px">
 <h1>Review In-App Messages</h1>
-<p>Clickable prototypes of the Bazaarvoice review prompts on the homepage. Pick an option and a scenario, then tap through it on the phone.</p>
+<p>Clickable prototypes of the Bazaarvoice review prompts on the homepage. Pick an option and a scenario, tune the pill settings, then tap through it on the phone.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Scenario">
 <button role="tab" data-multi="0" aria-selected="true"><b>1 product</b><span>Opens the review form</span></button>
 <button role="tab" data-multi="1" aria-selected="false"><b>2+ products</b><span>Opens order details</span></button>
 </div>
 <div class="list" id="list"></div>
+<section class="cfg" aria-labelledby="cfg-h">
+<div class="cfg-head"><h2 id="cfg-h">Pill settings</h2><span class="cfg-note" id="cfg-note"></span></div>
+<div class="cfg-row" data-row="color"><span id="lb-color">Colour</span><div class="seg" role="group" aria-labelledby="lb-color" data-k="color"><button data-v="white">White</button><button data-v="black">Black</button></div></div>
+<div class="cfg-row" data-row="alpha"><span id="lb-alpha">Transparency</span><div class="seg" role="group" aria-labelledby="lb-alpha" data-k="alpha"><button data-v="100">100%</button><button data-v="70">70%</button></div></div>
+<div class="cfg-row" data-row="img"><span id="lb-img">Image</span><div class="seg" role="group" aria-labelledby="lb-img" data-k="img"><button data-v="star">Star</button><button data-v="product">Product image</button></div></div>
+<div class="cfg-row" data-row="pos"><span id="lb-pos">Position</span><div class="seg" role="group" aria-labelledby="lb-pos" data-k="pos"><button data-v="left">Bottom left</button><button data-v="right">Bottom right</button></div></div>
+</section>
 <div class="row"><button class="restart" id="restart">Restart</button><span class="small">After closing a message, tap Home in the tab bar to show it again.</span></div>
-<p class="small" style="font-size:13px">Brand names, order details and dates are placeholders.</p>
+<p class="small" style="font-size:13px">Brand names, order details and dates are placeholders. The page address keeps your choices, so you can <button class="share" id="copy">copy a link</button> to this exact variant.</p>
 </section>
 <div class="phone-slot" id="slot"><div class="phone" id="phone"><div id="screen" aria-live="polite"></div></div></div>
 </main>
@@ -109,11 +127,11 @@ const star=(size,fill)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 2
 const DRESS={brand:'[Brand]',name:'Sleeveless Lace Dress',img:'assets/dress.png',meta:'Ivory · Size [SIZE] · Qty 1'};
 const CLUTCH={brand:'[Brand]',name:'Shell Clutch',img:'assets/clutch.png',meta:'Pearl · Qty 1'};
 const OPTS=[
- ['A','Animated bottom pill','Slides up just above the tab bar'],
- ['B','Bottom sheet','App sheet with rating stars'],
- ['C','Centre modal','Pops in over a dimmed page'],
- ['D','Side slide-in card','Slides in from the right edge'],
- ['E','Corner mini pill','Slides in from the right to the bottom-left corner'],
+ ['A','Corner mini pill','Slides in from the right to a bottom corner'],
+ ['B','Animated bottom pill','Slides up just above the tab bar'],
+ ['C','Bottom sheet','App sheet with rating stars'],
+ ['D','Centre modal','Pops in over a dimmed page'],
+ ['E','Side slide-in card','Slides in from the right edge'],
  ['F','Docked bar','Rises from behind the tab bar']];
 let st={opt:'A',multi:false};
 const fresh=()=>({screen:'home',msg:'in',card:false,product:DRESS,rating:0,fromOrder:false});
@@ -127,12 +145,25 @@ const CTA=()=>st.multi?'Review Items':'Write a Review';
 const thumbs=(w,h)=>`<div style="position:relative;width:${w+10}px;height:${h+10}px;flex-shrink:0">${st.multi?`<div class="tile" style="position:absolute;left:10px;top:0;width:${w}px;height:${h}px;background:#ececec"><img src="assets/clutch.png" alt="" style="max-width:${w-8}px"></div>`:''}<div class="tile" style="position:absolute;left:0;bottom:0;width:${w}px;height:${h}px;border:2px solid #fff"><img src="assets/dress.png" alt="" style="max-height:${h-8}px"></div></div>`;
 const out=()=>st.msg==='out';
 
+/* Pill settings (options A and E): colour, transparency, image, position */
+const cfg={color:'white',alpha:'100',img:'star',pos:'left'};
+const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
+  if(!t)return `background:${d?'#111':'#fff'};color:${d?'#fff':'#111'};border:1px solid ${d?'#111':'#e3e3e3'};box-shadow:0 10px 26px rgba(0,0,0,${d?.28:.18});`;
+  /* iOS-style glass: 70% tint over a blurred, saturated backdrop, a soft top sheen, a hairline light rim and inner highlights */
+  return d
+   ?`background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),rgba(28,28,30,.7);color:#fff;border:.5px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.3);`
+   :`background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 55%),rgba(255,255,255,.7);color:#111;border:.5px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.04);backdrop-filter:blur(18px) saturate(190%) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.04),0 12px 30px rgba(0,0,0,.16);`};
+const icon=()=>{const d=cfg.color==='black';
+  if(cfg.img==='star')return `<span style="width:40px;height:40px;border-radius:50%;background:${d?'#fff':'#111'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="${d?'#111':'#fff'}" aria-hidden="true"><path d="${S}"/></svg></span>`;
+  return `<span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/dress.png" alt="" style="max-height:33px">${st.multi?`<span style="position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:${d?'#fff':'#111'};color:${d?'#111':'#fff'};font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span>`:''}</span>`};
+
 const MSG={
-A:()=>`<div style="position:absolute;left:16px;bottom:103px;display:flex"><div class="${out()?'a-down':'a-up'}" style="position:relative;display:flex;align-items:center;min-height:52px;max-width:366px;padding:4px 8px 4px 6px;background:#fff;color:#111;border:1px solid #e3e3e3;border-radius:30px;box-shadow:0 10px 26px rgba(0,0,0,.18)">
-<div style="width:40px;height:40px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="${S}"/></svg></div>
-<div style="padding:0 12px 0 10px;white-space:nowrap;font-size:13px;font-weight:500;line-height:1.3">${T().replace(' from ','<br>from ')}</div>
-<button data-act="primary" style="height:44px;padding:0 12px;border:0;border-left:1px solid #e3e3e3;background:transparent;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">Review</button></div></div>`,
-B:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
+A:()=>{const r=cfg.pos==='right';return `<div class="${r?(out()?'a-outR':'a-inR'):(out()?'a-outL':'a-inL')}" style="position:absolute;bottom:103px;${r?'right':'left'}:16px;display:flex;align-items:center;height:58px;border-radius:29px;${skin()}">
+<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:10px;font:600 13px Inter,sans-serif;color:inherit">${icon()}${st.multi?'Review your recent purchase':'Review your new dress'}</button></div>`},
+B:()=>`<div style="position:absolute;left:16px;right:16px;bottom:103px;display:flex"><div role="button" tabindex="0" data-act="primary" class="${out()?'a-down':'a-up'}" style="position:relative;flex:1;display:flex;align-items:center;min-height:52px;padding:4px 8px 4px 6px;cursor:pointer;border-radius:30px;${skin()}">
+${icon()}
+<div style="flex:1;min-width:0;padding:0 10px 0 12px;font-size:14px;font-weight:500;line-height:1.3">${T()}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-right:8px"><path d="M9 6l6 6-6 6"/></svg></div></div>`,
+C:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
 <div class="${out()?'a-sheetOut':'a-sheet'}" role="dialog" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">${st.multi?'Review Your Purchases':'Rate Your Purchase'}</div>
 ${st.multi?`<div class="tile" style="height:170px;gap:28px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:138px"><img src="assets/clutch.png" alt="Shell clutch" style="width:120px"></div>
@@ -141,19 +172,17 @@ ${st.multi?`<div class="tile" style="height:170px;gap:28px"><img src="assets/dre
 <div style="padding:20px 16px 0;display:flex;flex-direction:column;align-items:center"><div style="font-size:16px;font-weight:600">${T()}</div><div class="cap" style="margin-top:4px">${SUB()}</div>
 <div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:10px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:6px">Click to rate</div></div>`}
 <div style="padding:24px 16px 30px;display:flex;flex-direction:column;gap:10px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
-C:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
+D:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div class="${out()?'a-popOut':'a-pop'}" role="dialog" style="position:absolute;left:16px;right:16px;top:160px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div class="hdr" style="height:56px">${st.multi?'Review Your Purchases':'Review Your Purchase'}<button class="x" data-act="close" aria-label="Close" style="top:6px">${X}</button></div>
 <div class="tile" style="height:180px;gap:24px"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:${st.multi?146:150}px">${st.multi?'<img src="assets/clutch.png" alt="Shell clutch" style="width:116px">':''}</div>
 <div style="padding:20px 20px 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><div style="font-size:16px;font-weight:600">${T()}</div><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?'2 items from order #[NUMBER] were delivered. Review them from your order.':'Delivered [DATE]. Your review helps other shoppers find the right fit.'}</div></div>
 <div style="padding:20px 16px 16px;display:flex;flex-direction:column;gap:10px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
-D:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.06);display:flex">
+E:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.06);display:flex">
 <div class="tile" style="width:104px;flex-shrink:0;position:relative"><img src="assets/dress.png" alt="Sleeveless lace dress" style="height:118px">${st.multi?'<div style="position:absolute;right:6px;bottom:6px;background:#111;color:#fff;font-size:11px;font-weight:600;padding:3px 6px">+1</div>':''}</div>
 <div style="flex:1;padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:6px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
 <div style="font-size:15px;font-weight:600;line-height:1.3;padding-right:26px">${T()}</div><div style="font-size:12px;color:#6b6b6b;line-height:1.4">${st.multi?'[Brand] Sleeveless Lace Dress and 1 more item · Delivered [DATE]':SUB()}</div>
 <button class="btn sm" style="margin-top:4px;font-size:14px" data-act="primary">${CTA()}</button></div></div>`,
-E:()=>`<div class="${out()?'a-outL':'a-inL'}" style="position:absolute;bottom:103px;left:16px;display:flex;align-items:center;height:58px;background:#fff;border:1px solid #e3e3e3;border-radius:29px;box-shadow:0 8px 22px rgba(0,0,0,.18)">
-<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#000"><span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center"><img src="assets/dress.png" alt="" style="max-height:33px">${st.multi?'<span style="position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:#111;color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span>':''}</span>${st.multi?'Review your recent purchase':'Review your new dress'}</button></div>`,
 F:()=>`<div style="position:absolute;left:0;right:0;bottom:87px;height:200px;overflow:hidden;pointer-events:none"><div class="${out()?'a-sink':'a-rise'}" role="status" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e3e3;box-shadow:0 -8px 20px rgba(0,0,0,.08);padding:14px 16px;display:flex;flex-direction:column;gap:12px;pointer-events:auto">
 <button class="x" data-act="close" aria-label="Close" style="position:absolute;right:4px;top:4px;width:40px;height:40px">${X}</button>
 <div style="display:flex;gap:12px;align-items:center;padding-right:28px">${thumbs(42,50)}<div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600;line-height:1.3">${T()}</div><div style="font-size:12px;color:#6b6b6b">${SUB()}</div></div></div>
@@ -232,14 +261,38 @@ scr.addEventListener('input',e=>{if(e.target.id==='rv')document.getElementById('
 const list=document.getElementById('list');
 function drawList(){list.innerHTML=OPTS.map(([l,n,d])=>`<button data-o="${l}" aria-pressed="${st.opt===l}"><span class="l">${l}</span><span><span class="n">${n}</span><span class="d">${d}</span></span></button>`).join('')}
 function restart(){clearTimeout(timer);prev='home';Object.assign(st,fresh());scr.innerHTML='';requestAnimationFrame(render)}
-list.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.dataset.o===st.opt)return;st.opt=b.dataset.o;drawList();restart()});
-document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',()=>{const m=t.dataset.multi==='1';if(m===st.multi)return;st.multi=m;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===t)));restart()}));
+list.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.dataset.o===st.opt)return;st.opt=b.dataset.o;drawList();drawCfg();restart()});
+document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',()=>{const m=t.dataset.multi==='1';if(m===st.multi)return;st.multi=m;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===t)));syncURL();restart()}));
 document.getElementById('restart').addEventListener('click',restart);
+
+
+/* Pill settings panel + shareable URL */
+const PILLS=['A','B'];
+function drawCfg(){
+  const on=PILLS.includes(st.opt);
+  document.querySelectorAll('.seg').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(cfg[k]===b.dataset.v)))});
+  document.querySelectorAll('.cfg-row').forEach(r=>{const dis=!on||false;r.setAttribute('aria-disabled',String(dis));r.querySelectorAll('button').forEach(b=>b.disabled=dis)});
+  document.querySelector('.cfg').hidden=!on;
+  document.querySelector('[data-row=pos]').hidden=st.opt==='B';
+  document.getElementById('cfg-note').textContent='Option '+st.opt;
+  syncURL();
+}
+document.querySelector('.cfg').addEventListener('click',e=>{
+  const j=e.target.closest('[data-jump]');if(j){st.opt=j.dataset.jump;drawList();drawCfg();restart();return}
+  const b=e.target.closest('.seg button');if(!b||b.disabled)return;const k=b.closest('.seg').dataset.k;if(cfg[k]===b.dataset.v)return;
+  cfg[k]=b.dataset.v;drawCfg();restart()});
+function syncURL(){try{const q=new URLSearchParams({option:st.opt,products:st.multi?'2':'1',colour:cfg.color,transparency:cfg.alpha,image:cfg.img,position:cfg.pos});history.replaceState(null,'','#'+q)}catch(e){}}
+function readURL(){try{const q=new URLSearchParams(location.hash.slice(1));const o=q.get('option');if(OPTS.some(x=>x[0]===o))st.opt=o;
+  if(q.get('products')==='2'){st.multi=true;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.multi==='1')))}
+  const pick=(k,p,vals)=>{const v=q.get(p);if(vals.includes(v))cfg[k]=v};
+  pick('color','colour',['white','black']);pick('alpha','transparency',['100','70']);pick('img','image',['star','product']);pick('pos','position',['left','right'])}catch(e){}}
+document.getElementById('copy').addEventListener('click',e=>{const b=e.currentTarget;syncURL();const done=()=>{b.textContent='link copied';setTimeout(()=>b.textContent='copy a link',1600)};
+  try{navigator.clipboard.writeText(location.href).then(done,()=>{b.textContent='copy it from the address bar'})}catch(err){b.textContent='copy it from the address bar'}});
 
 const phone=document.getElementById('phone'),slot=document.getElementById('slot');
 function fit(){const s=Math.min(1,(window.innerWidth-32)/414);phone.style.transform=s<1?`scale(${s})`:'';slot.style.width=414*s+'px';slot.style.height=868*s+'px'}
 const ro=new ResizeObserver(fit);ro.observe(document.body);
-drawList();render();fit();
+readURL();drawList();drawCfg();render();fit();
 }
 </script>
 </body>
