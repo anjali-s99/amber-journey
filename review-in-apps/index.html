@@ -111,6 +111,25 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .star{border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center}
 .cap{font-size:13px;color:#6b6b6b}
 .tag{background:#eaf1fb;color:#1c3f7a;font-size:10px;font-weight:600;letter-spacing:.06em;padding:4px 8px}
+/* Product card (design system). .pc = vertical, .pc.h = horizontal */
+.pc{display:flex;flex-direction:column;gap:8px;min-width:0;color:#111;text-align:left}
+.pc.h{flex-direction:row;gap:16px;align-items:flex-start}
+.pc-img{position:relative;aspect-ratio:3/4;background:#f6f6f6;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.pc.h .pc-img{width:96px}
+.pc-img>img{max-width:78%;max-height:84%;display:block}
+.pc-dl{position:absolute;left:8px;top:8px;width:28px;height:28px;background:#fff;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.pc-wl{position:absolute;right:4px;top:4px;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.pc.sm .pc-dl,.pc.h .pc-dl{left:4px;top:4px;width:24px;height:24px}.pc.sm .pc-dl svg,.pc.h .pc-dl svg{width:16px;height:16px}
+.pc.sm .pc-wl,.pc.h .pc-wl{right:0;top:0;width:28px;height:28px}.pc.sm .pc-wl svg,.pc.h .pc-wl svg{width:16px;height:16px}
+.pc-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pc-br{font-size:12px;font-weight:600;line-height:16px;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-ds{font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-tag{align-self:flex-start;margin-top:4px;background:#111;color:#fff;font-size:10px;font-weight:500;line-height:1;letter-spacing:.04em;padding:4px}
+.pc-tag.sale{background:none;color:#a12a17;font-size:11px;letter-spacing:.06em;padding:0}
+.pc-pr{margin-top:4px;font-size:14px;font-weight:600;line-height:18px}
+.pc-pr.sale{color:#a12a17}
+.pc-was{font-size:11px;line-height:16px;color:#767676;display:flex;align-items:center;gap:4px;white-space:nowrap}.pc-was s{color:#767676}.pc-was b{font-weight:400;color:#111}
+.pc-vp{align-self:flex-start;margin-top:4px}
 .brand{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 input.f,textarea.f{background:#fff;-webkit-appearance:none;appearance:none;border:1px solid #bdbdbd;border-radius:0;padding:16px 16px;font:16px Inter,system-ui,sans-serif;color:#000;width:100%}
 label.lb{font-size:16px;font-weight:600}
@@ -168,6 +187,10 @@ const CTA=()=>st.multi?'Review Items':'Write a Review';
 /* Multiple products: three overlapping images. stackR = 3:4 portrait tiles, stackC = round (pills) */
 const PICS=['assets/dress-v2.png','assets/clutch-v3.png','assets/lipstick.png'];
 const NI=()=>st.more?5:2;
+const PC_DL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h8v10M15 9h3.3L21 12.4V16h-1M8 16h-.5M16.4 16h-4.9"/><path d="M2 8h3M3 11h2M2 14h3"/><circle cx="9.8" cy="16.6" r="1.7"/><circle cx="18.4" cy="16.6" r="1.7"/></svg>';
+const PC_WL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3 15 3 8.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 9 2.3C21 15 12 20.5 12 20.5Z"/></svg>';
+/* pcard(img, alt, brand, desc, {h, sm, tag, sale, imgStyle, extra}) */
+const pcard=(img,alt,br,ds,o={})=>`<div class="pc${o.h?' h':''}${o.sm?' sm':''}"><div class="pc-img"><span class="pc-dl">${PC_DL}</span><span class="pc-wl">${PC_WL}</span><img src="${img}" alt="${alt}"${o.imgStyle?` style="${o.imgStyle}"`:''}></div><div class="pc-info"><div class="pc-br">${br}</div><div class="pc-ds">${ds}</div>${o.tag?`<span class="${o.tagCls||'pc-tag'}${o.sale?' sale':''}">${o.tag}</span>`:''}${o.noPrice?'':`<div class="pc-pr${o.sale?' sale':''}">AED XXXX</div>${o.sale?'<div class="pc-was"><s>AED XXXX</s><span>|</span><b>XX% OFF</b></div>':''}`}${o.extra||''}</div></div>`;
 const ITEMS=()=>st.more?[DRESS,CLUTCH,LIP,COLOGNE,MIDI]:[DRESS,CLUTCH];
 const SLOTS=()=>st.more?[PICS[0],PICS[1],'+N']:[PICS[0],PICS[1]];  /* max 2 images; +N tile only when there are more than 3 */
 /* +N label centred in the part of the grey tile that is not covered; vis = visible width, cover = covered width (both outer px), b = border */
@@ -255,7 +278,7 @@ const order=()=>`<div style="position:absolute;inset:0;display:flex;flex-directi
 <div class="hdr" style="flex-shrink:0"><button class="x back" data-act="home" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>Order Details</div>
 <div style="flex:1;overflow-y:auto"><div style="background:#f5f5f5;padding:24px 16px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:16px;font-weight:600">Order #[NUMBER]</div><span class="tag">DELIVERED</span></div><div style="font-size:14px;color:#555">Placed [DATE] · Delivered [DATE]</div><div style="font-size:14px;color:#555">${NI()} items · [TOTAL]</div></div>
 <div style="padding:24px 16px 8px"><div style="font-size:18px;font-weight:600">Review your items</div></div>
-<div style="padding:0 16px 24px">${ITEMS().map((p,i)=>`<div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #e6e6e6"><div class="tile" style="width:92px;height:116px;flex-shrink:0"><img src="${p.img}" alt="${p.name}" style="max-width:76px;max-height:100px"></div><div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="brand">${p.brand}</div><div style="font-size:15px;font-weight:500;margin-top:-4px">${p.name}</div><div style="font-size:13px;color:#6b6b6b">${p.meta}</div><span class="tag" style="align-self:flex-start">VERIFIED PURCHASE</span><button class="btn sm" style="margin-top:auto" data-act="item" data-i="${i}">Write a Review</button></div></div>`).join('')}</div></div></div>`;
+<div style="padding:0 16px 24px">${ITEMS().map((p,i)=>`<div style="padding:16px 0;border-bottom:1px solid #e6e6e6">${pcard(p.img,p.name,p.brand,p.name,{h:1,extra:`<button class="btn sm" style="margin-top:8px" data-act="item" data-i="${i}">Write a Review</button>`})}</div>`).join('')}</div></div></div>`;
 
 let prev='home',feedY=0;
 scr.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('feed')&&st.screen==='home')feedY=t.scrollTop},true);
