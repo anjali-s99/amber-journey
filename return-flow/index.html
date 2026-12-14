@@ -436,7 +436,7 @@ const retBits=i=>{const r=S.rsn[i.id],fit=(r==='small'||r==='large')&&exOK(i);
 const exPick=i=>{const cur=S.swap[i.id]||i.size,cc=S.col[i.id]||i.col;
  return `<div class="pl" style="display:flex;justify-content:space-between;align-items:baseline"><span class="t2">New size</span><span class="u b">Size Guide</span></div>
  <button class="select ps" data-a="ssheet" data-v="${i.id}">${cur===i.size?'<span class="ph">Select a size</span>':`<span>${cur}${cur===i.up?' · Suggested':''}</span>`}${I.down}</button>
- <div class="fitl">Runs small. We suggest size ${i.up} for you.${S.notified?' We’ll tell you when XS is back.':''}</div>`;};
+ <div class="fitl">Runs small. We suggest size ${i.up} for you.</div>`;};
 const bagCard=(i,can,ex)=>{const q=qn(i),mx=i.ord||1;
  return `<div class="bc">${pimg(i.id)}<div style="flex:1"><div class="brand">${i.brand}</div><div class="pname">${i.name}</div>
  <div class="var" style="margin-top:8px">${vl(i)}</div>
@@ -481,7 +481,7 @@ guest:()=>['Start a Return',`<div class="pad"><div class="ttl">No account? No pr
  `<button class="btn" data-a="guestgo">Find My Order</button>`,true],
 
 how:()=>['How Returns Work',`<div class="pad">`+[['Start within 30 days','In the app, or as a guest'],['Pick-up or drop-off','Book a slot or visit a store'],['Quality check','Within 48h of arrival'],['Refund or exchange','Back to how you paid']].map((s,i)=>`<div style="display:flex;gap:16px;margin-bottom:24px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px">${i+1}</span><div><div class="b" style="font-size:15px">${s[0]}</div><div class="t2" style="font-size:13px">${s[1]}</div></div></div>`).join('')+
- `<div class="info">${I.info}<span>Opened beauty, earrings and Final Sale items can’t be returned.</span></div></div>`,'',true],
+ `<div class="info">${I.info}<span>Opened beauty, jewellery and Final Sale items can’t be returned.</span></div></div>`,'',true],
 
 order:()=>['Order Details',`<div class="pad" style="padding-bottom:16px"><div class="meta">Order ID: <b>BAE18497222</b><br><span class="t2">Order placed on 16 November 2026</span></div></div>
  <div class="grey" style="padding:16px 16px">${policy()}
@@ -627,7 +627,7 @@ function sheetHTML(){if(!S.sheet)return'';let h='',inner='';
   ${!ed?`<div class="sm t2" style="margin-top:8px">${!it.ok?'Non-returnable item.':it.one?'One size, so it can’t be exchanged.':'What you ordered. To change it, use the Exchange tab.'}</div>`:''}</div>
   <div style="border-top:1px solid #dcdcdc;margin-top:24px;padding:16px 16px 0"><button class="btn" data-a="close">${ed?'Update Exchange':'Done'}</button>
   <div class="sm t2" style="margin-top:8px">Product ID: ${PID[it.id]}</div><button class="lnk" data-a="toast" data-v="Opens the full product page.">View More Details</button></div>`;}
- if(S.sheet==='size'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.swap[it.id]||it.size,sug=S.mode==='exchange'?it.up:(S.rsn[it.id]==='large'?it.down:it.up);h='Choose a Size';inner=`<div class="rlist">${SIZES.map(z=>`<button class="${cur===z[0]?'on':''}" ${z[2]?`data-a="pick" data-v="${it.id}|${z[0]}"`:`data-a="notifyme" data-v="${z[0]}" style="color:#aaa"`}>${z[0]}<span class="rt ${z[1]==='1 left'?'red':''}">${z[0]===it.size?'Your size':z[2]?z[1]+(z[0]===sug?' · Suggested':''):(S.notified?'✓ We’ll notify you':'Sold out · Notify me')}</span></button>`).join('')}</div>`;}
+ if(S.sheet==='size'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.swap[it.id]||it.size,sug=S.mode==='exchange'?it.up:(S.rsn[it.id]==='large'?it.down:it.up);h='Choose a Size';inner=`<div class="rlist">${SIZES.filter(z=>!(S.mode==='exchange'&&z[0]===it.size)).map(z=>`<button class="${cur===z[0]?'on':''}" ${z[2]?`data-a="pick" data-v="${it.id}|${z[0]}"`:'disabled'}>${z[0]}<span class="rt ${z[1]==='1 left'?'red':''}">${z[0]===it.size?'Your size':z[2]?z[1]+(z[0]===sug?' · Suggested':''):'Sold out'}</span></button>`).join('')}</div>`;}
  if(S.sheet==='color'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.col[it.id]||it.col;h='Choose a Color';inner=`<div class="rlist">${COLS.map(c=>`<button class="${cur===c[0]?'on':''}" data-a="pickc" data-v="${it.id}|${c[0]}" ${c[2]?'':'disabled'}><span class="swr" style="background:${c[1]}"></span>${c[0]}<span class="rt">${c[0]===it.col?'Your color':c[2]?'In stock':'Sold out'}</span></button>`).join('')}</div>`;}
  if(S.sheet==='addr'){h='Choose a Pick-up Address';inner=`<div style="display:flex;justify-content:space-between;padding:16px 16px 8px"><span class="b" style="font-size:15px">Saved Addresses</span><button class="lnk s" style="padding:0;min-height:0" data-a="toast" data-v="Add Address isn’t part of this prototype">Add Address</button></div>${ADDR.map((a,k)=>opt(S.addr===k,'addr',k,`<span style="display:grid;gap:8px"><span class="b">${a[0]}</span><span class="t2">${a[1]}</span><span class="t2" style="line-height:18px">${a[2]}</span>${k===0?'<span><span class="tagx">Default address</span></span>':''}</span>`)).join('')}`;}
  if(S.sheet==='cancel'){h='Cancel Return?';inner=`<div class="pad"><p style="margin:0 0 16px;font-size:13.5px">Nothing will be collected.</p><div style="display:grid;gap:8px"><button class="btn" data-a="docancel">Yes, Cancel Return</button><button class="btn o" data-a="close">Keep My Return</button></div></div>`;}
@@ -652,7 +652,7 @@ function cur(){const sc=S.scr,ex=S.mode==='exchange',X=SC==='hpx',o=X?2:0;
  if(sc==='select'&&X){
   if(!ex)return st_(4,1,'Tap the “Exchange” tab','Exchange is its own flow, not a return with a new order. Customers can switch between the two at any time.','Fit is 36% of refund value (AED 22.5M), and there is no exchange today.','[data-a=mode][data-v=exchange]');
   if(!picked().length)return st_(5,1,'Tick the dress','Only items that come in other sizes are listed. The one-size watch and the opened serum stay on the Return tab.','','[data-a=sel][data-v=dress]');
-  if(S.sheet==='size')return st_(7,1,'Pick a size','The same size modal as the product page: stock for every size, the suggestion marked, sold-out sizes offer “Notify me”.','1,543 query notes ask for an exchange.','.rlist button.on');
+  if(S.sheet==='size')return st_(7,1,'Pick a size','The same size modal as the product page: stock for every size, the suggestion marked, sold-out sizes greyed out.','1,543 query notes ask for an exchange.','.rlist button.on');
   if(!S.ack.size)return st_(6,1,'Size M is suggested. Tap it to see every size in stock','Size works like the product page: a dropdown with the suggested size preselected, opening a size modal.','','[data-a=ssheet]');
   return st_(8,1,'Tap “Continue”','No reason screen and no refund: just the new size.','','[data-a=afterselect]');}
  if(sc==='swap')return X?st_(9,1,'Tap “Confirm Exchange”','What goes back, what arrives, AED 0 difference, and the new size held for 48 hours.','','.ft .btn'):null;
@@ -688,7 +688,7 @@ const SCN=[
  ['happy','Return','Watch · refund · pick-up',[]],
  ['hpx','Exchange','Dress · new size · pick-up',[]],
  ['credit','Instant store credit','Choose how the refund is paid',['Store credit is selected, marked “Instant”','Switch to the card to compare the timing','Continue and submit to see store credit on Return Details']],
- ['oos','Sold-out size','Exchange when a size is sold out',['XS shows “Sold out · Notify me”: tap it','Open the size again and pick L or XL instead','Tap Continue to carry on with the exchange']],
+ ['oos','Sold-out size','Exchange when a size is sold out',['XS is greyed out as sold out','Pick L or XL instead','Tap Continue to carry on with the exchange']],
  ['missed','Missed Pick-up','Missed pick-up recovery',['Tap Rebook for the guaranteed slot tomorrow','Or choose another time, or drop off in store instead']],
  ['courier','Courier on the way','Live ETA, reschedule or cancel',['See the live ETA with Call Courier and Reschedule','Scroll down to cancel','Tap “courier doesn’t show” to test a missed pick-up']],
  ['store','In-store drop off','Dubai Mall or Reem Mall',['In-store drop off is selected: tap Continue','Pick a store, then review and submit','Show the QR label at the counter']],
@@ -810,9 +810,6 @@ const TASKS=[
  {t:'Drop off in store',ctx:'You’ve decided to return the gown instead of exchanging it.',goal:'Return the gown and drop it off at a store yourself.',
   hint:['Start a return from your order','Tick the gown and choose a reason','Choose In-store drop off, then pick a store'],
   set:()=>{},done:()=>S.ev.submit&&S.mode==='return'&&S.sel.dress&&S.method==='store'},
- {t:'A sold-out size',ctx:'You’d like the gown in size XS, but it’s sold out.',goal:'Ask to be told when size XS is back in stock.',
-  hint:['Open your order and tap Return / Exchange','Switch to the Exchange tab and tick the gown','Open the size list and tap XS'],
-  set:()=>{},done:()=>S.notified},
  {t:'Check on a refund',ctx:'You returned the watch a few days ago.',goal:'Find out when your refund will arrive.',
   hint:['On Account, open Returns & Exchanges','Go to the Track tab','Open the return'],
   set:()=>{redemo();S.stage=3;},done:()=>S.scr==='track'&&S.sub},
