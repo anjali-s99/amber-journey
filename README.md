@@ -50,4 +50,6 @@ Options: A corner mini pill, B animated bottom pill, C bottom sheet, D centre mo
 - **Happy paths:** Return (watch, refund, pick-up) and Exchange (dress, new size, pick-up), each a guided walkthrough. Tap the button with the blue ring on the phone, or press Next.
 - **Other scenarios:** instant store credit, sold-out size, missed pick-up, courier on the way, in-store drop off, guest user, the Returns & Exchanges hub, fit advice on the product page and how returns work.
 
+`return-flow/presentation.html` presents the proposal for stakeholders: why returns need to change, the eight changes with the evidence behind each, the prototype embedded to try, the flow map and how success will be measured. `return-flow/screens.html` is the flow map of every screen. Add a scenario to the prototype's address to open it directly, for example `return-flow/#hpx` for the Exchange path or `return-flow/#missed` for a missed pick-up.
+
 When a screen depends on how the customer paid, a "Customer paid with" switch appears under the walkthrough. Customer, order, dates and stock are placeholders.

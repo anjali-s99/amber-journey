@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLM returns – all screens</title>
+<meta name="claude:search" content="A flow map of every screen in an optimized returns and exchanges flow for a department store shopping app. Phone screens sit on a pannable, zoomable canvas joined by arrows: the main path runs left to right through four stages, with branches for refunds, in-store drop-off, rescheduling and cancelling below. It looks like a FigJam or Figma user-flow board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a design-review flow board; calm, precise, the screens do the talking.
+   IDEA: a user-flow map pinned on a dotted canvas, like FigJam: lanes, stage bands, arrows with decision labels.
+   PICTURE: 32 phone screens rendered from the live prototype's own code, joined by labelled connectors.
+   COLOUR and TYPE: warm dotted paper, ink connectors, one blue for "new" and for branch labels; Inter.
+   LAYOUT: slim header with legend and zoom controls, then a full-height pannable canvas. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#16130f);--ink:light-dark(#141210,#f1ece4);--mute:light-dark(#6a645c,#a8a096);--line:light-dark(#e3ddd3,#36302a);--card:light-dark(#fff,#221e19);--dot:light-dark(#dcd5c9,#2d2823);--blue:#2b6cff;--wire:light-dark(#3a342d,#cfc6ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{flex:none;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding:16px max(2vw,14px) 12px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+.top h1{font:700 clamp(20px,2.2vw,28px)/1.1 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+.top p{margin:0;color:var(--mute);font-size:13.5px;max-width:78ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;align-items:center;margin-top:8px}
+.tg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tg.n{background:#e3ebff;color:#1f4fc2}.tg.u{background:light-dark(#e9e3d9,#2e2924);color:var(--ink)}.tg.m{background:light-dark(#efe5d7,#3a2f24);color:#8b5e3c}
+.legend a{color:var(--ink);font-weight:600}
+.lk{display:inline-flex;align-items:center;gap:6px}.lk svg{width:34px;height:8px}
+.zoom{display:flex;gap:6px;align-items:center}
+.zoom button{min-width:44px;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.zoom span{font-size:13px;color:var(--mute);min-width:44px;text-align:center}
+.canvas{flex:1;overflow:auto;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;cursor:grab;position:relative}
+.canvas.drag{cursor:grabbing;user-select:none}
+.board{position:relative;display:grid;grid-template-columns:120px repeat(17,232px);grid-template-rows:auto repeat(3,auto);column-gap:74px;row-gap:56px;padding:40px 60px 80px 30px;width:max-content}
+.band{grid-row:1;border-top:3px solid var(--ink);padding-top:8px;font:600 18px/1.2 "Inter Tight",Inter,sans-serif}
+.band small{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--mute);margin-top:2px;max-width:60ch}
+.lane{grid-column:1;font-size:13px;font-weight:600;color:var(--mute);padding-top:200px;line-height:1.35}
+.lane small{display:block;font-weight:400}
+.node{margin:0;width:232px;position:relative;z-index:1}
+.frame{width:232px;height:483px;overflow:hidden;border-radius:30px;box-shadow:0 16px 34px -16px rgba(40,25,10,.45);background:#0d0d0d}
+.frame .phone{zoom:.595;width:390px!important;height:812px!important;min-height:0!important;box-shadow:none}
+.frame .app *{pointer-events:none}
+.lab{padding-top:10px}
+.lab b{display:block;font-size:14px;line-height:1.3}.lab .num{color:var(--mute);font-weight:600;margin-right:5px}
+.lab p{margin:3px 0 6px;font-size:12.5px;color:var(--mute);line-height:1.4}
+.entry{position:absolute;top:-30px;left:0;font-size:12px;font-weight:600;color:#8b5e3c;white-space:nowrap}
+svg.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.wires path{fill:none;stroke:var(--wire);stroke-width:1.8}
+.wires path.dash{stroke-dasharray:6 5}
+.board.hpon .wires path.hp{stroke:#2b6cff!important;stroke-width:4}
+.board.hpon .wires text.hp{fill:#2b6cff}
+.board.hpon .node.hp .frame{box-shadow:0 0 0 4px #2b6cff,0 16px 34px -16px rgba(40,25,10,.45)}
+.board.hpon .node:not(.hp){opacity:.55}.board .node{transition:opacity .2s}
+.board.hpon .lane.hp{color:#2b6cff}
+.hpk{display:inline-block;width:34px;height:4px;background:#2b6cff;border-radius:2px;vertical-align:middle;margin-right:6px}
+#hpt[aria-pressed=true]{background:#2b6cff;border-color:#2b6cff;color:#fff}
+.wires text{font:600 12.5px Inter,sans-serif;fill:#1f4fc2;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.hint{position:fixed;right:16px;bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--mute);z-index:6}
+@media(max-width:700px){.top p{display:none}.hint{display:none}}
+</style>
+<header class="top">
+ <div><h1>Returns &amp; exchanges: the flow, screen by screen</h1>
+ <p>Return and Exchange are two distinct flows. The main path starts as a return, switches to an exchange when the reason is fit, and follows the exchange by pick-up. The return flow’s own screens (refund method and breakdown) sit below, with other routes and edge cases. Arrows are labelled where the customer makes a choice.</p>
+ <div class="legend"><span><span class="tg u">Updated</span> existing app screen</span><span><span class="tg n">New</span> new, from existing components</span><span><span class="tg m">Original flow</span> unchanged from today</span>
+ <span class="lk"><svg viewBox="0 0 34 8"><path d="M0 4h30" stroke="currentColor" stroke-width="1.8"/><path d="M27 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>next step</span><span class="lk"><svg viewBox="0 0 34 8"><path d="M0 4h30" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/></svg>opens a sheet / optional</span>
+ <span><span class="hpk"></span>happy path</span>
+ <a href="./">Open the clickable prototype ›</a></div></div>
+ <div class="zoom" aria-label="Zoom"><button id="hpt" aria-pressed="true">Happy path</button><button id="zo" aria-label="Zoom out">−</button><span id="zl">70%</span><button id="zi" aria-label="Zoom in">+</button><button id="zf">Fit height</button></div>
+</header>
+<div class="canvas" id="canvas"><div class="board" id="board"></div></div>
+<div class="hint">Drag to pan · scroll to move · zoom with − / +</div>
+<style>
+/* ---------- BLM app design system (lifted from the as-is screenshots) ---------- */
+.phone{width:min(390px,calc(100vw - 28px));height:min(812px,calc(100svh - 24px));min-height:640px;background:#0d0d0d;border-radius:50px;padding:8px;box-shadow:0 30px 60px -20px rgba(40,25,10,.35)}
+.app{--t:#111;--t2:#6e6e6e;--t3:#9a9a9a;--ln:#dcdcdc;--ln2:#ececec;--fill:#f4f4f4;--sel:#efefef;--ok:#3d7a52;--price:#b0321f;--info:#edf2fa;--infoln:#b9c7df;
+ position:relative;height:100%;background:#fff;color:var(--t);border-radius:41px;overflow:hidden;display:flex;flex-direction:column;
+ font:14px/1.42 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color-scheme:light;-webkit-font-smoothing:antialiased}
+.app button{color:var(--t)}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:16px 32px 8px 32px;font-weight:600;font-size:15px;flex:none}
+.sb svg{height:12px;margin-left:4px}
+.app.modal{background:#6b6b6b}.app.modal .sb{color:#fff}.app.modal .sb svg{fill:#fff}
+.sheetwrap{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:14px 14px 0 0;overflow:hidden;min-height:0}
+.grab{width:36px;height:4px;border-radius:3px;background:#111;margin:8px auto 0;flex:none}
+.hd{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:50px;border-bottom:1px solid var(--ln2);flex:none}
+.hd h3{margin:0;text-align:center;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-btn{border:0;background:none;width:48px;height:48px;display:grid;place-items:center}
+.ic-btn svg{width:11px;height:19px}
+.bd{flex:1;overflow-y:auto;min-height:0}
+.pad{padding:16px}
+.grey{background:var(--fill)}
+.ft{padding:16px 16px 32px;border-top:1px solid var(--ln2);display:grid;gap:8px;flex:none;background:#fff}
+.btn{display:block;width:100%;min-height:48px;border:1px solid #111;background:#111;color:#fff!important;font-size:15px;font-weight:500;border-radius:0}
+.btn.o{background:#fff;color:#111!important}
+.btn:disabled{background:#c9c9c9;border-color:#c9c9c9;cursor:not-allowed}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns .btn{min-height:42px;font-size:14px;font-weight:400}
+.lnk{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500;font-size:15px;min-height:36px;text-align:left}
+.lnk.s{font-size:14px}
+.t2{color:var(--t2)}.t3{color:var(--t3)}.sm{font-size:12.5px}.b{font-weight:600}.ok{color:var(--ok)}.red{color:var(--price)}
+.cap{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.02em}
+.status{font-size:14.5px;text-transform:uppercase;letter-spacing:.015em;font-weight:500}
+.card{background:#fff;border:1px solid var(--ln);padding:16px;margin-bottom:16px}
+.sec{font-size:16px;font-weight:600;margin:0 0 8px}
+.ttl{font-size:20px;font-weight:700;line-height:1.25;margin:0 0 4px}
+.meta{font-size:13px;line-height:1.5}.meta b{font-weight:600}
+.info{display:flex;gap:8px;background:var(--info);border:1px solid var(--infoln);padding:8px 16px;font-size:12.5px;line-height:1.4;margin:16px 0}
+.info svg{flex:none;width:17px;height:17px;margin-top:4px}
+.prod{display:flex;gap:16px;align-items:flex-start}
+.pimg{flex:none;width:106px;height:150px;background:#f6f6f6;display:grid;place-items:center;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain}.pimg svg{width:80%;height:80%}
+.pimg.s{width:72px;height:102px}
+.pimg.xs{width:34px;height:46px}
+.brand{font-size:14px;font-weight:600;text-transform:uppercase}
+.pname{font-size:12.5px;color:var(--t2);margin-top:4px}
+.var{font-size:12.5px;font-weight:500;margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
+.price{font-size:17px;font-weight:600;margin-top:8px}
+.qty{display:flex;align-items:center;gap:16px;margin-top:8px;color:#bbb}
+.qty i{width:24px;height:24px;border:1px solid #c9c9c9;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1}
+.qty span{color:#111}
+.cbx{flex:none;width:20px;height:20px;border:1.5px solid #8a8a8a;background:#fff;display:grid;place-items:center;padding:0;margin-top:64px}
+.cbx.on{background:#111;border-color:#111}.cbx svg{width:12px;height:12px}
+.cbx.off{opacity:.25;cursor:default}
+.lbl{font-size:14px;font-weight:600;margin:16px 0 8px}
+.select{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:46px;border:1px solid #cfcfcf;background:#fff;padding:0 16px 0 16px;font-size:14px;text-align:left}
+.select span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.select .ph{color:var(--t3)}
+.select svg{flex:none;width:16px;height:9px}
+.opt{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;border:0;background:#fff;padding:16px;font-size:14px;border-bottom:1px solid var(--ln2)}
+.opt.on{background:var(--sel);box-shadow:inset 4px 0 0 #111;border-bottom-color:transparent}
+.rdo{flex:none;width:21px;height:21px;border:1.5px solid #a5a5a5;border-radius:50%;background:#fff;margin-top:4px}
+.on>.rdo{border:6px solid #111}
+.opt .b{display:block}.opt>span>.b{margin-bottom:4px}
+.tagx{display:inline-block;border:1px solid #111;font-size:9.5px;letter-spacing:.03em;text-transform:uppercase;padding:4px 8px}
+.utabs{display:flex;gap:24px;padding:0 16px;border-bottom:1px solid var(--ln2)}
+.utabs button{border:0;background:none;padding:16px 0 8px;font-size:14px;color:var(--t2);border-bottom:2px solid transparent}
+.utabs button.on{color:#111;border-bottom-color:#111}
+.steps{display:flex;align-items:center;justify-content:center;margin:4px 0 16px}
+.steps i{width:10px;height:10px;border-radius:50%;background:#c9c9c9;flex:none}
+.steps b{width:44px;height:1.5px;background:#c9c9c9;flex:none}
+.steps i.d{background:var(--ok)}.steps b.d{background:var(--ok)}
+.steps i.c{width:16px;height:16px;background:#fff;border:2px solid var(--ok);box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 8px var(--ok)}
+.steps i.f{width:18px;height:18px;background:var(--ok);display:grid;place-items:center}.steps i.f svg{width:10px}
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 16px 32px;font-size:13.5px}
+.tl li::before{content:"";position:absolute;left:5px;top:14px;bottom:-2px;width:1.5px;background:#d5d5d5}
+.tl li:last-child::before{display:none}.tl li.d::before{background:var(--ok)}
+.tl .dt{position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:#d0d0d0}
+.tl .d .dt{background:var(--ok)}.tl .c .dt{background:#fff;border:2px solid var(--ok);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 6px var(--ok)}
+.tl .f{color:var(--t3)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:14px}.kv span:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid var(--ln2);font-size:14px;font-weight:500;width:100%;background:none;border-left:0;border-right:0;border-top:0;padding:0;text-align:left}
+.row svg{width:8px;height:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;background:#fafafa}
+.tile{border:1px solid var(--ln);background:#f7f7f7;text-align:left;padding:16px;min-height:84px;position:relative;font-size:14px;font-weight:500;display:flex;flex-direction:column;justify-content:space-between}
+.tile svg{width:22px;height:22px}
+.dotb{position:absolute;top:12px;right:12px;min-width:20px;height:20px;border-radius:10px;background:#b07a43;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 8px}
+.amber{margin:0 16px;background:#e3eadb;padding:16px;font-size:12.5px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ln2);padding:8px 0 24px;font-size:10px;text-align:center;color:#7a7a7a;flex:none;background:#fff}
+.tabbar span{display:grid;justify-items:center;gap:4px;position:relative}.tabbar svg{width:23px;height:23px}
+.tabbar .on{color:#111}.tabbar em{position:absolute;top:-4px;left:calc(50% + 4px);background:#b07a43;color:#fff;font-style:normal;font-size:9px;border-radius:8px;min-width:15px;height:15px;display:grid;place-items:center}
+.toggle{width:40px;height:24px;border-radius:12px;background:#e4e4e4;position:relative;flex:none;border:0;padding:0}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
+.toggle.on{background:#111}.toggle.on::after{left:18px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 8px}
+.days button{border:1px solid #cfcfcf;background:#fff;min-height:58px;font-size:13px;line-height:1.3}
+.days button.on{background:#111;color:#fff;border-color:#111}
+.inp{display:block;width:100%;border:1px solid #cfcfcf;padding:16px 16px;font:16px -apple-system,Inter,sans-serif;margin:0 0 16px;background:#fff;color:#111;border-radius:0}
+.qr{width:180px;display:block;margin:16px auto 8px}
+.map{display:block;width:100%;height:150px;background:#ecebe8}
+.offer{border:1px solid #111;padding:16px;margin-top:16px}
+.veil{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:14px 14px 0 0;max-height:78%;overflow:auto;padding-bottom:32px}
+.sheet h4{margin:16px 0 0;text-align:center;font-size:16px;font-weight:600;padding-bottom:16px;border-bottom:1px solid var(--ln2)}
+.rlist button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:16px;font-size:14px}
+.rlist button.on{background:var(--sel);box-shadow:inset 4px 0 0 #111;font-weight:600}
+.toast{position:absolute;left:10px;right:10px;top:48px;background:rgba(246,246,246,.97);border-radius:18px;padding:8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:13px;z-index:20;animation:dn .3s ease;display:flex;gap:8px}
+.toast .lg{flex:none;width:34px;height:34px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font:600 15px Georgia,serif}
+.toast b{display:block;font-size:12px;color:#555;font-weight:600}
+@keyframes dn{from{transform:translateY(-20px);opacity:0}}
+.sim{width:100%;border:1.5px dashed var(--brown);background:#fbf7f2;color:var(--brown)!important;font-weight:600;min-height:44px;margin-top:4px;font-size:13px}
+.bar{height:3px;background:#e6e6e6;margin:16px 0 4px}.bar i{display:block;height:100%}
+.sizes{display:flex;gap:8px;margin:8px 0 16px}
+.sizes span{border:1px solid #cfcfcf;min-width:48px;text-align:center;padding:8px 0;font-size:13px}
+.sizes .on{border-color:#111;font-weight:600}
+.shd{position:sticky;top:0;z-index:3;background:#fff;display:grid;grid-template-columns:44px 44px 1fr 44px 44px;align-items:center;height:54px;border-bottom:1px solid #e3e3e3;padding:0 4px}
+.shd .ic-btn{width:44px;height:44px}.shd .ic-btn svg{width:22px;height:22px}.shd .wm{height:21px;justify-self:center}.shd .bagi{width:22px;height:auto}
+.gal{background:#f7f7f7;position:relative}.gal img{display:block;width:100%;height:184px;object-fit:contain}
+.dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(255,255,255,.75);border-radius:12px;padding:4px 8px;display:flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#c9c9c9}.dots i.on{background:#111}
+.pdpi{padding:16px 16px 24px}.pb{font-size:17px;font-weight:600;text-transform:uppercase}.pn{font-size:15px;margin-top:8px}
+.ns{font-size:12px;letter-spacing:.12em;color:#777;margin-top:16px}.pp{display:flex;gap:8px;align-items:baseline;margin-top:4px}.pp b{font-size:18px}.pp span{font-size:13px;color:#777}
+.amb{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px}.amb img{width:37px;height:24px;border-radius:2px}
+.u{text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.pl{font-size:14px;margin-top:16px}.sw{margin-top:8px}.sw i{display:block;width:42px;height:42px;border-radius:50%;border:2px solid #111;background:radial-gradient(circle at 35% 35%,#3a3a3a,#0d0d0d 70%);box-shadow:inset 0 0 0 3px #fff}
+ .retl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#3d7a52}.retl svg{width:16px;height:16px;flex:none}
+.ps{margin-top:8px;min-height:48px}.fitl{font-size:12.5px;color:#6e6e6e;margin-top:8px}
+.ords .card{padding:24px 16px}.ords .status{margin-top:4px}.ords .meta{margin-top:16px!important;line-height:1.6}.ords .lnk{display:inline-block;margin-top:8px}
+.bc{display:flex;gap:16px;align-items:flex-start}
+.bl{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}
+.bl button,.bl span{border:0;background:none;padding:0;font-size:14px;font-weight:500;min-height:32px;display:inline-flex;align-items:center}
+.bl button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.bl span{color:#6e6e6e;font-weight:400}
+.brow{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.brow svg{width:16px;height:16px;flex:none}
+.bq{display:flex;align-items:center;gap:16px;margin-top:8px}
+.bq button{width:36px;height:36px;border-radius:50%;border:1.5px solid #111;background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+.bq button:disabled{border-color:#cfcfcf;color:#cfcfcf;cursor:default}.bq b{font-size:16px;font-weight:500;min-width:8px;text-align:center}
+.swr{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #cfcfcf;vertical-align:-4px;margin-right:8px}
+.rlist button:disabled{color:#aaa;cursor:default}.rlist .rt{float:right;font-weight:400;color:#6e6e6e;font-size:13px}.rlist .rt.red{color:#b0321f}
+.chs .opt{border:1px solid #e1e1e1;margin-bottom:8px;align-items:center;cursor:pointer}.chs .opt.on{border-color:#e1e1e1}
+.chs .opt.dis{cursor:default;color:#8a8a8a}.chs .opt.dis .rdo{background:#f1f1f1}
+.chg{font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0}
+.utabs.mt{justify-content:center;gap:48px}
+.nudge{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#f7f7f7;padding:8px 16px;margin-top:8px;font-size:13px}
+.szs{display:flex;flex-wrap:wrap;gap:8px}
+.sz{min-width:56px;min-height:48px;border:1px solid #cfcfcf;background:#fff;font-size:14px;display:grid;place-items:center;align-content:center;padding:4px 8px;position:relative}
+.sz em{font-style:normal;font-size:10px;color:#6e6e6e;line-height:1.2}
+.sz.on{border:2px solid #111;font-weight:600}.sz.on em{color:#111}
+.sz.so{color:#b5b5b5;background:linear-gradient(to top right,transparent calc(50% - .5px),#d5d5d5 50%,transparent calc(50% + .5px))}
+.sz.cl{display:flex;gap:4px;min-height:40px;padding:4px 16px}.sz.cl .swr{margin-right:4px}
+.sws{display:flex;gap:8px;margin-top:8px}
+.swb{width:42px;height:42px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(0,0,0,.12);padding:0;position:relative}
+.swb.on{border-color:#111}
+.swb.so{opacity:.45}.swb.so::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(to top right,transparent calc(50% - .75px),#6e6e6e 50%,transparent calc(50% + .75px))}
+.vlk{border:0;background:none;padding:0;font:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:#111}
+.mpg{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.mpg>div{flex:0 0 30%;min-width:112px;height:168px;background:#f6f6f6;scroll-snap-align:start;overflow:hidden}
+.mpg img{width:100%;height:100%;object-fit:contain}.mpg svg{width:80%;height:80%}
+.mpd{display:flex;gap:6px;justify-content:center;padding:8px 0 0}.mpd i{width:6px;height:6px;border-radius:50%;background:#cfcfcf}.mpd i.on{background:#111}
+.mp{display:flex;gap:16px;padding:16px}.mp .pimg{width:96px;height:136px}
+.mp .price{margin-top:8px}
+.select.ro{cursor:default;color:#6e6e6e}.select.ro svg{opacity:.3}
+.prod>div:last-child{flex:1}
+.hbt{display:grid;gap:8px;margin-top:16px}.hbt .btn{min-height:40px;font-size:14px}
+.rc{padding:16px}.rth{display:flex;gap:4px;margin-bottom:16px}
+.pimg.rt{width:38px;height:56px;background:#f2f2f2}.rtm{width:38px;height:56px;background:#8a8a8a;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.rc .status{font-size:15px;font-weight:500}.rmeta{margin-top:8px;line-height:1.6}.rc .lnk{margin-top:8px}
+.adl{font-size:14px;line-height:1.6;margin-top:8px}
+.pmr{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
+.pmi{width:40px;height:26px;border-radius:4px;background:#f2f2f2;display:grid;place-items:center;flex:none}.pmi svg{width:24px;height:16px}
+.pmi.dk{background:#111}.pmi.tb{background:#3bffb0;color:#111;font:700 10px/1 Inter,sans-serif}
+.pimg img,.mpg img,.rt img{mix-blend-mode:multiply}
+.meter{height:4px;background:#e6e6e6;margin:8px 0 8px}.meter i{display:block;height:100%;background:#111}
+</style>
+<script>
+{
+const D=n=>new Date(2026,11,10+n);
+const fd=(d,o)=>d.toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'});
+const aed=n=>'AED '+(Number.isInteger(n)?n.toLocaleString('en-US'):n.toLocaleString('en-US',{minimumFractionDigits:1}));
+
+/* icons (outline, matching the app) */
+const I={
+back:'<svg viewBox="0 0 11 19"><path d="M10 1L2 9.5 10 18" fill="none" stroke="#111" stroke-width="1.6"/></svg>',
+chev:'<svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="#111" stroke-width="1.5"/></svg>',
+down:'<svg viewBox="0 0 16 9"><path d="M1 1l7 7 7-7" fill="none" stroke="#111" stroke-width="1.5"/></svg>',
+check:'<svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+info:'<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#333" stroke-width="1.2"/><path d="M9 8v5M9 5.2v.6" stroke="#333" stroke-width="1.4"/></svg>',
+bag:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
+ret:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>',
+user:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><path d="M6 3h12v18H7a2 2 0 01-2-2V5a2 2 0 011-2z"/><path d="M5 18h13"/></svg>',
+cardi:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18"/></svg>',
+beauty:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M9 16l6-8 2 2-6 8z"/></svg>',
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 10l8-6 8 6v10h-5v-6H9v6H4z"/></svg>',
+cat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 6h6M3 11h4M3 16h5"/><circle cx="15" cy="11" r="5"/><path d="M19 15l3 3"/></svg>',
+bagt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7h14v14H5z"/><path d="M9 7V5a3 3 0 016 0v2"/><circle cx="12" cy="14" r="2"/></svg>',
+des:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12l3-8 3 8M4 9h4M14 4h6l-6 8h6M9 20l6-6"/></svg>',
+noret:'<svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.2"><circle cx="8" cy="8" r="6.5"/><path d="M3.4 12.6l9.2-9.2M5.5 6.2A3 3 0 0 1 10.7 7M10.5 9.8A3 3 0 0 1 5.3 9"/></svg>',
+xch:'<svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.2"><path d="M2 5.5h11l-3-3M14 10.5H3l3 3"/></svg>',
+mc:'<span class="pmi"><svg viewBox="0 0 28 18"><circle cx="11" cy="9" r="6.5" fill="#eb001b"/><circle cx="17" cy="9" r="6.5" fill="#f79e1b" fill-opacity=".9"/></svg></span>',
+gift:'<span class="pmi dk"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.1"><rect x="2" y="6" width="12" height="8"/><path d="M1.5 4h13v2h-13zM8 4v10M8 4C6 1 4 2 5 4M8 4c2-3 4-2 3 0"/></svg></span>',
+bank:'<span class="pmi"><svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.1"><path d="M2 6l6-3 6 3M3 7v5M6.3 7v5M9.7 7v5M13 7v5M2 13h12"/></svg></span>',
+menu:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M2 6h20M2 12h20M2 18h20"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.5 15.5L21 21"/></svg>',
+heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5"><path d="M12 20s-8-4.8-8-10.4A4.4 4.4 0 0112 7a4.4 4.4 0 018 2.6C20 15.2 12 20 12 20z"/></svg>',
+acc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>'};
+const SB='<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.2 3.2 0 00-4.4 0zM3.6 6.6a6.3 6.3 0 018.8 0l1.4-1.6a8.5 8.5 0 00-11.6 0zM.5 3.4a10.8 10.8 0 0115 0L16 2.6"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg>';
+
+const IMG={watch:'<img src="img/watch-green.jpg" alt="">',
+dress:'<img src="img/gown.jpg" alt="">',
+serum:'<img src="img/genifique.jpg" alt="">'};
+const pimg=(k,c='')=>`<div class="pimg ${c}">${IMG[k]}</div>`;
+
+const ITEMS=[
+ {id:'dress',brand:'AQUA',name:'Embellished Off-Shoulder Gown',col:'Black',size:'S',up:'M',down:'XS',oos:['XS'],price:650,ok:true},
+ {id:'watch',brand:'D1 MILANO',name:'Ultra Thin Stainless Steel Watch',col:'Green',size:'One Size',price:549.5,ord:2,was:785,ok:true,one:true},
+ {id:'serum',brand:'LANCÔME',name:'Génifique Ultimate Serum 30ml',col:'',size:'One Size',price:185,ok:false,why:'Not returnable: opened beauty item'}];
+const SIZES=[['XS','Sold out',0],['S','Your size',1],['M','In stock',1],['L','In stock',1],['XL','1 left',1]];
+const COLS=[['Black','#111',1],['Ivory','#efe9dc',1],['Emerald','#1f5c45',0]];
+const REASONS=[['small','Item doesn\'t fit - runs small'],['large','Item doesn\'t fit - runs large'],['wrong','The item is the wrong colour/not what I ordered'],['damaged','The item is damaged'],['desc','Item doesn\'t match the description'],['cheaper','Found a cheaper alternative elsewhere'],['expect','The item doesn\'t meet expectations']];
+const DAYS=[1,2,3,4], WINS=['9am – 1pm','1pm – 5pm','5pm – 9pm'];
+const ADDR=[['Anjali Sreekumar','(+971) 50 000 0000','Apartment 416, Al Amir Building, International City Phase 2, Dubai, United Arab Emirates'],['Anjali Sreekumar · Work','(+971) 50 000 0000','Office 1204, Bay Square 5, Business Bay, Dubai, United Arab Emirates']];
+const STORES=[["Bloomingdale's - Dubai Mall",'Financial Center Road, Downtown Dubai.','Open today 10am – 12am'],["Bloomingdale's - Reem Mall",'Al Zawiyah St - Al Reem Island, Abu Dhabi','Open today 10am – 10pm']];
+const PAY={card:['Card','Mastercard •• 7413','Sent within 24h of quality check, then 5–7 business days with your bank','5–7 business days after quality check'],
+ tabby:['Tabby','your Tabby plan','Within 24h of quality check. Your next instalment is paused until it lands','Within 24h of quality check'],
+ cod:['Cash on delivery','store credit','Instant after quality check. No expiry, and you can move it to your bank on request','Instant, once quality check passes']};
+
+const fresh=()=>({scr:'account',hist:[],mode:'return',ack:{},col:{},qty:{},refTo:'orig',missed:false,notified:false,pay:S?S.pay:'card',tab:'start',sel:{},rsn:{},swap:{},declined:{},method:'pickup',day:0,win:1,addr:0,store:0,notify:true,sub:false,stage:0,cancel:false,resched:false,sheet:null,rItem:null,toast:null,which:'new'});
+let S=null;S=fresh();
+const $=id=>document.getElementById(id);
+
+const exOK=i=>i.ok&&!i.one;
+const picked=()=>ITEMS.filter(i=>S.sel[i.id]&&(S.mode==='exchange'?exOK(i):i.ok));
+const xd=i=>{const p=[];if(S.swap[i.id]&&S.swap[i.id]!==i.size)p.push('size '+S.swap[i.id]);if(S.col[i.id])p.push(S.col[i.id]);return p.join(', ');};
+const qn=i=>S.qty[i.id]||1;
+const refundItems=()=>S.mode==='return'?picked():[];
+const swapItems=()=>S.mode==='exchange'?picked():[];
+const refundTotal=()=>refundItems().reduce((a,i)=>a+i.price*qn(i),0);
+const slotTxt=()=>fd(D(DAYS[S.day]))+', '+WINS[S.win];
+const when=()=>S.method==='pickup'?'by '+fd(D(DAYS[S.day]+3)):'within 3 days of drop-off';
+const credit=()=>S.refTo==='credit';
+const orig=()=>S.pay==='cod'?'bank transfer':PAY[S.pay][1];
+const dest=()=>credit()?'store credit':orig();
+const capf=s=>s[0].toUpperCase()+s.slice(1);
+const storeShort=()=>STORES[S.store][0].split('- ')[1];
+function stages(){
+  const fin=refundItems().length?'Refund sent':'Exchange complete';
+  const sw=swapItems().map(xd).join('; ');
+  if(S.method==='pickup'){const p=DAYS[S.day];return[
+   ['Request received',fd(D(0)),'We’ve received your return request. Pick-up is booked for '+slotTxt()+'.'],
+   ['Courier on the way',fd(D(p))+' · '+WINS[S.win],'Ahmed from DHL is on the way. Arriving 2:10 – 2:40pm.'],
+   ['Collected by DHL',fd(D(p)),'Collected. Your return is on its way to us.'+(sw?' Your '+sw+' was handed over.':'')],
+   ['Arrived at warehouse',fd(D(p+1)),'Your return has arrived at our warehouse. Quality check takes about 48h.'],
+   ['Quality check','Usually 48h','Quality check has started on your return.'],
+   [fin,fd(D(p+3)),refundItems().length?aed(refundTotal())+' refunded to '+dest()+'.':'Exchange complete. Your size S passed quality check.']];}
+  return[
+   ['Request received',fd(D(0)),'We’ve received your return request. Drop it off at '+storeShort()+' by Sat 19 Dec.'],
+   ['Dropped off in store','By Sat 19 Dec','Dropped off. Thank you! It’s on its way to our warehouse.'],
+   ['Arrived at warehouse','1 day after drop-off','Your return has arrived at our warehouse. Quality check takes about 48h.'],
+   ['Quality check','Usually 48h','Quality check has started on your return.'],
+   [fin,'within 3 days of drop-off',refundItems().length?aed(refundTotal())+' refunded to '+dest()+'.':'Exchange complete.']];
+}
+
+/* notes: [concept, title, body, data, reuse/new] */
+const NOTES={
+account:['Concept D · Before & start','Returns get a front-door tile','The existing “Returns” tile becomes “Returns & Exchanges” with a live count.','3,029 policy and how-to queries, 40% of all queries.','Existing account screen · new nudge strip and tile badge'],
+hub:['Borrowed from Namshi · Themes 1, 2','One hub lists every eligible item','Uses the underline tabs from Your Orders. Each item has Return (primary) and Exchange stacked in the card. Items that can’t go back say why.','129 “cannot return online” complaints · 2,072 returns raised by agents.','New screen from existing components'],
+guest:['Concept D · Guest start','No account? No problem.','Order number plus email or mobile opens the return. The same entry is one tap from the “Delivered” email and SMS.','“I want return for this order but I don’t have account.”','New screen from existing components'],
+how:['Concept D · One policy answer','Same answer everywhere','Four steps, one window, one refund rule per payment method. The app, the web and every agent quote the same thing. This replaces today’s “Learn how returns work” link target.','Agents quote 30, 14 and 15 day windows today.','New screen from existing components'],
+order:['Concept D · Policy on the order','The policy answers itself','The existing Order Details screen gains the blue info banner with the returnable-until date, the refund destination and both free methods. The button becomes “Return / Exchange”.','Reason captured on only 58% of returns today.','Existing screen · new policy banner'],
+select:['Concept A · Return or exchange','Two distinct flows, one tap apart','Return and Exchange are separate flows with tabs to switch. Return asks for a reason and quantity, and offers “Exchange instead” when the reason is fit. Exchange suggests a size in a product-page style dropdown, with a modal of every size in stock.','Size = 32% of returns; fit = 36% of refund value (AED 22.5M).','Existing sheet · now two flows'],
+swap:['Concept A · Exchange','The courier swaps on the doorstep','The new size is held for 48h and handed over when the old one is collected. There’s no refund-and-rebuy gap, and the sale stays.','1,543 query notes mention “exchange” · 1,188 in-store exchange calls.','New screen from existing components'],
+method:['Concepts B + D · Method','Pick up at your door, or in-store drop off','Both options are free. In the return flow, customers also choose their refund: instant store credit, or back to how they paid.','Theme 6: “My refund is wrong or I can’t use it.” Borrowed from Net-a-Porter and Ounass.','Existing sheet · renamed options, new refund choice'],
+slot:['Concept C · Pick-up','A real date and window, not “2–3 days”','The customer books the collection and confirms the address using the existing saved-address rows. The courier calls 30 minutes before, and rescheduling is open until 8am on the day.','49% of complaints are collection delays (622).','New sheet · existing address component'],
+store:['Concept C · Drop-off','Walk in with a QR','The existing In-Store sheet, now selectable, with opening hours. No printer and no box: staff scan the QR and can swap the size at the counter.','Borrowed from Selfridges: QR instead of a printed label.','Existing sheet · now selectable'],
+review:['Concept B · Expectations','The ETA before you submit','Items, method, slot, refund amount, destination and expected date on one sheet. Step notifications use the existing toggle and are on by default.','1,289 “refund within SLA” chases.','New sheet from existing components'],
+label:['Concept C · Paperwork','Your label lives in the app','The QR replaces the printed label. It’s also emailed and can go to Apple Wallet, with a short packing checklist.','236 RAWB-missing complaints.','New screen from existing components'],
+orders:['Original flow · Your Orders','The order list stays as it is','Each delivered order now shows “Returnable until” so customers know before they open it. Orders past the window say when it closed.','Theme 4: “I’m trying to return the below, however it’s not showing up in my orders.”','Existing screen · new returnable-until line'],
+lock:['Concept B · Notifications','A push at every step','Customers hear about every stage without opening the app or calling: booked, courier on the way, collected, arrived, checked, refunded. The same messages go by email.','28% of return contacts are about refunds · 1,289 refund-within-SLA chases.','New: push and email messages'],
+returns:['Concept B · Your returns','Named statuses with a date','The existing Your Returns cards, now with a next-date line (“Refund by…”, “Pick-up Fri 11 Dec”) and a thin progress bar.','Borrowed from Ounass and Net-a-Porter: named statuses and proactive updates.','Existing screen · new date line and progress'],
+track:['Concepts B + C · Track','Show the refund journey like the delivery','The existing Return Details stepper keeps its look, but every dot is now a named stage with a date. On the day, there’s a live courier ETA with call, reschedule and cancel. Use the dashed buttons to simulate the next update, or a courier who doesn’t show.','277 cancel-return calls · 513 refund-delay complaints.','Existing screen · named timeline, courier card'],
+breakdown:['Concept B · Refund breakdown','Every dirham accounted for','Per-item QC status, what isn’t refundable, and the bank reference (ARN) once sent. Tabby customers see that the next instalment is paused.','“The next payment tabby is coming up and I already returned the item.”','New screen from existing components'],
+pdp:['Concept A · Prevent the return','Fit signal before purchase','The product page from today’s app, with two quiet lines: whether the item can be returned, under the price, and a size tip from return-reason data under the size picker.','Size is 32% of returns; “runs small” alone is 18.2% of refund value.','Product page · new fit line']};
+
+const FLOW=[['1 · Start',[['account','Account'],['hub','Returns hub'],['guest','Guest start'],['how','How it works'],['order','Order details']]],
+ ['2 · Item & reason',[['select','Items & reason'],['swap','Swap summary']]],
+ ['3 · Method & pick-up',[['method','Method'],['slot','Pick-up slot'],['store','Drop-off'],['review','Review'],['label','QR label']]],
+ ['4 · Track & refund',[['returns','Your returns'],['track','Return details'],['breakdown','Refund breakdown']]],
+ ['Before purchase',[['pdp','Product page']]]];
+const MODAL=['select','swap','method','slot','store','review'];
+
+/* components */
+const opt=(on,act,v,inner)=>`<button class="opt ${on?'on':''}" data-a="${act}" data-v="${v}"><span class="rdo"></span><span>${inner}</span></button>`;
+const retBits=i=>{const r=S.rsn[i.id],fit=(r==='small'||r==='large')&&exOK(i);
+ return `<div class="lbl">Return Reason</div><button class="select" data-a="rsheet" data-v="${i.id}"><span class="${r?'':'ph'}">${r?REASONS.find(x=>x[0]===r)[1]:'Select'}</span>${I.down}</button>
+ ${fit?`<div class="nudge"><span>Doesn’t fit? Exchange it for another size, free.</span><button class="lnk s" data-a="toex" data-v="${i.id}">Exchange instead</button></div>`:''}`;};
+const exPick=i=>{const cur=S.swap[i.id]||i.size,cc=S.col[i.id]||i.col;
+ return `<div class="pl" style="display:flex;justify-content:space-between;align-items:baseline"><span class="t2">New size</span><span class="u b">Size Guide</span></div>
+ <button class="select ps" data-a="ssheet" data-v="${i.id}">${cur===i.size?'<span class="ph">Select a size</span>':`<span>${cur}${cur===i.up?' · Suggested':''}</span>`}${I.down}</button>
+ <div class="fitl">Runs small. We suggest size ${i.up} for you.${S.notified?' We’ll tell you when XS is back.':''}</div>`;};
+const bagCard=(i,can,ex)=>{const q=qn(i),mx=i.ord||1;
+ return `<div class="bc">${pimg(i.id)}<div style="flex:1"><div class="brand">${i.brand}</div><div class="pname">${i.name}</div>
+ <div class="var" style="margin-top:8px">${vl(i)}</div>
+ ${!i.ok?`<div class="brow">${I.noret}<span>Non-Returnable</span></div><div class="sm t2" style="margin-top:4px">${i.why.replace('Not returnable: ','')}</div>`:!can?`<div class="brow">${I.noret}<span>One size, can’t be exchanged</span></div>`:''}
+ <div class="price">${aed(i.price)}</div>
+ ${can?`<div class="bq"><button data-a="qty" data-v="${i.id}|-1" ${q<=1?'disabled':''} aria-label="Fewer">−</button><b>${q}</b><button data-a="qty" data-v="${i.id}|1" ${q>=mx?'disabled':''} aria-label="More">+</button><span class="sm t2">${mx} ordered</span></div>`:''}</div></div>`;};
+const vl=i=>`${i.col?`<button class="vlk" data-a="mpdp" data-v="${i.id}">${i.col}</button>`:''}<button class="vlk" data-a="mpdp" data-v="${i.id}">${i.size}</button>`;
+const prodRow=(i,extra='')=>`<div class="prod">${pimg(i.id)}<div><div class="brand">${i.brand}</div><div class="pname">${i.name}</div><div class="var">${vl(i)}<span>Qty: ${i.ord||1}</span></div><div class="price">${aed(i.price)}</div>${extra}</div></div>`;
+const steps=(n,k,complete)=>{let h='';for(let i=0;i<n;i++){const last=i===n-1;
+ const cls=complete&&last?'f':i<k?'d':i===k?'c':'';h+=(i?`<b class="${i<=k?'d':''}"></b>`:'')+`<i class="${cls}">${cls==='f'?I.check:''}</i>`;}return `<div class="steps">${h}</div>`;};
+function qr(seed){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;let c='';
+ const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+ for(let y=0;y<25;y++)for(let x=0;x<25;x++)if(!inF(x,y)&&r()>.52)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
+ const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+ return `<svg class="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="Return QR code">${c}${f(0,0)}${f(18,0)}${f(0,18)}</svg>`;}
+const mapSvg=k=>`<svg class="map" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice"><rect width="360" height="150" fill="#ecebe7"/><path d="M-10 40L370 120M60-10L140 160M250-10L210 160M-10 100L370 70" stroke="#fff" stroke-width="9"/><path d="M-10 128L370 18" stroke="#f3d27a" stroke-width="7"/><path d="M0 0h360" stroke="none"/><rect x="${k?150:190}" y="50" width="70" height="40" fill="#f2e8cf"/><text x="${k?12:16}" y="26" font-size="22" letter-spacing="8" fill="#9a9a9a" font-family="Inter,sans-serif">${k?'Abu Dhabi':'Dubai'}</text><path d="M${k?185:225} 70c0-9 14-9 14 0 0 7-7 14-7 14s-7-7-7-14z" fill="#d93025"/><circle cx="${k?192:232}" cy="70" r="2.6" fill="#8c1d14"/></svg>`;
+const tabbar=()=>`<div class="tabbar"><span>${I.home}Home</span><span>${I.cat}Categories</span><span>${I.bagt}<em>4</em>Bag</span><span>${I.des}Designers</span><span class="on">${I.acc}Account</span></div>`;
+const policy=()=>`<div class="info">${I.info}<div><b>Returnable until Sat 19 Dec</b><br>Refund to ${orig()} or store credit<br>Free pick-up or in-store drop-off</div></div>`;
+
+/* screens: [title, body, footer, back, extra] */
+const SCR={
+account:()=>['',`<div class="pad" style="padding-bottom:16px"><div style="font-size:21px;font-weight:600">Hi, Anjali</div></div>
+ <div class="amber"><div style="display:flex;justify-content:space-between"><div><div class="b" style="font-size:14px">Anjali Sreekumar</div><div>anjali@email.com</div></div><div style="font:500 17px Georgia,serif;letter-spacing:.04em">AMBER</div></div>
+ <div style="display:flex;gap:24px;margin-top:16px"><div><div class="cap">Amber points</div><div class="b" style="font-size:14px">1,240 | AED 12.4</div></div><div><div class="cap">Arise</div><div class="b" style="font-size:14px">7066 000 000</div></div></div></div>
+ <div class="tiles"><button class="tile" data-a="go" data-v="orders">${I.bag}Orders</button>
+ <button class="tile" data-a="go" data-v="hub">${I.ret}Returns &amp; Exchanges<span class="dotb">${S.sub&&!S.cancel?2:1}</span></button>
+ <button class="tile" data-a="toast" data-v="Not part of this prototype.">${I.user}Profile</button><button class="tile" data-a="toast" data-v="Not part of this prototype.">${I.book}Delivery Addresses</button>
+ <button class="tile" data-a="toast" data-v="Not part of this prototype.">${I.cardi}Payment Cards</button><button class="tile" data-a="go" data-v="pdp">${I.beauty}Shop: New In</button></div>
+ <div style="padding:0 16px"><button class="row" data-a="go" data-v="how"><span>How Returns Work</span>${I.chev}</button><div class="row"><span>Location &amp; Language</span><span class="t2" style="font-weight:400">AED &nbsp;${I.chev}</span></div><div class="row"><span>Notification</span><span class="toggle"></span></div><div class="row"><span>Chat With Us</span>${I.chev}</div></div>`,'',false,tabbar()],
+
+hub:()=>{const n=1+(S.sub&&!S.cancel?1:0);return['Returns & Exchanges',`<div class="utabs"><button class="${S.tab==='start'?'on':''}" data-a="tab" data-v="start">Start a Return</button><button class="${S.tab==='track'?'on':''}" data-a="tab" data-v="track">Track (${n})</button></div>`+
+ (S.tab==='track'?`<div class="grey pad">${returnsCards()}</div>`:`<div class="grey pad"><div class="card"><div class="cap">Shipment 1 of 1</div><div class="status ok">Delivered</div>
+ <div class="meta" style="margin:8px 0 4px">Order ID: <b>BAE18497222</b><br><span class="t2">Delivered on 19 November 2026</span></div>
+ <div class="info" style="margin-bottom:4px">${I.info}<span>Returnable until <b>Sat 19 Dec</b> · 9 days left</span></div>
+ ${ITEMS.map(i=>`<div style="border-top:1px solid #ececec;padding-top:16px;margin-top:16px">${prodRow(i,i.ok?`<div class="hbt"><button class="btn" data-a="start" data-v="${i.id}">Return</button>${i.one?'':`<button class="btn o" data-a="startx" data-v="${i.id}">Exchange</button>`}</div>`:`<div class="sm red" style="margin-top:8px">${i.why}</div>`)}</div>`).join('')}</div>
+ <button class="lnk s" data-a="go" data-v="guest">Can’t see your order? Start with your order number</button><br><button class="lnk s" data-a="go" data-v="how">Learn how returns work</button></div>`),'',true];},
+
+guest:()=>['Start a Return',`<div class="pad"><div class="ttl">No account? No problem.</div><p class="t2" style="margin:0 0 24px;font-size:13.5px">Use the order number from your confirmation email.</p>
+ <label class="lbl" style="display:block;margin-top:0" for="on">Order Number</label><input class="inp" id="on" value="BAE18497222" autocomplete="off">
+ <label class="lbl" style="display:block" for="em">Email or Mobile</label><input class="inp" id="em" placeholder="name@email.com" autocomplete="off">
+ </div>`,
+ `<button class="btn" data-a="guestgo">Find My Order</button>`,true],
+
+how:()=>['How Returns Work',`<div class="pad">`+[['Start within 30 days','In the app, or as a guest'],['Pick-up or drop-off','Book a slot or visit a store'],['Quality check','Within 48h of arrival'],['Refund or exchange','Back to how you paid']].map((s,i)=>`<div style="display:flex;gap:16px;margin-bottom:24px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px">${i+1}</span><div><div class="b" style="font-size:15px">${s[0]}</div><div class="t2" style="font-size:13px">${s[1]}</div></div></div>`).join('')+
+ `<div class="info">${I.info}<span>Opened beauty, earrings and Final Sale items can’t be returned.</span></div></div>`,'',true],
+
+order:()=>['Order Details',`<div class="pad" style="padding-bottom:16px"><div class="meta">Order ID: <b>BAE18497222</b><br><span class="t2">Order placed on 16 November 2026</span></div></div>
+ <div class="grey" style="padding:16px 16px">${policy()}
+ <div class="card" style="padding:0;margin:0"><div style="display:flex;justify-content:space-between;padding:16px 16px;border-bottom:1px solid #ececec;font-size:12.5px"><span>SHIPMENT <b>1 OF 1</b></span><span>Shipping from <b>UAE</b></span></div>
+ <div class="pad" style="text-align:center">${steps(4,3,true)}<div class="status ok">Delivered</div><div class="t2 sm">3 Items</div>
+ <div class="btns" style="margin:16px 0 4px"><button class="btn" data-a="toast" data-v="Track Order isn’t part of this prototype.">Track Order</button><button class="btn o" data-a="go" data-v="select">Return / Exchange</button></div></div>
+ ${ITEMS.map(i=>`<div class="pad" style="border-top:1px solid #ececec">${prodRow(i,`<div class="sm" style="margin-top:8px">${i.ok?'<span class="ok">Returnable</span>':`<span class="red">${i.why}</span>`}</div>`)}</div>`).join('')}</div></div>`,'',true],
+
+select:()=>{const ex=S.mode==='exchange',ok=picked().length&&picked().every(i=>ex?xd(i):S.rsn[i.id]);
+ return[ex?'Exchange Item(s)':'Return Item(s)',`<div class="utabs mt"><button class="${ex?'':'on'}" data-a="mode" data-v="return">Return</button><button class="${ex?'on':''}" data-a="mode" data-v="exchange">Exchange</button></div><div class="pad"><div style="font-size:13.5px">${ex?'Select the item(s) you want to exchange.':'Please select the item(s) you want to return.'}</div>
+ <div class="info">${I.info}<span>${ex?'Exchange for another size, free, until <b>Sat 19 Dec</b>.':'You can return eligible items below until <b>Sat 19 Dec</b>.'}</span></div>
+ ${ITEMS.filter(i=>ex?exOK(i):i.ok).map((i,n)=>{const can=ex?exOK(i):i.ok,on=S.sel[i.id]&&can;
+ return `<div style="${n?'border-top:1px solid #ececec;padding-top:16px;':''}margin-top:16px"><div style="display:flex;gap:16px;align-items:flex-start">${can?`<button class="cbx ${on?'on':''}" data-a="sel" data-v="${i.id}" aria-label="Select ${i.name}">${on?I.check:''}</button>`:'<span class="cbx off"></span>'}<div style="flex:1">${bagCard(i,can,ex)}</div></div>
+ ${on?(ex?exPick(i):retBits(i)):''}</div>`}).join('')}</div>`,
+ `<button class="btn" data-a="afterselect" ${ok?'':'disabled'}>Continue</button>${picked().length&&!ok?`<div class="sm t2" style="text-align:center;margin-top:-4px">${ex?'Pick a new size or colour':'Choose a return reason for each selected item'}</div>`:''}`,true];},
+
+swap:()=>['Exchange Summary',`<div class="pad"><div class="ttl" style="margin-bottom:16px">Your exchange</div>
+ ${swapItems().map(i=>`<div class="prod" style="margin-bottom:16px">${pimg(i.id,'s')}<div><div class="cap">Sending back</div><div class="var" style="margin-top:4px">${vl(i)}</div><div class="sm t2">Collected from you</div></div></div>
+ <div class="prod" style="margin-bottom:16px">${pimg(i.id,'s')}<div><div class="cap">Getting</div><div class="var" style="margin-top:4px"><button class="vlk" data-a="mpdp" data-v="${i.id}">${S.col[i.id]||i.col}</button><button class="vlk" data-a="mpdp" data-v="${i.id}">${S.swap[i.id]||i.size}</button></div><div class="sm t2">Held for 48h</div></div></div>`).join('')}
+ <div style="border-top:1px solid #ececec;border-bottom:1px solid #ececec;padding:8px 0;margin-bottom:16px"><div class="kv"><span>Price difference</span><span>AED 0</span></div></div>
+ <p class="sm t2">Still doesn’t fit? You can return it later.</p></div>`,`<button class="btn" data-a="go" data-v="method">Confirm Exchange</button>`,true],
+
+method:()=>[S.mode==='exchange'?'Exchange Method':'Return Method',`<div class="pad" style="padding-bottom:16px"><div style="font-size:13.5px">How would you like to send your item(s) back?</div><button class="lnk s" data-a="go" data-v="how">Learn how returns work</button></div>
+ ${opt(S.method==='pickup','method','pickup',S.mode==='exchange'?'<span class="b">Pick up at your door</span>Free':'<span class="b">Pick up at your door</span>Free')}
+ ${opt(S.method==='store','method','store',S.mode==='exchange'?'<span class="b">In-store drop off</span>Free':'<span class="b">In-store drop off</span>Free')}
+ ${refundItems().length?`<div class="pad" style="padding-top:24px;padding-bottom:8px"><div style="font-size:13.5px">How would you like your ${aed(refundTotal())} refund?</div></div>
+ ${opt(credit(),'refto','credit','<span class="b">Store credit</span>Instant')}
+ ${opt(!credit(),'refto','orig',`<span class="b">${capf(orig())}</span>${S.pay==='tabby'?'Within 24h of check':'5–7 business days after check'}`)}`:''}`,
+ `<button class="btn" data-a="go" data-v="${S.method==='pickup'?'slot':'store'}">Continue</button>`,true],
+
+slot:()=>['Schedule Pick-up',`<div class="pad"><div class="sec">When should we collect?</div>
+ <div class="days">${DAYS.map((d,k)=>`<button class="${S.day===k?'on':''}" data-a="day" data-v="${k}">${fd(D(d),{weekday:'short'})}<br><b style="font-size:15px">${D(d).getDate()}</b></button>`).join('')}</div>
+ <div class="sec" style="margin-top:16px">Time Window</div></div>${WINS.map((w,k)=>opt(S.win===k,'win',k,w)).join('')}
+ <div class="pad" style="padding-top:32px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="sec" style="margin:0">Pick-up Address</div><button class="lnk s" data-a="sheet" data-v="addr">Change</button></div>
+ <div class="meta" style="margin-top:16px"><b>${ADDR[S.addr][0]}</b><br>${ADDR[S.addr][1]}<br>${ADDR[S.addr][2]}</div>
+ <p class="sm t2" style="margin:24px 0 0">The courier calls 30 min before.</p></div>`,
+ `<button class="btn" data-a="${S.resched?'reschedok':'go'}" data-v="review">${S.resched?'Confirm New Slot':'Confirm'} · ${fd(D(DAYS[S.day]),{weekday:'short',day:'numeric'})}, ${WINS[S.win]}</button>`,true],
+
+store:()=>['In-Store',`<div class="pad">${STORES.map((s,k)=>`<button data-a="store" data-v="${k}" style="display:block;width:100%;text-align:left;border:${S.store===k?'2px solid #111':'1px solid #e2e2e2'};background:#fff;padding:0 0 16px;margin-bottom:16px">${mapSvg(k)}<div style="padding:16px 16px 0;display:grid;gap:8px"><div style="font-size:18px;font-weight:600">${s[0]}</div><div style="font-size:13px">${s[1]}</div><div class="sm t2">${s[2]}</div><span class="lnk s" style="display:inline-block;justify-self:start">Get Directions</span></div></button>`).join('')}
+ <div class="info">${I.info}<span>Show your QR at the counter. No printing needed.</span></div></div>`,`<button class="btn" data-a="go" data-v="review">Drop Off at ${storeShort()}</button>`,true],
+
+review:()=>{const st=stages();return[S.mode==='exchange'?'Review Exchange':'Review Return',`<div class="pad"><div class="sec">Item(s)</div>
+ ${picked().map(i=>`<div class="prod" style="margin-bottom:16px">${pimg(i.id,'s')}<div><div class="brand">${i.brand}</div><div class="pname">${i.name}</div><div style="font-size:13px;margin-top:8px">${xd(i)?`<b>Exchange for ${xd(i)}</b>`:`Refund <b>${aed(i.price*qn(i))}</b>${qn(i)>1?' · '+qn(i)+' items':''}`}</div>${S.rsn[i.id]?`<div class="sm t2">${REASONS.find(x=>x[0]===S.rsn[i.id])[1]}</div>`:''}</div></div>`).join('')}
+ <div style="border-top:1px solid #ececec;padding-top:8px"><div class="kv"><span>${S.method==='pickup'?'Pick-up':'Drop-off'}</span><span>${S.method==='pickup'?slotTxt():storeShort()}</span></div>
+ ${refundItems().length?`<div class="kv"><span>Refund Amount</span><span>${aed(refundTotal())}</span></div><div class="kv"><span>Refunded to</span><span>${dest()}</span></div><div class="kv"><span>Refund sent</span><span>${when()}</span></div>`:''}</div>
+ <div class="card" style="margin-top:16px;display:flex;justify-content:space-between;gap:16px"><div class="b" style="font-size:15px;align-self:center">Get return updates</div><button class="toggle ${S.notify?'on':''}" data-a="notify" aria-label="Get return updates"></button></div></div>`,
+ `<button class="btn" data-a="submit">Submit ${S.mode==='exchange'?'Exchange':'Return'} Request</button>`,true];},
+
+label:()=>['Your Return Label',`<div class="pad"><div class="info" style="background:#eaf3ed;border-color:#bcd6c4;margin-top:0">${I.check.replace('#fff','#3d7a52')}<span><b class="ok">Request received</b><br>${S.method==='pickup'?'Pick-up '+slotTxt():'Drop off by Sat 19 Dec'}</span></div>
+ <div class="ttl" style="margin-top:8px">Show this to the ${S.method==='pickup'?'courier':'store team'}</div><div class="t2" style="font-size:13px">No printing needed. Also emailed.</div>${qr(7741)}<div class="b" style="text-align:center;font-size:13px">RMA BAE18497222R1</div>
+ <div style="display:grid;gap:4px;font-size:13px;margin-top:16px"><span>✓ Tags on, original packaging</span><span>✓ No invoice needed</span></div>
+ <div style="display:grid;gap:8px;margin-top:16px"><button class="btn o" data-a="toast" data-v="Added to Apple Wallet (prototype)">Add to Apple Wallet</button><button class="btn o" data-a="toast" data-v="Label saved as PDF (prototype)">Download PDF</button></div></div>`,
+ `<button class="btn" data-a="go" data-v="returns">Go to Your Returns</button>`,true],
+
+orders:()=>['Your Orders',`<div class="utabs"><button class="on">Online (82)</button><button data-a="toast" data-v="Not part of this prototype.">Cancelled</button></div><div class="grey pad ords">
+ <div class="card"><div style="display:flex;gap:8px;margin-bottom:16px">${pimg('dress','xs')}${pimg('watch','xs')}${pimg('serum','xs')}</div><div class="cap">Shipment 1 of 1</div><div class="status ok">Delivered</div>
+ <div class="meta" style="margin-top:8px">Order ID: <b>BAE18497222</b><br>Total: <b>AED 1,934</b><br><span class="t2">Order placed on 16 November 2026</span><br><b>Returnable until Sat 19 Dec</b></div><button class="lnk" data-a="go" data-v="order">View / Track Order</button></div>
+ <div class="card"><div style="display:flex;gap:8px;margin-bottom:16px">${pimg('watch','xs')}</div><div class="cap">Shipment 1 of 1</div><div class="status ok">Delivered</div>
+ <div class="meta" style="margin-top:8px">Order ID: <b>BAE18467893</b><br>Total: <b>AED 315</b><br><span class="t2">Order placed on 24 September 2026<br>Return window closed on 24 Oct</span></div><button class="lnk" data-a="toast" data-v="This order is outside the 30-day window.">View / Track Order</button></div>
+ <div class="card"><div class="cap">Shipment 1 of 1</div><div class="status red">Cancelled</div><div class="meta">Order ID: <b>BAE18391020</b></div></div></div>`,'',true,tabbar()],
+
+returns:()=>['Your Returns',`<div class="grey pad" style="min-height:100%">${returnsCards()}</div>`,'',true,tabbar()],
+
+track:()=>{if(!S.sub)return['Return Details',`<div class="pad"><p class="t2">You haven’t submitted the new return yet.</p><button class="lnk" data-a="jumpdemo">Fill in a sample return</button></div>`,'',true];
+ const st=stages(),k=S.stage,last=st.length-1,courier=S.method==='pickup'&&k===1;
+ const top=`<div class="pad" style="padding-bottom:16px"><div class="meta">Return ID: <b>BAE18497222R1</b><br><span class="t2">Requested on 10 December 2026<br>Order ID: BAE18497222</span></div></div>`;
+ if(S.cancel)return[S.mode==='exchange'?'Exchange Details':'Return Details',top+`<div class="grey" style="padding:16px 16px"><div class="card" style="text-align:center"><div class="status red">Return cancelled</div><p class="sm t2" style="margin:8px 0 0">You can start a new one until Sat 19 Dec.</p></div></div>`,`<button class="btn" data-a="restartret">Start a New Return</button>`,true];
+ if(S.missed){const nx=Math.min(S.day+1,DAYS.length-1),nd=fd(D(DAYS[nx]),{weekday:'short',day:'numeric'});
+  return[S.mode==='exchange'?'Exchange Details':'Return Details',top+`<div class="grey" style="padding:16px"><div class="card" style="text-align:center"><div class="status red">Pick-up missed</div><div style="font-size:13.5px;margin-top:8px">Sorry, our courier couldn’t make it today.</div></div>
+  <div class="card"><div class="b" style="font-size:15px">Rebook in one tap</div><div class="sm t2" style="margin-top:4px">First slot tomorrow, guaranteed</div>
+  <button class="btn" style="margin-top:16px" data-a="rebook">Rebook · ${nd}, 9am – 1pm</button><button class="btn o" style="margin-top:8px" data-a="resched">Choose Another Time</button>
+  <div style="text-align:center;margin-top:8px"><button class="lnk s" data-a="tostore">Drop off in store instead</button></div></div></div>`,'',true];}
+ const head=k===last?st[k][2]:refundItems().length?`Refund expected <b>${when()}</b>`:`Your ${swapItems()[0]?xd(swapItems()[0]):''} comes with the courier`;
+ const pm=credit()?[I.gift,'Store credit']:S.pay==='tabby'?['<span class="pmi tb">tabby</span>','Split into 4 payments with no fees']:S.pay==='cod'?[I.bank,'Bank transfer']:[I.mc,'**** 7413'];
+ const addr=S.method==='pickup'?['Anjali Sreekumar','(+971) 50 000 0000','Apartment 416, Al Amir Building','International City Phase 2','Dubai, United Arab Emirates']:[STORES[S.store][0],STORES[S.store][1],STORES[S.store][2]];
+ return[S.mode==='exchange'?'Exchange Details':'Return Details',top+`<div class="grey" style="padding:16px 16px">
+ <div class="card" style="padding:0;margin:0"><div style="text-align:center;padding:16px 16px 24px">${steps(st.length,k,k===last)}<div class="status ${k===last?'ok':''}">${st[k][0]}</div><div class="t2" style="font-size:14px">${picked().length} Item${picked().length>1?'s':''}</div><div style="font-size:14px;margin-top:16px">${head}</div></div>
+ ${picked().map(i=>`<div class="pad" style="border-top:1px solid #ececec">${prodRow(i,xd(i)?`<div class="sm b" style="margin-top:8px">Exchanging for ${xd(i)}</div>`:qn(i)>1?`<div class="sm b" style="margin-top:8px">Returning ${qn(i)} of ${i.ord}</div>`:'')}</div>`).join('')}</div>
+ ${courier?`<div class="card" style="margin:16px 0 0"><div class="cap">Courier on the way</div><div class="ttl" style="margin-top:4px">Arriving 2:10 – 2:40pm</div><div class="sm t2">DHL · Ahmed · ★ 4.8</div>
+ <svg viewBox="0 0 300 70" style="width:100%;height:70px;background:#ecebe7;margin:8px 0"><path d="M30 52 C 90 12, 160 62, 270 25" stroke="#fff" stroke-width="7" fill="none"/><path d="M30 52 C 90 12, 160 62, 270 25" stroke="#111" stroke-width="2" fill="none" stroke-dasharray="5 4"/><circle cx="112" cy="34" r="7" fill="#111"/><path d="M263 25c0-9 14-9 14 0 0 7-7 14-7 14s-7-7-7-14z" fill="#d93025"/></svg>
+ <div class="btns"><button class="btn o" data-a="toast" data-v="Calling Ahmed (DHL) on +971 50 000 0000 (prototype)">Call Courier</button><button class="btn o" data-a="resched">Reschedule</button></div></div>`:''}
+ <div class="card" style="margin:16px 0 0"><div class="sec" style="font-size:15px">${S.mode==='exchange'?'Exchange':'Return'} Progress</div><ul class="tl">${st.map((s,i)=>`<li class="${i<k?'d':i===k?'d c':'f'}"><span class="dt"></span><div class="${i<=k?'b':''}">${s[0]}</div><div class="sm ${i<=k?'t2':''}">${i<=k?(i===k&&i<last&&s[0]==='Quality check'?'In progress · usually 48h':s[1]):(s[0]==='Quality check'?'Usually 48h':'Est. '+s[1])}</div></li>`).join('')}</ul>
+ <div class="sm" style="border-top:1px solid #ececec;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Notifications on</span><button class="lnk s" data-a="go" data-v="lock">Preview</button></div></div></div>
+ <div class="pad" style="padding-top:24px">
+ <div class="sec">${S.method==='pickup'?'Pickup address':'Drop-off store'}</div><div class="t2 adl">${addr.map(x=>`<div>${x}</div>`).join('')}</div>
+ ${S.method==='pickup'&&k<=1?`<div style="display:flex;gap:16px;margin-top:8px">${k===0?'<button class="lnk s" data-a="resched">Reschedule Pick-up</button>':''}<button class="lnk s red" data-a="sheet" data-v="cancel">Cancel ${S.mode==='exchange'?'Exchange':'Return'}</button></div>`:''}
+ ${refundItems().length?`<div class="sec" style="margin-top:24px">Refund payment method</div><div class="pmr">${pm[0]}<span>${pm[1]}</span></div>
+ <div class="sec" style="margin-top:24px;margin-bottom:4px">Refund Amount</div><div style="font-size:22px;font-weight:500">${aed(refundTotal())}</div>`
+ :`<div class="sec" style="margin-top:24px">Exchange</div><div class="t2 adl">${swapItems().map(i=>`<div>${i.name}: ${i.size} → ${xd(i)}</div>`).join('')}<div>Price difference: AED 0</div></div>`}
+ ${k<last?`<button class="sim" style="margin-top:24px" data-a="next">Prototype: simulate next update ›</button>${S.method==='pickup'&&k===1?'<button class="sim" style="margin-top:8px" data-a="miss">Prototype: courier doesn’t show ›</button>':''}`:''}</div>`,
+ `${S.method==='pickup'&&k===0?'<button class="btn o" data-a="go" data-v="label">Show QR Label</button>':''}<button class="btn" data-a="bd" data-v="new">${refundItems().length?'Refund Breakdown':'Exchange Breakdown'}</button>`,true];},
+
+breakdown:()=>{const wrap=(b,t='Refund Breakdown')=>[t,`<div class="pad">${b}</div>`,`<button class="btn o" data-a="sheet" data-v="wrong">Something Looks Wrong?</button>`,true];
+ if(S.which==='tabby')return wrap(`<div class="ttl">Refund to Tabby</div><p class="ok sm" style="margin:4px 0 16px">Next instalment paused until refunded</p>
+ ${[['dress','AQUA','Embellished Off-Shoulder Gown','Passed quality check','ok','AED 650'],['watch','D1 MILANO','Ultra Thin Stainless Steel Watch','In quality check','t2','AED 549.5']].map(x=>`<div class="prod" style="margin-bottom:16px">${pimg(x[0],'s')}<div><div class="brand">${x[1]}</div><div class="pname">${x[2]}</div><div class="sm ${x[4]}" style="margin-top:8px">${x[3]}</div><div class="price" style="font-size:15px;margin-top:4px">${x[5]}</div></div></div>`).join('')}
+ <div style="border-top:1px solid #ececec;border-bottom:1px solid #ececec;padding:8px 0;margin:8px 0 16px"><div class="kv"><span class="b">Total refund</span><span>AED 1,199.5</span></div><div class="kv"><span class="t2">Shipping fee</span><span class="t2" style="font-weight:400">Not refundable</span></div></div>
+ <div class="b">Bank reference (ARN)</div><div class="sm t2">Shown once the refund is sent</div>`);
+ const k=S.stage,last=stages().length-1,qc=k>=last?['Passed quality check','ok']:k===last-1?['In quality check','t2']:['Waiting for quality check','t3'];
+ return wrap(`<div class="ttl">${refundItems().length?'Refund to '+dest():'Exchange details'}</div>${S.pay==='tabby'&&!credit()&&refundItems().length&&k<last?'<p class="ok sm" style="margin:4px 0 0">Next instalment paused until refunded</p>':''}
+ <div style="margin-top:16px">${picked().map(i=>`<div class="prod" style="margin-bottom:16px">${pimg(i.id,'s')}<div><div class="brand">${i.brand}</div><div class="pname">${i.name}</div><div class="sm ${xd(i)?'b':qc[1]}" style="margin-top:8px">${xd(i)?'Exchanged for '+xd(i):qc[0]}</div><div class="price" style="font-size:15px;margin-top:4px">${xd(i)?'AED 0':aed(i.price*qn(i))}</div></div></div>`).join('')}</div>
+ <div style="border-top:1px solid #ececec;border-bottom:1px solid #ececec;padding:8px 0;margin:8px 0 16px"><div class="kv"><span class="b">Total refund</span><span>${aed(refundTotal())}</span></div><div class="kv"><span class="t2">Pick-up / drop-off</span><span class="t2" style="font-weight:400">Free, no deduction</span></div></div>
+ ${refundItems().length?(credit()?`<div class="b">Store credit</div><div class="sm ${k>=last?'':'t2'}">${k>=last?'Added to your wallet · no expiry':'Added once quality check passes'}</div>`:
+ `<div class="b">Bank reference (ARN)</div><div class="sm ${k>=last?'':'t2'}">${k>=last?'7459 2026 1883 4102 9447 <button class="lnk s" data-a="copy" data-v="74592026188341029447">Copy</button>':'Shown once the refund is sent'}</div>`):''}`,refundItems().length?'Refund Breakdown':'Exchange Breakdown');},
+
+pdp:()=>['',`<div class="shd"><button class="ic-btn" data-a="back" aria-label="Menu">${I.menu}</button><span class="ic-btn">${I.search}</span><img class="wm" src="img/wordmark.png" alt="bloomingdale's"><span class="ic-btn">${I.heart}</span><span class="ic-btn"><img class="bagi" src="img/bag.png" alt="Bag"></span></div>
+ <div class="gal"><img src="img/gown.jpg" alt="AQUA Embellished Off-Shoulder Gown"><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="pdpi"><div class="pb">AQUA</div><div class="pn">Embellished Off-Shoulder Gown</div><div class="ns">NEW SEASON</div>
+ <div class="pp"><b>AED 650</b><span>Includes all taxes</span></div>
+ <div class="retl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.5A5.5 5.5 0 1 1 2.6 10" fill="none" stroke="#3d7a52" stroke-width="1.4"/><path d="M1.5 3.5L3 6.8l3.2-1.4" fill="none" stroke="#3d7a52" stroke-width="1.4"/></svg><span>Returnable within 30 days</span></div>
+ <div class="amb"><img src="img/amber.png" alt="Amber">Earn 619 Amber points. <span class="u">Join Amber</span></div>
+ <div class="pl"><span class="t2">Color:</span> Black</div><div class="sw"><i></i></div>
+ <div class="pl" style="display:flex;justify-content:space-between;align-items:baseline"><span class="t2">Size</span><span class="u b">Size Guide</span></div>
+ <button class="select ps" data-a="toast" data-v="Size picker isn’t part of this prototype."><span class="ph">Select a size</span>${I.down}</button>
+ <div class="fitl">Runs small. We suggest size M for you.</div></div>`,`<button class="btn" data-a="toast" data-v="Added to bag (prototype)">Add to Bag</button>`,false]
+};
+
+function rThumbs(ids){const show=ids.slice(0,4),more=ids.length-show.length;return `<div class="rth">${show.map(k=>`<div class="pimg rt">${IMG[k]}</div>`).join('')}${more>0?`<div class="rtm">+${more}</div>`:''}</div>`;}
+function rCard(o){return `<div class="card rc">${rThumbs(o.thumbs)}<div class="status ${o.cls||''}">${o.status}</div>
+ <div class="meta rmeta">${o.label||'Return ID'}: <b>${o.id}</b><br>Total: <b>${o.total}</b><br><span class="t2">Requested on ${o.date}</span></div>
+ ${o.next?`<div class="sm b" style="margin-top:8px">${o.next}</div><div class="bar"><i style="width:${o.pct}%;background:${o.cls==='ok'?'var(--ok)':o.cls==='red'?'var(--price)':'#111'}"></i></div>`:''}
+ <button class="lnk" ${o.act}>View / Manage</button></div>`;}
+function returnsCards(){const c=[];
+ if(S.sub){const st=stages(),k=S.stage,last=st.length-1,ex=S.mode==='exchange',ids=picked().map(i=>i.id);
+  c.push(S.cancel?rCard({thumbs:ids,status:(ex?'Exchange':'Return')+' cancelled',cls:'red',label:ex?'Exchange ID':'Return ID',id:'BAE18497222R1',total:ex?'Exchange':aed(refundTotal()),date:'10 December 2026',act:'data-a="go" data-v="track"'})
+  :rCard({thumbs:ids,status:S.missed?'Pick-up missed':S.method==='pickup'&&k===1?'Courier on the way':st[k][0],cls:S.missed?'red':k===last?'ok':'',label:ex?'Exchange ID':'Return ID',id:'BAE18497222R1',total:ex?'Exchange · AED 0':aed(refundTotal()),date:'10 December 2026',
+    next:S.missed?'Rebook in one tap':k===0&&S.method==='pickup'?'Pick-up '+slotTxt():k===last?st[k][1]:refundItems().length?'Refund '+when():'New size on its way',pct:Math.max(6,k/last*100),act:'data-a="go" data-v="track"'}));}
+ c.push(rCard({thumbs:['dress','watch'],status:'Quality check',id:'BAE17619006_2_0',total:'AED 1,199.5',date:'3 December 2026',next:'Refund to Tabby by Sat 12 Dec',pct:75,act:'data-a="bd" data-v="tabby"'}));
+ c.push(rCard({thumbs:['watch'],status:'Return completed',cls:'ok',id:'BAE16630412CCRE1',total:'AED 549.5',date:'22 November 2026',next:'Refunded to Mastercard •• 7413 on Wed 2 Dec',pct:100,act:'data-a="toast" data-v="ARN 7459 2026 0412 3381 0045 (prototype)"'}));
+ c.push(rCard({thumbs:['dress'],status:'Return cancelled',cls:'red',id:'BAE16214877CCRE1',total:'AED 650',date:'2 November 2026',act:'data-a="toast" data-v="This return was cancelled."'}));
+ return c.join('')+`<div class="sm t2" style="text-align:center;padding:16px 0 8px"><b style="color:#111;font-weight:500">${c.length}</b> of ${c.length} results</div>`;}
+
+function sheetHTML(){if(!S.sheet)return'';let h='',inner='';
+ if(S.sheet==='reason'){const it=ITEMS.find(x=>x.id===S.rItem);h='Return Reason';inner=`<div class="rlist">${REASONS.filter(x=>!(it.one&&(x[0]==='small'||x[0]==='large'))).map(x=>`<button class="${S.rsn[it.id]===x[0]?'on':''}" data-a="rsn" data-v="${it.id}|${x[0]}">${x[1]}</button>`).join('')}</div>`;}
+ if(S.sheet==='mpdp'){const it=ITEMS.find(x=>x.id===S.rItem),ed=S.scr==='select'&&S.mode==='exchange'&&exOK(it),cols=it.id==='dress'?COLS:it.col?[[it.col,'#3f6a3c',1]]:[],cc=S.col[it.id]||it.col,cur=S.swap[it.id]||it.size,low=(SIZES.find(z=>z[0]===cur)||[])[1]==='1 left';
+  const PID={dress:'220155604',watch:'213958061',serum:'217714818'};
+  const tiles=['','','transform:scaleX(-1)','transform:scale(1.9) translateY(12%)'];
+  h='Select Size or Color';inner=`<div class="mpg">${tiles.map(t=>`<div><div style="width:100%;height:100%;display:grid;place-items:center;${t}">${IMG[it.id]}</div></div>`).join('')}</div><div class="mpd"><i class="on"></i><i></i><i></i><i></i></div>
+  <div style="padding:16px 16px 0"><div class="pb" style="font-size:16px">${it.brand}</div><div class="pn" style="margin-top:4px">${it.name}</div>
+  <div class="pp" style="margin-top:12px"><b>${aed(it.price)}</b><span>Includes all taxes</span></div>
+  ${cols.length?`<div class="pl"><span class="t2">Color:</span> ${cc}</div>${ed?'':`<div class="sws">${cols.map(c=>`<button class="swb ${cc===c[0]?'on':''} ${c[2]?'':'so'}" style="background:${c[1]}" ${ed&&c[2]?`data-a="pickc" data-v="${it.id}|${c[0]}"`:'tabindex="-1"'} aria-label="${c[0]}"></button>`).join('')}</div>`}`:''}
+  <div class="pl"><span class="t2">Size</span></div>
+  <button class="select ps ${ed?'':'ro'}" ${ed?`data-a="ssheet" data-v="${it.id}"`:''}><span>${cur}${low?' <b class="red" style="font-weight:600;margin-left:8px">Only 1 left</b>':''}</span>${I.down}</button>
+  ${!ed?`<div class="sm t2" style="margin-top:8px">${!it.ok?'Non-returnable item.':it.one?'One size, so it can’t be exchanged.':'What you ordered. To change it, use the Exchange tab.'}</div>`:''}</div>
+  <div style="border-top:1px solid #dcdcdc;margin-top:24px;padding:16px 16px 0"><button class="btn" data-a="close">${ed?'Update Exchange':'Done'}</button>
+  <div class="sm t2" style="margin-top:8px">Product ID: ${PID[it.id]}</div><button class="lnk" data-a="toast" data-v="Opens the full product page.">View More Details</button></div>`;}
+ if(S.sheet==='size'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.swap[it.id]||it.size,sug=S.mode==='exchange'?it.up:(S.rsn[it.id]==='large'?it.down:it.up);h='Choose a Size';inner=`<div class="rlist">${SIZES.map(z=>`<button class="${cur===z[0]?'on':''}" ${z[2]?`data-a="pick" data-v="${it.id}|${z[0]}"`:`data-a="notifyme" data-v="${z[0]}" style="color:#aaa"`}>${z[0]}<span class="rt ${z[1]==='1 left'?'red':''}">${z[0]===it.size?'Your size':z[2]?z[1]+(z[0]===sug?' · Suggested':''):(S.notified?'✓ We’ll notify you':'Sold out · Notify me')}</span></button>`).join('')}</div>`;}
+ if(S.sheet==='color'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.col[it.id]||it.col;h='Choose a Color';inner=`<div class="rlist">${COLS.map(c=>`<button class="${cur===c[0]?'on':''}" data-a="pickc" data-v="${it.id}|${c[0]}" ${c[2]?'':'disabled'}><span class="swr" style="background:${c[1]}"></span>${c[0]}<span class="rt">${c[0]===it.col?'Your color':c[2]?'In stock':'Sold out'}</span></button>`).join('')}</div>`;}
+ if(S.sheet==='addr'){h='Choose a Pick-up Address';inner=`<div style="display:flex;justify-content:space-between;padding:16px 16px 8px"><span class="b" style="font-size:15px">Saved Addresses</span><button class="lnk s" style="padding:0;min-height:0" data-a="toast" data-v="Add Address isn’t part of this prototype">Add Address</button></div>${ADDR.map((a,k)=>opt(S.addr===k,'addr',k,`<span style="display:grid;gap:8px"><span class="b">${a[0]}</span><span class="t2">${a[1]}</span><span class="t2" style="line-height:18px">${a[2]}</span>${k===0?'<span><span class="tagx">Default address</span></span>':''}</span>`)).join('')}`;}
+ if(S.sheet==='cancel'){h='Cancel Return?';inner=`<div class="pad"><p style="margin:0 0 16px;font-size:13.5px">Nothing will be collected.</p><div style="display:grid;gap:8px"><button class="btn" data-a="docancel">Yes, Cancel Return</button><button class="btn o" data-a="close">Keep My Return</button></div></div>`;}
+ if(S.sheet==='wrong'){h='What Looks Wrong?';inner=`<div class="rlist">${['The amount is wrong','An item is missing from the refund','The refund hasn’t reached my account','Something else'].map(x=>`<button data-a="wrongpick">${x}</button>`).join('')}</div>`;}
+ return `<div class="veil" data-a="closeveil"><div class="sheet"><div class="grab"></div>${h?`<h4>${h}</h4>`:''}${inner}</div></div>`;}
+
+
+
+const demo=()=>{S.mode='exchange';S.sel={dress:true};S.rsn={dress:'small'};S.swap={dress:'M'};S.ack={size:1};};
+const redemo=()=>{S.mode='return';S.sel={watch:true};S.rsn={watch:'expect'};S.swap={};};
+/* screens the overview needs that the prototype doesn't route to */
+
+function lock(){const st=stages();const msgs=st.slice(0,4).map((s,i)=>[['now','2h ago','Yesterday','Thu'][3-i]||'',s[2]]).reverse();
+ return `<div class="phone"><div class="app" style="background:linear-gradient(160deg,#3b3a37,#151412);color:#fff"><div class="sb" style="color:#fff"><span>2:12</span><span style="display:flex;align-items:center;fill:#fff">${SB}</span></div>
+ <div style="text-align:center;margin-top:16px;font-size:16px;opacity:.85">Saturday 12 December</div><div style="text-align:center;font:600 84px/1 -apple-system,Inter,sans-serif;letter-spacing:-2px">2:12</div>
+ <div style="margin-top:auto;padding:0 16px 32px;display:grid;gap:8px">${msgs.map(m=>`<div style="background:rgba(245,245,245,.92);color:#111;border-radius:18px;padding:8px 16px;display:flex;gap:8px;font-size:13px"><span style="flex:none;width:34px;height:34px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font:600 15px Georgia,serif">b</span><span><span style="display:flex;justify-content:space-between;font-size:12px;color:#555;font-weight:600"><span>BLOOMINGDALE’S</span><span style="font-weight:400">${m[0]}</span></span>${m[1]}</span></div>`).join('')}</div></div></div>`;}
+function frame(){if(S.scr==='lock')return lock();const [t,b,f,bk,tail]=SCR[S.scr]();const modal=MODAL.includes(S.scr);
+ const hd=t?`<div class="hd">${bk&&S.hist.length?`<span class="ic-btn">${I.back}</span>`:'<span></span>'}<h3>${t}</h3><span></span></div>`:'';
+ const inner=`${hd}<div class="bd">${b}</div>${f?`<div class="ft">${f}</div>`:''}${tail||''}`;
+ return `<div class="phone"><div class="app${modal?' modal':''}"><div class="sb"><span>9:41</span><span style="display:flex;align-items:center">${SB}</span></div>${modal?`<div class="sheetwrap"><div class="grab"></div>${inner}</div>`:inner}${sheetHTML()}</div></div>`;}
+
+const BANDS=[[1,3,'1 · Start','Find the order and see the policy'],[4,7,'2 · Choose item','Reason for every item; fit becomes a swap'],[8,11,'3 · Send it back','A real slot or a store, then a QR label'],[12,17,'4 · Track & refund','Named stages, live courier, refund breakdown']];
+const LANES=[['Happy path','Return → exchange instead → pick-up → exchange complete'],['Alternatives & sheets','Other entry points, choices and pop-up sheets'],['Other routes & edge cases','In-store, guest, cancel, Tabby']];
+/* id, screen, col, row, name, note, tag, setup, entry-label */
+const N=[
+ ['acc','account',1,1,'Account','The Returns tile becomes Returns & Exchanges.','u',()=>{S.hist=[];},'Start here'],
+ ['ord','orders',2,1,'Your Orders','Unchanged list, now with “Returnable until” on each order.','m',()=>{}],
+ ['det','order',3,1,'Order Details','Policy banner; the button becomes “Return / Exchange”.','u',()=>{}],
+ ['sel','select',4,1,'Return Item(s)','Return flow: item, quantity and reason. No size controls.','u',()=>{S.mode='return';S.sel={dress:true};}],
+ ['rsn','select',5,1,'Return Reason','The existing picker, now required for every item.','u',()=>{S.mode='return';S.sel={dress:true};S.sheet='reason';S.rItem='dress';}],
+ ['nud','select',6,1,'Fit → Exchange instead','A fit reason offers the exchange in one tap.','n',()=>{S.mode='return';S.sel={dress:true};S.rsn={dress:'small'};}],
+ ['exi','select',7,1,'Exchange Item(s)','Exchange flow: suggested size preselected, any size in stock.','n',()=>{demo();S.ack={};}],
+ ['sws','swap',8,1,'Exchange Summary','What goes back, what arrives, AED 0, size held for 48h.','n',()=>{demo();}],
+ ['met','method',9,1,'Exchange Method','Courier swaps at your door, or swap in store.','u',()=>{demo();}],
+ ['slt','slot',10,1,'Schedule Pick-up','A day and a 4-hour window. Courier calls 30 min before.','n',()=>{demo();}],
+ ['rev','review',11,1,'Review Exchange','Items, new size and slot before submitting.','n',()=>{demo();}],
+ ['lbl','label',12,1,'Return Label','QR instead of a printed label. Emailed, and can go to Wallet.','n',()=>{demo();S.sub=true;}],
+ ['yrs','returns',13,1,'Your Returns','Named status, next date and progress on every card.','u',()=>{demo();S.sub=true;}],
+ ['trk','track',14,1,'Details · booked','The existing stepper plus a named, dated timeline.','u',()=>{demo();S.sub=true;S.stage=0;}],
+ ['cou','track',15,1,'Courier on the way','Live ETA on the day, with call and reschedule.','n',()=>{demo();S.sub=true;S.stage=1;}],
+ ['don','track',16,1,'Exchange complete','Every step done and dated.','u',()=>{demo();S.sub=true;S.stage=5;}],
+ ['brk','breakdown',17,1,'Exchange Breakdown','What went back and what arrived, AED 0.','n',()=>{demo();S.sub=true;S.stage=5;S.which='new';}],
+ ['pdp','pdp',1,2,'Product page','Before purchase: returnable line and size advice.','n',()=>{S.hist=[];},'Before purchase'],
+ ['hub','hub',2,2,'Returns & Exchanges hub','Every eligible item, with Return or Exchange.','n',()=>{S.tab='start';}],
+ ['rme','method',9,2,'Return Method','Return flow: pick-up or store, and the refund: store credit now, or how you paid.','u',()=>{redemo();}],
+ ['adr','slot',10,2,'Choose a Pick-up Address','The existing saved-address sheet.','m',()=>{demo();S.sheet='addr';}],
+ ['ntf','lock',14,2,'Step notifications','A push (and email) at every stage.','n',()=>{demo();S.sub=true;}],
+ ['rsc','slot',15,2,'Reschedule pick-up','Same slot picker, open until 8am on the day.','n',()=>{demo();S.sub=true;S.resched=true;}],
+ ['mis','track',16,2,'Pick-up missed','One-tap rebook, another time, or a store.','n',()=>{demo();S.sub=true;S.missed=true;}],
+ ['rbk','breakdown',17,2,'Refund Breakdown','Return flow: per-item result, total and bank reference.','n',()=>{redemo();S.sub=true;S.stage=5;S.which='new';},'Return flow'],
+ ['gst','guest',2,3,'Guest start','Order number plus email or mobile.','n',()=>{},'From the delivery email or SMS'],
+ ['how','how',3,3,'How Returns Work','One policy in four steps.','n',()=>{}],
+ ['oos','select',7,3,'Choose a Size','The size modal, as on the product page: stock for every size, sold out greyed.','n',()=>{demo();S.sheet='size';S.rItem='dress';}],
+ ['mpd','order',8,3,'Mini PDP','Tap colour or size on any product card. Editable in the exchange flow, read-only elsewhere.','n',()=>{demo();S.scr='select';S.sheet='mpdp';S.rItem='dress';}],
+ ['sto','store',10,3,'In-Store','Stores are selectable, with hours. Swap at the counter.','u',()=>{demo();S.method='store';}],
+ ['rvs','review',11,3,'Review · drop-off','Store and items before submitting.','n',()=>{demo();S.method='store';}],
+ ['lbs','label',12,3,'Return Label · store','Show the QR at the counter.','n',()=>{demo();S.method='store';S.sub=true;}],
+ ['can','track',15,3,'Cancel request','Self-serve cancel before collection.','n',()=>{demo();S.sub=true;S.sheet='cancel';}],
+ ['cnd','track',16,3,'Cancelled','A clear end state, with a way to start again.','n',()=>{demo();S.sub=true;S.cancel=true;}],
+ ['tab','breakdown',17,3,'Tabby refund in check','The next instalment is paused until refunded.','n',()=>{S.which='tabby';},'Same screen, Tabby order']];
+const SCROLL={nud:130,exi:170,oos:210};
+const E=[['acc','ord','Orders'],['ord','det'],['det','sel','Return / Exchange'],['sel','rsn','',1],['rsn','nud','Runs small'],['nud','exi','Exchange instead'],['exi','sws'],['sws','met'],['met','slt','Pick-up'],['slt','rev'],['rev','lbl','Submit'],['lbl','yrs'],['yrs','trk'],['trk','cou','On the day'],['cou','don','Swapped'],['don','brk'],
+ ['acc','hub','Returns tile'],['hub','sel','Return'],['nud','rme','Keep returning',0,1],['rme','slt'],['slt','adr','Change',1],['trk','ntf','',1],['cou','rsc','Reschedule'],['cou','mis','No-show'],['trk','can','Cancel'],['can','cnd','Confirm'],
+ ['gst','det','Find my order'],['det','how','',1],['exi','oos','Select a size',1],['exi','mpd','Color / size',1],['met','sto','In-store'],['sto','rvs'],['rvs','lbs','Submit'],['lbs','yrs'],['pdp','acc','',1]];
+let num=0;const board=document.getElementById('board');
+const HP=['acc','ord','det','sel','rsn','nud','exi','sws','met','slt','rev','lbl','yrs','trk','cou','don','brk'];
+board.innerHTML=BANDS.map(b=>`<div class="band" style="grid-column:${b[0]+1}/${b[1]+2}">${b[2]}<small>${b[3]}</small></div>`).join('')+
+ LANES.map((l,i)=>`<div class="lane ${i===0?'hp':''}" style="grid-row:${i+2}">${l[0]}<small>${l[1]}</small></div>`).join('')+
+ N.map(x=>{S=fresh();S.pay='card';S.hist=['x'];S.scr=x[1];x[7]();const n=x[3]===1?String(++num):'';
+  return `<figure class="node ${HP.includes(x[0])?'hp':''}" id="n-${x[0]}" style="grid-column:${x[2]+1};grid-row:${x[3]+1}">${x[8]?`<span class="entry">${x[8]} ↓</span>`:''}<div class="frame">${frame()}</div><figcaption class="lab"><b>${n?`<span class="num">${n}</span>`:''}${x[4]}</b><p>${x[5]}</p><span class="tg ${x[6]}">${x[6]==='n'?'New':x[6]==='u'?'Updated':'Original flow'}</span></figcaption></figure>`;}).join('')+
+ '<svg class="wires" id="wires"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="currentColor"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#2b6cff"/></marker></defs></svg>';
+for(const [id,y] of Object.entries(SCROLL)){const bd=document.querySelector('#n-'+id+' .bd');if(bd)bd.scrollTop=y;}
+function wires(){const svg=document.getElementById('wires');svg.setAttribute('width',board.scrollWidth);svg.setAttribute('height',board.scrollHeight);svg.style.color=getComputedStyle(document.documentElement).getPropertyValue('--wire');
+ const box=id=>{const el=document.getElementById('n-'+id),f=el.querySelector('.frame');return{l:el.offsetLeft,t:el.offsetTop,w:f.offsetWidth,h:f.offsetHeight,b:el.offsetTop+el.offsetHeight,c:el.offsetLeft+f.offsetWidth/2,m:el.offsetTop+f.offsetHeight/2};};
+ let out='';
+ for(const [f,t,lab,dash,vf] of E){const A=box(f),B=box(t),hp=HP.includes(f)&&HP.includes(t)&&HP.indexOf(t)===HP.indexOf(f)+1?' hp':'';let d,lx,ly,anchor='middle';
+  if(vf){const x1=A.c,y1=A.b+6,x2=B.l-6,y2=B.m;d=`M${x1} ${y1}V${y2}H${x2}`;out+=`<path d="${d}" class="${dash?'dash':''}${hp}" marker-end="url(#${hp?'ahb':'ah'})"/>`+(lab?`<text class="${hp}" x="${x1+8}" y="${y2-9}" text-anchor="start">${lab}</text>`:'');continue;}
+  if(B.l===A.l){if(B.t>A.t){d=`M${A.c} ${A.b+6}V${B.t-8}`;ly=(A.b+B.t)/2;}else{d=`M${A.c} ${A.t-6}V${B.b+8}`;ly=(A.t+B.b)/2;}lx=A.c+10;anchor='start';}
+  else if(B.l>A.l){const x1=A.l+A.w+4,x2=B.l-6,y1=A.m,y2=B.m;
+   if(y1===y2){d=`M${x1} ${y1}H${x2}`;lx=(x1+x2)/2;ly=y1-9;}
+   else{const mx=x2-30;d=`M${x1} ${y1}H${mx}V${y2}H${x2}`;lx=mx+7;ly=(y2>y1?B.t:A.t)-12;anchor='start';}}
+  else{const x1=A.l-4,y1=A.m;d=`M${x1} ${y1}H${B.c}V${B.b+6}`;lx=(x1+B.c)/2;ly=y1-9;}
+  out+=`<path d="${d}" class="${dash?'dash':''}${hp}" marker-end="url(#${hp?'ahb':'ah'})"/>`+(lab?`<text class="${hp}" x="${lx}" y="${ly}" text-anchor="${anchor}">${lab}</text>`:'');}
+ svg.innerHTML=svg.querySelector('defs').outerHTML+out;
+ svg.querySelectorAll('path').forEach(p=>{if(!p.closest('marker'))p.style.stroke='currentColor';});}
+const hpBtn=document.getElementById('hpt');board.classList.add('hpon');hpBtn.onclick=()=>{const on=hpBtn.getAttribute('aria-pressed')!=='true';hpBtn.setAttribute('aria-pressed',on);board.classList.toggle('hpon',on);};
+/* zoom + pan */
+const cv=document.getElementById('canvas');let z=.7;
+function setZ(v,keep){const old=z;z=Math.min(1.2,Math.max(.25,Math.round(v*100)/100));const cx=cv.scrollLeft+cv.clientWidth/2,cy=cv.scrollTop+cv.clientHeight/2;board.style.zoom=z;document.getElementById('zl').textContent=Math.round(z*100)+'%';
+ if(keep){cv.scrollLeft=cx*z/old-cv.clientWidth/2;cv.scrollTop=cy*z/old-cv.clientHeight/2;}}
+document.getElementById('zi').onclick=()=>setZ(z+.1,1);document.getElementById('zo').onclick=()=>setZ(z-.1,1);
+document.getElementById('zf').onclick=()=>{setZ(1,0);setZ(cv.clientHeight/board.offsetHeight,0);cv.scrollTop=0;};
+let dr=null;cv.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,button'))return;dr={x:e.clientX,y:e.clientY,l:cv.scrollLeft,t:cv.scrollTop};cv.classList.add('drag');});
+addEventListener('pointermove',e=>{if(!dr)return;cv.scrollLeft=dr.l-(e.clientX-dr.x);cv.scrollTop=dr.t-(e.clientY-dr.y);});
+addEventListener('pointerup',()=>{dr=null;cv.classList.remove('drag');});
+wires();setZ(innerWidth<700?.45:.7,0);
+if(document.fonts)document.fonts.ready.then(wires);
+new MutationObserver(wires).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+}
+</script>
+</body>
+</html>

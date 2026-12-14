@@ -754,7 +754,9 @@ $('journey').addEventListener('click',e=>{const b=e.target.closest('[data-stage]
 $('scl').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const k=b.dataset.sc;isHP(k)?startHP(k):path(k);});
 $('pay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.pay=b.dataset.p;render();});
 $('reset').addEventListener('click',()=>startHP(isHP(SC)?SC:'happy'));
-render();
+const fromHash=()=>{const k=decodeURIComponent(location.hash.slice(1));if(isHP(k)){startHP(k);return true;}if(SCN.some(x=>x[0]===k)){path(k);return true;}return false;};
+addEventListener('hashchange',fromHash);
+if(!fromHash())render();
 }
 </script>
 </body>
