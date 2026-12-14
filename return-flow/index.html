@@ -54,6 +54,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brown);outline-
   <div class="ctrl" id="payc" style="margin-bottom:8px"><span>Customer paid with</span><div class="chips" id="pay"></div></div>
   <p class="sample"><button class="reset" id="reset">Start over</button></p>
 </section>
+<section class="tpanel" id="tp" hidden>
+  <div class="t-eye">Bloomingdale’s app · Returns &amp; exchanges</div>
+  <h1>Try the new returns flow</h1>
+  <p class="lede">Complete each task on the phone, the way you would in the app. There’s no right or wrong answer. If something is unclear, say so in the note after each task.</p>
+  <div class="t-prog"><span id="tpn"></span><div class="bar"><i id="tpb"></i></div></div>
+  <ol class="tasks" id="tasks"></ol>
+  <div class="t-end" id="tend"></div>
+  <div class="t-foot"><button class="lnk2" id="treset">Restart all tasks</button></div>
+</section>
 
 <style>
 .key{display:inline-block;padding:0 6px;border-radius:4px;outline:2.5px solid #2b6cff;outline-offset:1px;font-weight:600}
@@ -265,6 +274,39 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brown);outline-
 .pmi.dk{background:#111}.pmi.tb{background:#3bffb0;color:#111;font:700 10px/1 Inter,sans-serif}
 .pimg img,.mpg img,.rt img{mix-blend-mode:multiply}
 .meter{height:4px;background:#e6e6e6;margin:8px 0 8px}.meter i{display:block;height:100%;background:#111}
+</style>
+<style>
+.tpanel h1{font:700 clamp(28px,3.2vw,38px)/1.08 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.t-eye{font-size:13px;font-weight:600;color:var(--brown);margin-bottom:8px}
+.t-prog{display:flex;align-items:center;gap:16px;margin:0 0 16px;font-size:14px;font-weight:600}
+.t-prog .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.t-prog .bar i{display:block;height:100%;background:var(--green,#2f6b4f);transition:width .3s}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks>li{border:1px solid var(--line);background:var(--card);border-radius:14px}
+.tasks .th{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 16px;min-height:52px;font-weight:600;font-size:15px}
+.tasks .num{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.tasks .done .num{background:#2f6b4f;border-color:#2f6b4f;color:#fff}.tasks .skip .num{border-style:dashed}
+.tasks .th small{margin-left:auto;font-weight:500;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.tasks .done .th small{color:#2f6b4f}
+.tasks li.cur{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tb2{padding:0 16px 16px 56px}
+.tb2 .ctx{color:var(--mute);margin:0 0 4px;font-size:14.5px}.tb2 .goal{margin:0 0 16px;font-size:16px;font-weight:600}
+.trow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:40px;font-size:14px}
+.tbtn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lnk2{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:var(--mute)}
+.hints{margin:16px 0 0;padding:12px 16px 12px 32px;background:light-dark(#eef3ff,#16203a);border-radius:10px;font-size:14px}.hints li{margin-bottom:4px}
+.tok{margin:0 0 16px;padding:12px 16px;border-radius:10px;background:light-dark(#e6f0ea,#17291f);color:light-dark(#2f6b4f,#8fd0ad);font-size:14px;font-weight:600}
+.rate{margin:0 0 12px}.rate p{margin:0 0 8px;font-size:14px}
+.rate .chips button{font-size:13px}
+.tnote{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:12px}
+.ans{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.t-end{margin-top:16px}.t-end:empty{display:none}
+.t-end .card2{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px}
+.t-end h2{font:600 20px/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 8px}.t-end p{margin:0 0 16px;color:var(--mute)}
+.t-foot{margin-top:8px}
+html.test .panel{display:none}html.test .tpanel{display:block!important}
+html.test .wrap{max-width:1080px}
+html.test .phone-col{position:sticky;top:16px}
 </style>
 <div class="phone-col"><div class="phone"><div class="app" id="scr"></div></div></div>
 </div>
@@ -628,7 +670,7 @@ function cur(){const sc=S.scr,ex=S.mode==='exchange',X=SC==='hpx',o=X?2:0;
  return null;}
 function startHP(k){SC=k;const pay=S.pay;S=fresh();S.pay=pay;lastKey='';render();}
 let lastKey='';
-function renderGuide(){
+function renderGuide(){if(TEST){tRender();return;}
  const OT=SCN.filter(x=>!isHP(x[0]));$('scl').innerHTML=`<div class="scn-h">Happy paths</div><div class="hpg">${SCN.filter(x=>isHP(x[0])).map(x=>`<button class="hpc ${SC===x[0]?'on':''}" data-sc="${x[0]}" aria-pressed="${SC===x[0]}"><span class="hpt">${x[1]}${x[0]==='happy'?'<span class="dft">Default</span>':''}</span><span class="hps">${x[2]}</span><span class="hps">${x[0]==='hpx'?17:15} guided steps</span></button>`).join('')}</div>
  <div class="scn-h" style="margin:16px 0 8px">Other scenarios</div><div class="sco">${OT.map(x=>`<button class="${SC===x[0]?'on':''}" data-sc="${x[0]}" aria-pressed="${SC===x[0]}" title="${x[2]}">${x[1]}</button>`).join('')}</div>`;
  $('journey').style.display=isHP(SC)?'':'none';
@@ -698,7 +740,7 @@ function needs(s){
  if(['label','track','breakdown'].includes(s)){S.sub=true;S.which='new';}
  if(s==='store')S.method='store';if(s==='slot')S.method='pickup';}
 
-$('scr').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+$('scr').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;(S.ev=S.ev||{})[a]=1;
  if(a==='closeveil'&&e.target!==el)return;
  switch(a){
  case'go':go(v);break;
@@ -754,9 +796,76 @@ $('journey').addEventListener('click',e=>{const b=e.target.closest('[data-stage]
 $('scl').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const k=b.dataset.sc;isHP(k)?startHP(k):path(k);});
 $('pay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.pay=b.dataset.p;render();});
 $('reset').addEventListener('click',()=>startHP(isHP(SC)?SC:'happy'));
+/* ---------- stakeholder test mode ---------- */
+const TEST=document.documentElement.dataset.mode==='test'||/[?&]test\b/.test(location.search);
+if(TEST)document.documentElement.classList.add('test');
+const RATE=['Very hard','Hard','OK','Easy','Very easy'];
+const TASKS=[
+ {t:'Exchange for another size',ctx:'Your AQUA gown arrived, but it’s too small.',goal:'Exchange it for a size M and have it collected from your home.',
+  hint:['Go to Orders and open your order','Tap Return / Exchange, then the Exchange tab','Tick the gown, choose size M, then continue to submit'],
+  set:()=>{},done:()=>S.ev.submit&&S.mode==='exchange'&&!!S.swap.dress},
+ {t:'Return for store credit',ctx:'The D1 Milano watch isn’t what you expected.',goal:'Return it and get your money back as store credit.',
+  hint:['Go to Orders and open your order','Tap Return / Exchange, tick the watch and choose a reason','On the next screen, choose Store credit'],
+  set:()=>{},done:()=>S.ev.submit&&S.mode==='return'&&S.sel.watch&&S.refTo==='credit'},
+ {t:'Drop off in store',ctx:'You’ve decided to return the gown instead of exchanging it.',goal:'Return the gown and drop it off at a store yourself.',
+  hint:['Start a return from your order','Tick the gown and choose a reason','Choose In-store drop off, then pick a store'],
+  set:()=>{},done:()=>S.ev.submit&&S.mode==='return'&&S.sel.dress&&S.method==='store'},
+ {t:'A sold-out size',ctx:'You’d like the gown in size XS, but it’s sold out.',goal:'Ask to be told when size XS is back in stock.',
+  hint:['Open your order and tap Return / Exchange','Switch to the Exchange tab and tick the gown','Open the size list and tap XS'],
+  set:()=>{},done:()=>S.notified},
+ {t:'Check on a refund',ctx:'You returned the watch a few days ago.',goal:'Find out when your refund will arrive.',
+  hint:['On Account, open Returns & Exchanges','Go to the Track tab','Open the return'],
+  set:()=>{redemo();S.stage=3;},done:()=>S.scr==='track'&&S.sub},
+ {t:'A missed pick-up',ctx:'Your courier didn’t turn up today.',goal:'Rebook the pick-up for your exchange.',
+  hint:['On Account, open Returns & Exchanges','Open your return from the Track tab','Rebook, choose another time, or drop it off in store'],
+  set:()=>{demo();S.missed=true;},after:()=>toast('BLOOMINGDALE’S · now','Sorry, your courier couldn’t make it today. Rebook in one tap.'),done:()=>S.ev.rebook||S.ev.reschedok||S.ev.tostore},
+ {t:'What can be returned',ctx:'You also bought the Lancôme Génifique serum and have opened it.',goal:'Can you return the serum? Find out in the app, then answer below.',
+  hint:['Go to Orders and open your order','Look at the serum in the list of items'],
+  ask:['Yes','No','Not sure'],right:'No',reveal:'Opened beauty items can’t be returned. The order shows this under the serum.',
+  set:()=>{},done:()=>false}];
+let TS=(()=>{try{const s=JSON.parse(localStorage.getItem('blmTest')||'null');if(s&&s.r&&s.r.length===TASKS.length)return s;}catch(_){}return{c:0,r:TASKS.map(()=>({st:'',rate:0,note:'',ans:''}))};})();
+let tHint=false;
+const tSave=()=>{try{localStorage.setItem('blmTest',JSON.stringify(TS));}catch(_){}};
+function tStart(i){TS.c=i;tHint=false;const pay=S&&S.pay||'card';S=fresh();S.pay=pay;S.ev={};S.hist=[];S.scr='account';TASKS[i].set();S.ev={};tSave();render();if(TASKS[i].after)TASKS[i].after();}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tRender(){
+ const k=TS.c,T0=TASKS[k],R=TS.r[k];
+ if(T0&&!R.st&&!T0.ask&&S.ev&&T0.done()){R.st='done';tSave();}
+ const n=TS.r.filter(x=>x.st).length;
+ $('tpn').textContent=`${n} of ${TASKS.length} tasks done`;$('tpb').style.width=n/TASKS.length*100+'%';
+ $('tasks').innerHTML=TASKS.map((t,i)=>{const r=TS.r[i],cur=i===k;
+  const head=`<button class="th" data-tk="${i}"><span class="num">${r.st==='done'?'✓':i+1}</span>${t.t}<small>${r.st==='done'?'Done':r.st==='skip'?'Skipped':cur?'Now':''}</small></button>`;
+  if(!cur)return `<li class="${r.st}">${head}</li>`;
+  let body=`<p class="ctx">${t.ctx}</p><p class="goal">${t.goal}</p>`;
+  if(r.st==='done'||r.st==='skip'){
+   body+=t.ask&&r.ans?`<div class="tok">${r.ans===t.right?'Right: ':''}${t.reveal}</div>`:r.st==='done'?'<div class="tok">Task complete</div>':'';
+   body+=`<div class="rate"><p>How easy was that?</p><div class="chips">${RATE.map((x,j)=>`<button class="${r.rate===j+1?'on':''}" data-tr="${j+1}">${x}</button>`).join('')}</div></div>
+   <textarea class="tnote" id="tnote" placeholder="Anything confusing or missing? (optional)">${esc(r.note)}</textarea>
+   <div class="trow">${k<TASKS.length-1?'<button class="tbtn pri" data-tn>Next task ›</button>':'<button class="tbtn pri" data-tfin>Finish</button>'}<button class="tbtn" data-tagain>Try again</button></div>`;
+  }else{
+   if(t.ask)body+=`<div class="ans">${t.ask.map(x=>`<button class="tbtn" data-ta="${x}">${x}</button>`).join('')}</div>`;
+   body+=`<div class="trow"><button class="tbtn" data-th>${tHint?'Hide hint':'Show hint'}</button><button class="lnk2" data-tskip>Skip</button><button class="lnk2" data-tagain>Start again</button></div>`;
+   if(tHint)body+=`<ol class="hints">${t.hint.map(x=>`<li>${x}</li>`).join('')}</ol>`;}
+  return `<li class="cur ${r.st}">${head}<div class="tb2">${body}</div></li>`;}).join('');
+ $('tend').innerHTML=TS.fin?`<div class="card2"><h2>Thank you</h2><p>You finished all ${TASKS.length} tasks. Copy your answers and send them to Anjali.</p><div class="trow"><button class="tbtn pri" id="tcopy">Copy my feedback</button><a class="lnk2" href="./">Explore the full prototype</a></div></div>`:'';
+ const tn=$('tnote');if(tn)tn.addEventListener('input',()=>{TS.r[TS.c].note=tn.value;tSave();});
+ const tc=$('tcopy');if(tc)tc.addEventListener('click',()=>{const txt='Returns prototype feedback\n\n'+TASKS.map((t,i)=>{const r=TS.r[i];return `${i+1}. ${t.t}: ${r.st==='done'?'done':r.st==='skip'?'skipped':'not tried'}${t.ask&&r.ans?` (answered ${r.ans})`:''}${r.rate?`, ${RATE[r.rate-1].toLowerCase()}`:''}${r.note?`\n   Note: ${r.note}`:''}`;}).join('\n');
+  try{navigator.clipboard.writeText(txt).then(()=>{tc.textContent='Copied';},()=>{prompt('Copy your feedback',txt);});}catch(_){prompt('Copy your feedback',txt);}});}
+if(TEST){
+ $('tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=TS.r[TS.c];
+  if(b.dataset.tk!==undefined){const i=+b.dataset.tk;if(i!==TS.c)tStart(i);return;}
+  if('th' in b.dataset){tHint=!tHint;tRender();}
+  if('tskip' in b.dataset){r.st='skip';tSave();tRender();}
+  if('tagain' in b.dataset){r.st='';r.ans='';tStart(TS.c);}
+  if('tn' in b.dataset)tStart(TS.c+1);
+  if('tfin' in b.dataset){TS.fin=true;tSave();tRender();$('tend').scrollIntoView({behavior:'smooth',block:'nearest'});}
+  if(b.dataset.tr){r.rate=+b.dataset.tr;tSave();tRender();}
+  if(b.dataset.ta){r.ans=b.dataset.ta;r.st='done';tSave();tRender();}});
+ $('treset').addEventListener('click',()=>{TS={c:0,r:TASKS.map(()=>({st:'',rate:0,note:'',ans:''}))};tStart(0);});}
+
 const fromHash=()=>{const k=decodeURIComponent(location.hash.slice(1));if(isHP(k)){startHP(k);return true;}if(SCN.some(x=>x[0]===k)){path(k);return true;}return false;};
 addEventListener('hashchange',fromHash);
-if(!fromHash())render();
+if(TEST)tStart(TS.c);else if(!fromHash())render();
 }
 </script>
 </body>
