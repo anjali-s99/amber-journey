@@ -644,7 +644,7 @@ function sheetHTML(){if(!S.sheet)return'';let h='',inner='';
 const HPS=['happy','hpx'],isHP=k=>HPS.includes(k),TT=()=>SC==='hpx'?17:15,STG=['Start','Choose item','Send it back','Track'];
 const SST={orders:0,lock:3,account:0,hub:0,guest:0,how:0,order:0,pdp:0,select:1,swap:1,method:2,slot:2,store:2,review:2,label:2,returns:3,track:3,breakdown:3};
 const NAMES={orders:'Your Orders',lock:'Notifications',account:'Account',hub:'Returns hub',guest:'Guest start',how:'How returns work',order:'Order details',select:'Return items',swap:'Swap summary',method:'Return method',slot:'Pick-up slot',store:'In-store drop-off',review:'Review',label:'QR label',returns:'Your returns',track:'Return details',breakdown:'Refund breakdown',pdp:'Product page'};
-const st_=(n,s,ask,better,why,target)=>({n,s,ask,better,why,target});
+const st_=(n,s,ask,better,why,target)=>({n,s,ask,better,why:'',target});
 function cur(){const sc=S.scr,ex=S.mode==='exchange',X=SC==='hpx',o=X?2:0;
  if(sc==='account')return st_(1,0,'Tap “Orders”','The Returns tile becomes Returns & Exchanges, without promoting returns on the account page.','3,029 policy and how-to calls: 40% of all queries.','.tile[data-v=orders]');
  if(sc==='orders')return st_(2,0,'Tap “View / Track Order” on the first order','Each order now says how long it can be returned, and older ones say when the window closed.','“It’s not showing up in my orders within the app.”','[data-a=go][data-v=order]');
@@ -695,7 +695,7 @@ returns:[['Refund chases within the window','1,289']],
 track:[['Refund-delay complaints','513'],['Collection-delay complaints','622'],['Calls to cancel or change a return','277']],
 breakdown:[['Refund contacts','28% of return contacts'],['Refund-delay complaints','513']],
 pdp:[['Returns for size','32% of returns'],['“Runs small” refunds','18.2% of refund value']]};
-const mxHTML=k=>{k=k==='method'&&S.mode==='exchange'?'methodx':k==='track'&&S.missed?'trackm':k;return MX[k]?`<div class="mx"><b>Metrics it moves</b><ul>${MX[k].map(m=>`<li>${m[0]}<span>Today: ${m[1]}</span></li>`).join('')}</ul></div>`:'';};
+const mxHTML=k=>{k=k==='method'&&S.mode==='exchange'?'methodx':k==='track'&&S.missed?'trackm':k;return MX[k]?`<div class="mx"><b>Metrics it moves</b><ul>${MX[k].map(m=>`<li>${m[0]}</li>`).join('')}</ul></div>`:'';};
 let lastKey='';
 function renderGuide(){if(TEST){tRender();return;}
  const OT=SCN.filter(x=>!isHP(x[0]));$('scl').innerHTML=`<div class="scn-h">Happy paths</div><div class="hpg">${SCN.filter(x=>isHP(x[0])).map(x=>`<button class="hpc ${SC===x[0]?'on':''}" data-sc="${x[0]}" aria-pressed="${SC===x[0]}"><span class="hpt">${x[1]}${x[0]==='happy'?'<span class="dft">Default</span>':''}</span><span class="hps">${x[2]}</span><span class="hps">${x[0]==='hpx'?17:15} guided steps</span></button>`).join('')}</div>
@@ -708,7 +708,7 @@ function renderGuide(){if(TEST){tRender();return;}
  $('journey').innerHTML=STG.map((s,i)=>`<li class="${i<stg?'done':i===stg?'now':''}"><button data-stage="${i}"><span>${i+1}</span>${s}</button></li>`).join('');
  const back=`<button class="tb" data-t="back" ${S.hist.length?'':'disabled'}>‹ Back</button>`;
  if(c)$('step').innerHTML=`<div class="sc-top"><span>Step ${c.n} of ${TT()}</span><span>${STG[c.s]}</span></div><div class="prog"><i style="width:${c.n/TT()*100}%"></i></div><h2>${c.ask}</h2><p><b>What’s better:</b> ${c.better}</p>${mxHTML(S.scr)}${c.why?`<p class="why">${c.why}</p>`:''}<div class="tnav">${back}${c.target?'<button class="tb pri" data-t="next">Next ›</button>':'<button class="tb pri" data-t="restart">Start over</button>'}</div>`;
- else{const n=NOTES[S.scr];$('step').innerHTML=`<div class="sc-top"><span>Exploring: ${NAMES[S.scr]}</span><span>${STG[stg]}</span></div><div class="prog"><i style="width:0"></i></div><h2>${n[1]}</h2><p>${n[2]}</p>${mxHTML(S.scr)}<p class="why">${n[3]}</p><div class="tnav">${back}<button class="tb pri" data-t="restart">Restart the walkthrough</button></div>`;}
+ else{const n=NOTES[S.scr];$('step').innerHTML=`<div class="sc-top"><span>Exploring: ${NAMES[S.scr]}</span><span>${STG[stg]}</span></div><div class="prog"><i style="width:0"></i></div><h2>${n[1]}</h2><p>${n[2]}</p>${mxHTML(S.scr)}<div class="tnav">${back}<button class="tb pri" data-t="restart">Restart the walkthrough</button></div>`;}
  const el=c&&c.target?$('scr').querySelector(c.target):null;
  if(el){el.classList.add('hint');const key=S.scr+c.n+c.target;if(key!==lastKey){lastKey=key;const bd=$('bd');if(bd&&bd.contains(el)){const r=el.getBoundingClientRect(),b=bd.getBoundingClientRect();if(r.top<b.top+10||r.bottom>b.bottom-10)bd.scrollTop+=r.top-b.top-b.height/2+r.height/2;}}}}
 const SCN=[
