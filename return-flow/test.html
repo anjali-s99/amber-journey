@@ -305,11 +305,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brown);outline-
 .t-end h2{font:600 20px/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 8px}.t-end p{margin:0 0 16px;color:var(--mute)}
 .t-foot{margin-top:8px}
 html.test .panel{display:none}html.test .tpanel{display:block!important}
-.mx{margin:8px 0 12px;padding:12px 16px;border-radius:10px;background:light-dark(#f6f2ec,#1d1915);border:1px solid var(--line)}
-.mx b{display:block;font-size:12.5px;color:var(--brown);font-weight:600;margin-bottom:4px}
-.mx ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.mx li{display:flex;justify-content:space-between;gap:16px;font-size:13.5px}
-.mx li span{color:var(--mute);text-align:right;white-space:nowrap}
-@media(max-width:900px){.mx li{flex-direction:column;gap:0}.mx li span{text-align:left;white-space:normal}}
 html.test .wrap{max-width:1080px}
 html.test .phone-col{position:sticky;top:16px}
 </style>
@@ -674,41 +669,19 @@ function cur(){const sc=S.scr,ex=S.mode==='exchange',X=SC==='hpx',o=X?2:0;
  if(sc==='breakdown'&&S.which==='new')return st_(15+o,3,'That’s the whole '+(X?'exchange':'return'),X?'Try the Return happy path above, or another scenario such as a sold-out size.':'Try the Exchange happy path above, or another scenario such as a missed pick-up.','',null);
  return null;}
 function startHP(k){SC=k;const pay=S.pay;S=fresh();S.pay=pay;lastKey='';render();}
-const MX={
-account:[['Returns policy and how-to queries','3,029 · 40% of queries']],
-orders:[['Returns raised by agents','2,072'],['Returns policy and how-to queries','3,029']],
-order:[['Returns policy and how-to queries','3,029'],['Returns raised by agents','2,072']],
-hub:[['Returns raised by agents','2,072'],['“Cannot return online” complaints','129']],
-guest:[['Returns raised by agents','2,072'],['“Cannot return online” complaints','129']],
-how:[['Returns policy and how-to queries','3,029 · 40% of queries']],
-select:[['Returns with a reason captured','58%'],['Fit returns kept as exchanges','none today · AED 22.5M fit refunds']],
-swap:[['Fit returns kept as exchanges','none today · AED 22.5M fit refunds'],['Exchange calls','1,188 in-store exchange calls']],
-method:[['Refund contacts','28% of return contacts'],['Refunds taken as store credit','not tracked yet']],
-methodx:[['Collection-delay complaints','622 · 49% of complaints'],['Fit returns kept as exchanges','none today · AED 22.5M fit refunds']],
-trackm:[['Collection-delay complaints','622 · 49% of complaints'],['Calls to cancel or change a return','277']],
-slot:[['Collection-delay complaints','622 · 49% of complaints'],['Calls to cancel or change a return','277']],
-store:[['Missing-label complaints','236'],['Collection-delay complaints','622']],
-review:[['Refund chases within the window','1,289']],
-label:[['Missing-label complaints','236']],
-lock:[['Refund chases within the window','1,289'],['Refund contacts','28% of return contacts']],
-returns:[['Refund chases within the window','1,289']],
-track:[['Refund-delay complaints','513'],['Collection-delay complaints','622'],['Calls to cancel or change a return','277']],
-breakdown:[['Refund contacts','28% of return contacts'],['Refund-delay complaints','513']],
-pdp:[['Returns for size','32% of returns'],['“Runs small” refunds','18.2% of refund value']]};
-const mxHTML=k=>{k=k==='method'&&S.mode==='exchange'?'methodx':k==='track'&&S.missed?'trackm':k;return MX[k]?`<div class="mx"><b>Metrics it moves</b><ul>${MX[k].map(m=>`<li>${m[0]}</li>`).join('')}</ul></div>`:'';};
 let lastKey='';
 function renderGuide(){if(TEST){tRender();return;}
  const OT=SCN.filter(x=>!isHP(x[0]));$('scl').innerHTML=`<div class="scn-h">Happy paths</div><div class="hpg">${SCN.filter(x=>isHP(x[0])).map(x=>`<button class="hpc ${SC===x[0]?'on':''}" data-sc="${x[0]}" aria-pressed="${SC===x[0]}"><span class="hpt">${x[1]}${x[0]==='happy'?'<span class="dft">Default</span>':''}</span><span class="hps">${x[2]}</span><span class="hps">${x[0]==='hpx'?17:15} guided steps</span></button>`).join('')}</div>
  <div class="scn-h" style="margin:16px 0 8px">Other scenarios</div><div class="sco">${OT.map(x=>`<button class="${SC===x[0]?'on':''}" data-sc="${x[0]}" aria-pressed="${SC===x[0]}" title="${x[2]}">${x[1]}</button>`).join('')}</div>`;
  $('journey').style.display=isHP(SC)?'':'none';
  if(!isHP(SC)){const i=OT.findIndex(x=>x[0]===SC),sc=OT[i],n=NOTES[S.scr];
-  $('step').innerHTML=`<div class="sc-top"><span>Scenario ${i+1} of ${OT.length}</span><span>${NAMES[S.scr]}</span></div><div class="prog"><i style="width:${(i+1)/OT.length*100}%"></i></div><h2>${sc[1]}</h2><ol class="sst">${sc[3].map(x=>`<li>${x}</li>`).join('')}</ol><p class="why"><b>This screen:</b> ${n[1]}.</p>${mxHTML(S.scr)}<div class="tnav"><button class="tb" data-t="restartsc">Restart</button><button class="tb pri" data-t="nextsc">Next scenario ›</button></div>`;
+  $('step').innerHTML=`<div class="sc-top"><span>Scenario ${i+1} of ${OT.length}</span><span>${NAMES[S.scr]}</span></div><div class="prog"><i style="width:${(i+1)/OT.length*100}%"></i></div><h2>${sc[1]}</h2><ol class="sst">${sc[3].map(x=>`<li>${x}</li>`).join('')}</ol><p class="why"><b>This screen:</b> ${n[1]}.</p><div class="tnav"><button class="tb" data-t="restartsc">Restart</button><button class="tb pri" data-t="nextsc">Next scenario ›</button></div>`;
   return;}
  const c=cur(),stg=c?c.s:SST[S.scr];
  $('journey').innerHTML=STG.map((s,i)=>`<li class="${i<stg?'done':i===stg?'now':''}"><button data-stage="${i}"><span>${i+1}</span>${s}</button></li>`).join('');
  const back=`<button class="tb" data-t="back" ${S.hist.length?'':'disabled'}>‹ Back</button>`;
- if(c)$('step').innerHTML=`<div class="sc-top"><span>Step ${c.n} of ${TT()}</span><span>${STG[c.s]}</span></div><div class="prog"><i style="width:${c.n/TT()*100}%"></i></div><h2>${c.ask}</h2><p><b>What’s better:</b> ${c.better}</p>${mxHTML(S.scr)}${c.why?`<p class="why">${c.why}</p>`:''}<div class="tnav">${back}${c.target?'<button class="tb pri" data-t="next">Next ›</button>':'<button class="tb pri" data-t="restart">Start over</button>'}</div>`;
- else{const n=NOTES[S.scr];$('step').innerHTML=`<div class="sc-top"><span>Exploring: ${NAMES[S.scr]}</span><span>${STG[stg]}</span></div><div class="prog"><i style="width:0"></i></div><h2>${n[1]}</h2><p>${n[2]}</p>${mxHTML(S.scr)}<div class="tnav">${back}<button class="tb pri" data-t="restart">Restart the walkthrough</button></div>`;}
+ if(c)$('step').innerHTML=`<div class="sc-top"><span>Step ${c.n} of ${TT()}</span><span>${STG[c.s]}</span></div><div class="prog"><i style="width:${c.n/TT()*100}%"></i></div><h2>${c.ask}</h2><p><b>What’s better:</b> ${c.better}</p>${c.why?`<p class="why">${c.why}</p>`:''}<div class="tnav">${back}${c.target?'<button class="tb pri" data-t="next">Next ›</button>':'<button class="tb pri" data-t="restart">Start over</button>'}</div>`;
+ else{const n=NOTES[S.scr];$('step').innerHTML=`<div class="sc-top"><span>Exploring: ${NAMES[S.scr]}</span><span>${STG[stg]}</span></div><div class="prog"><i style="width:0"></i></div><h2>${n[1]}</h2><p>${n[2]}</p><div class="tnav">${back}<button class="tb pri" data-t="restart">Restart the walkthrough</button></div>`;}
  const el=c&&c.target?$('scr').querySelector(c.target):null;
  if(el){el.classList.add('hint');const key=S.scr+c.n+c.target;if(key!==lastKey){lastKey=key;const bd=$('bd');if(bd&&bd.contains(el)){const r=el.getBoundingClientRect(),b=bd.getBoundingClientRect();if(r.top<b.top+10||r.bottom>b.bottom-10)bd.scrollTop+=r.top-b.top-b.height/2+r.height/2;}}}}
 const SCN=[
