@@ -42,3 +42,12 @@ Options: A corner mini pill, B animated bottom pill, C bottom sheet, D centre mo
 ## In-app message use cases
 
 `in-app-use-cases/index.html` is the clickable prototype of the homepage in-app messages for seven use cases: new feature discovery, editorial, keep shopping for, delivery timeline updates, abandoned cart, price drop alert and the Bloomingdale's Beauty Box. Pick a use case on the left and a design option on the right, then tap through the message and its destination screen on the phone. Floating designs have settings for colour, transparency, shadow and position; sheets and modals follow the existing component. Tap outside a message to close it, then tap Home in the tab bar to show it again. The Bazaarvoice review in-apps card links to the review prototype. Brand names, prices and dates are placeholders.
+
+## Return Flow
+
+`return-flow/index.html` is the clickable prototype of the new returns and exchanges flow in the Bloomingdale's app. Pick a scenario beside the phone:
+
+- **Happy paths:** Return (watch, refund, pick-up) and Exchange (dress, new size, pick-up), each a guided walkthrough. Tap the button with the blue ring on the phone, or press Next.
+- **Other scenarios:** instant store credit, sold-out size, missed pick-up, courier on the way, in-store drop off, guest user, the Returns & Exchanges hub, fit advice on the product page and how returns work.
+
+When a screen depends on how the customer paid, a "Customer paid with" switch appears under the walkthrough. Customer, order, dates and stock are placeholders.
