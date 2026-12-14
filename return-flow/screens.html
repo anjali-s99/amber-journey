@@ -36,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 .zoom span{font-size:13px;color:var(--mute);min-width:44px;text-align:center}
 .canvas{flex:1;overflow:auto;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;cursor:grab;position:relative}
 .canvas.drag{cursor:grabbing;user-select:none}
-.board{position:relative;display:grid;grid-template-columns:120px repeat(17,232px);grid-template-rows:auto repeat(3,auto);column-gap:74px;row-gap:56px;padding:40px 60px 80px 30px;width:max-content}
+.board{position:relative;display:grid;grid-template-columns:120px repeat(15,232px);grid-template-rows:auto repeat(4,auto);column-gap:74px;row-gap:56px;padding:40px 60px 80px 30px;width:max-content}
 .band{grid-row:1;border-top:3px solid var(--ink);padding-top:8px;font:600 18px/1.2 "Inter Tight",Inter,sans-serif}
 .band small{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--mute);margin-top:2px;max-width:60ch}
 .lane{grid-column:1;font-size:13px;font-weight:600;color:var(--mute);padding-top:200px;line-height:1.35}
@@ -65,12 +65,12 @@ svg.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-
 </style>
 <header class="top">
  <div><h1>Returns &amp; exchanges: the flow, screen by screen</h1>
- <p>Return and Exchange are two distinct flows. The main path starts as a return, switches to an exchange when the reason is fit, and follows the exchange by pick-up. The return flow’s own screens (refund method and breakdown) sit below, with other routes and edge cases. Arrows are labelled where the customer makes a choice.</p>
+ <p>Return and Exchange are two separate flows, laid out as two happy paths that share the first three screens. The top row returns the watch for a refund by pick-up; the row below exchanges the gown for a new size by pick-up. Sheets, other entry points and edge cases sit underneath. Arrows are labelled where the customer makes a choice.</p>
  <div class="legend"><span><span class="tg u">Updated</span> existing app screen</span><span><span class="tg n">New</span> new, from existing components</span><span><span class="tg m">Original flow</span> unchanged from today</span>
  <span class="lk"><svg viewBox="0 0 34 8"><path d="M0 4h30" stroke="currentColor" stroke-width="1.8"/><path d="M27 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>next step</span><span class="lk"><svg viewBox="0 0 34 8"><path d="M0 4h30" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/></svg>opens a sheet / optional</span>
- <span><span class="hpk"></span>happy path</span>
+ <span><span class="hpk"></span>happy paths</span>
  <a href="./">Open the clickable prototype ›</a></div></div>
- <div class="zoom" aria-label="Zoom"><button id="hpt" aria-pressed="true">Happy path</button><button id="zo" aria-label="Zoom out">−</button><span id="zl">70%</span><button id="zi" aria-label="Zoom in">+</button><button id="zf">Fit height</button></div>
+ <div class="zoom" aria-label="Zoom"><button id="hpt" aria-pressed="true">Happy paths</button><button id="zo" aria-label="Zoom out">−</button><span id="zl">70%</span><button id="zi" aria-label="Zoom in">+</button><button id="zf">Fit height</button></div>
 </header>
 <div class="canvas" id="canvas"><div class="board" id="board"></div></div>
 <div class="hint">Drag to pan · scroll to move · zoom with − / +</div>
@@ -369,7 +369,7 @@ const retBits=i=>{const r=S.rsn[i.id],fit=(r==='small'||r==='large')&&exOK(i);
 const exPick=i=>{const cur=S.swap[i.id]||i.size,cc=S.col[i.id]||i.col;
  return `<div class="pl" style="display:flex;justify-content:space-between;align-items:baseline"><span class="t2">New size</span><span class="u b">Size Guide</span></div>
  <button class="select ps" data-a="ssheet" data-v="${i.id}">${cur===i.size?'<span class="ph">Select a size</span>':`<span>${cur}${cur===i.up?' · Suggested':''}</span>`}${I.down}</button>
- <div class="fitl">Runs small. We suggest size ${i.up} for you.${S.notified?' We’ll tell you when XS is back.':''}</div>`;};
+ <div class="fitl">Runs small. We suggest size ${i.up} for you.</div>`;};
 const bagCard=(i,can,ex)=>{const q=qn(i),mx=i.ord||1;
  return `<div class="bc">${pimg(i.id)}<div style="flex:1"><div class="brand">${i.brand}</div><div class="pname">${i.name}</div>
  <div class="var" style="margin-top:8px">${vl(i)}</div>
@@ -414,7 +414,7 @@ guest:()=>['Start a Return',`<div class="pad"><div class="ttl">No account? No pr
  `<button class="btn" data-a="guestgo">Find My Order</button>`,true],
 
 how:()=>['How Returns Work',`<div class="pad">`+[['Start within 30 days','In the app, or as a guest'],['Pick-up or drop-off','Book a slot or visit a store'],['Quality check','Within 48h of arrival'],['Refund or exchange','Back to how you paid']].map((s,i)=>`<div style="display:flex;gap:16px;margin-bottom:24px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px">${i+1}</span><div><div class="b" style="font-size:15px">${s[0]}</div><div class="t2" style="font-size:13px">${s[1]}</div></div></div>`).join('')+
- `<div class="info">${I.info}<span>Opened beauty, earrings and Final Sale items can’t be returned.</span></div></div>`,'',true],
+ `<div class="info">${I.info}<span>Opened beauty, jewellery and Final Sale items can’t be returned.</span></div></div>`,'',true],
 
 order:()=>['Order Details',`<div class="pad" style="padding-bottom:16px"><div class="meta">Order ID: <b>BAE18497222</b><br><span class="t2">Order placed on 16 November 2026</span></div></div>
  <div class="grey" style="padding:16px 16px">${policy()}
@@ -560,7 +560,7 @@ function sheetHTML(){if(!S.sheet)return'';let h='',inner='';
   ${!ed?`<div class="sm t2" style="margin-top:8px">${!it.ok?'Non-returnable item.':it.one?'One size, so it can’t be exchanged.':'What you ordered. To change it, use the Exchange tab.'}</div>`:''}</div>
   <div style="border-top:1px solid #dcdcdc;margin-top:24px;padding:16px 16px 0"><button class="btn" data-a="close">${ed?'Update Exchange':'Done'}</button>
   <div class="sm t2" style="margin-top:8px">Product ID: ${PID[it.id]}</div><button class="lnk" data-a="toast" data-v="Opens the full product page.">View More Details</button></div>`;}
- if(S.sheet==='size'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.swap[it.id]||it.size,sug=S.mode==='exchange'?it.up:(S.rsn[it.id]==='large'?it.down:it.up);h='Choose a Size';inner=`<div class="rlist">${SIZES.map(z=>`<button class="${cur===z[0]?'on':''}" ${z[2]?`data-a="pick" data-v="${it.id}|${z[0]}"`:`data-a="notifyme" data-v="${z[0]}" style="color:#aaa"`}>${z[0]}<span class="rt ${z[1]==='1 left'?'red':''}">${z[0]===it.size?'Your size':z[2]?z[1]+(z[0]===sug?' · Suggested':''):(S.notified?'✓ We’ll notify you':'Sold out · Notify me')}</span></button>`).join('')}</div>`;}
+ if(S.sheet==='size'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.swap[it.id]||it.size,sug=S.mode==='exchange'?it.up:(S.rsn[it.id]==='large'?it.down:it.up);h='Choose a Size';inner=`<div class="rlist">${SIZES.filter(z=>!(S.mode==='exchange'&&z[0]===it.size)).map(z=>`<button class="${cur===z[0]?'on':''}" ${z[2]?`data-a="pick" data-v="${it.id}|${z[0]}"`:'disabled'}>${z[0]}<span class="rt ${z[1]==='1 left'?'red':''}">${z[0]===it.size?'Your size':z[2]?z[1]+(z[0]===sug?' · Suggested':''):'Sold out'}</span></button>`).join('')}</div>`;}
  if(S.sheet==='color'){const it=ITEMS.find(x=>x.id===S.rItem),cur=S.col[it.id]||it.col;h='Choose a Color';inner=`<div class="rlist">${COLS.map(c=>`<button class="${cur===c[0]?'on':''}" data-a="pickc" data-v="${it.id}|${c[0]}" ${c[2]?'':'disabled'}><span class="swr" style="background:${c[1]}"></span>${c[0]}<span class="rt">${c[0]===it.col?'Your color':c[2]?'In stock':'Sold out'}</span></button>`).join('')}</div>`;}
  if(S.sheet==='addr'){h='Choose a Pick-up Address';inner=`<div style="display:flex;justify-content:space-between;padding:16px 16px 8px"><span class="b" style="font-size:15px">Saved Addresses</span><button class="lnk s" style="padding:0;min-height:0" data-a="toast" data-v="Add Address isn’t part of this prototype">Add Address</button></div>${ADDR.map((a,k)=>opt(S.addr===k,'addr',k,`<span style="display:grid;gap:8px"><span class="b">${a[0]}</span><span class="t2">${a[1]}</span><span class="t2" style="line-height:18px">${a[2]}</span>${k===0?'<span><span class="tagx">Default address</span></span>':''}</span>`)).join('')}`;}
  if(S.sheet==='cancel'){h='Cancel Return?';inner=`<div class="pad"><p style="margin:0 0 16px;font-size:13.5px">Nothing will be collected.</p><div style="display:grid;gap:8px"><button class="btn" data-a="docancel">Yes, Cancel Return</button><button class="btn o" data-a="close">Keep My Return</button></div></div>`;}
@@ -582,61 +582,73 @@ function frame(){if(S.scr==='lock')return lock();const [t,b,f,bk,tail]=SCR[S.scr
  const inner=`${hd}<div class="bd">${b}</div>${f?`<div class="ft">${f}</div>`:''}${tail||''}`;
  return `<div class="phone"><div class="app${modal?' modal':''}"><div class="sb"><span>9:41</span><span style="display:flex;align-items:center">${SB}</span></div>${modal?`<div class="sheetwrap"><div class="grab"></div>${inner}</div>`:inner}${sheetHTML()}</div></div>`;}
 
-const BANDS=[[1,3,'1 · Start','Find the order and see the policy'],[4,7,'2 · Choose item','Reason for every item; fit becomes a swap'],[8,11,'3 · Send it back','A real slot or a store, then a QR label'],[12,17,'4 · Track & refund','Named stages, live courier, refund breakdown']];
-const LANES=[['Happy path','Return → exchange instead → pick-up → exchange complete'],['Alternatives & sheets','Other entry points, choices and pop-up sheets'],['Other routes & edge cases','In-store, guest, cancel, Tabby']];
+const BANDS=[[1,3,'1 · Start','Find the order and see the policy'],[4,6,'2 · Choose item','Return: item and reason · Exchange: item and new size'],[7,10,'3 · Send it back','Method, a real slot or a store, then a QR label'],[11,15,'4 · Track','Named stages, live courier, then the breakdown']];
+const LANES=[['Return','Watch · refund · pick-up'],['Exchange','Gown · new size · pick-up'],['Sheets & alternatives','Other entry points, choices and pop-up sheets'],['Other routes & edge cases','In-store, guest, policy, cancel']];
+const last=()=>stages().length-1;
 /* id, screen, col, row, name, note, tag, setup, entry-label */
 const N=[
  ['acc','account',1,1,'Account','The Returns tile becomes Returns & Exchanges.','u',()=>{S.hist=[];},'Start here'],
  ['ord','orders',2,1,'Your Orders','Unchanged list, now with “Returnable until” on each order.','m',()=>{}],
  ['det','order',3,1,'Order Details','Policy banner; the button becomes “Return / Exchange”.','u',()=>{}],
- ['sel','select',4,1,'Return Item(s)','Return flow: item, quantity and reason. No size controls.','u',()=>{S.mode='return';S.sel={dress:true};}],
- ['rsn','select',5,1,'Return Reason','The existing picker, now required for every item.','u',()=>{S.mode='return';S.sel={dress:true};S.sheet='reason';S.rItem='dress';}],
- ['nud','select',6,1,'Fit → Exchange instead','A fit reason offers the exchange in one tap.','n',()=>{S.mode='return';S.sel={dress:true};S.rsn={dress:'small'};}],
- ['exi','select',7,1,'Exchange Item(s)','Exchange flow: suggested size preselected, any size in stock.','n',()=>{demo();S.ack={};}],
- ['sws','swap',8,1,'Exchange Summary','What goes back, what arrives, AED 0, size held for 48h.','n',()=>{demo();}],
- ['met','method',9,1,'Exchange Method','Courier swaps at your door, or swap in store.','u',()=>{demo();}],
- ['slt','slot',10,1,'Schedule Pick-up','A day and a 4-hour window. Courier calls 30 min before.','n',()=>{demo();}],
- ['rev','review',11,1,'Review Exchange','Items, new size and slot before submitting.','n',()=>{demo();}],
- ['lbl','label',12,1,'Return Label','QR instead of a printed label. Emailed, and can go to Wallet.','n',()=>{demo();S.sub=true;}],
- ['yrs','returns',13,1,'Your Returns','Named status, next date and progress on every card.','u',()=>{demo();S.sub=true;}],
- ['trk','track',14,1,'Details · booked','The existing stepper plus a named, dated timeline.','u',()=>{demo();S.sub=true;S.stage=0;}],
- ['cou','track',15,1,'Courier on the way','Live ETA on the day, with call and reschedule.','n',()=>{demo();S.sub=true;S.stage=1;}],
- ['don','track',16,1,'Exchange complete','Every step done and dated.','u',()=>{demo();S.sub=true;S.stage=5;}],
- ['brk','breakdown',17,1,'Exchange Breakdown','What went back and what arrived, AED 0.','n',()=>{demo();S.sub=true;S.stage=5;S.which='new';}],
- ['pdp','pdp',1,2,'Product page','Before purchase: returnable line and size advice.','n',()=>{S.hist=[];},'Before purchase'],
- ['hub','hub',2,2,'Returns & Exchanges hub','Every eligible item, with Return or Exchange.','n',()=>{S.tab='start';}],
- ['rme','method',9,2,'Return Method','Return flow: pick-up or store, and the refund: store credit now, or how you paid.','u',()=>{redemo();}],
- ['adr','slot',10,2,'Choose a Pick-up Address','The existing saved-address sheet.','m',()=>{demo();S.sheet='addr';}],
- ['ntf','lock',14,2,'Step notifications','A push (and email) at every stage.','n',()=>{demo();S.sub=true;}],
- ['rsc','slot',15,2,'Reschedule pick-up','Same slot picker, open until 8am on the day.','n',()=>{demo();S.sub=true;S.resched=true;}],
- ['mis','track',16,2,'Pick-up missed','One-tap rebook, another time, or a store.','n',()=>{demo();S.sub=true;S.missed=true;}],
- ['rbk','breakdown',17,2,'Refund Breakdown','Return flow: per-item result, total and bank reference.','n',()=>{redemo();S.sub=true;S.stage=5;S.which='new';},'Return flow'],
- ['gst','guest',2,3,'Guest start','Order number plus email or mobile.','n',()=>{},'From the delivery email or SMS'],
- ['how','how',3,3,'How Returns Work','One policy in four steps.','n',()=>{}],
- ['oos','select',7,3,'Choose a Size','The size modal, as on the product page: stock for every size, sold out greyed.','n',()=>{demo();S.sheet='size';S.rItem='dress';}],
- ['mpd','order',8,3,'Mini PDP','Tap colour or size on any product card. Editable in the exchange flow, read-only elsewhere.','n',()=>{demo();S.scr='select';S.sheet='mpdp';S.rItem='dress';}],
- ['sto','store',10,3,'In-Store','Stores are selectable, with hours. Swap at the counter.','u',()=>{demo();S.method='store';}],
- ['rvs','review',11,3,'Review · drop-off','Store and items before submitting.','n',()=>{demo();S.method='store';}],
- ['lbs','label',12,3,'Return Label · store','Show the QR at the counter.','n',()=>{demo();S.method='store';S.sub=true;}],
- ['can','track',15,3,'Cancel request','Self-serve cancel before collection.','n',()=>{demo();S.sub=true;S.sheet='cancel';}],
- ['cnd','track',16,3,'Cancelled','A clear end state, with a way to start again.','n',()=>{demo();S.sub=true;S.cancel=true;}],
- ['tab','breakdown',17,3,'Tabby refund in check','The next instalment is paused until refunded.','n',()=>{S.which='tabby';},'Same screen, Tabby order']];
-const SCROLL={nud:130,exi:170,oos:210};
-const E=[['acc','ord','Orders'],['ord','det'],['det','sel','Return / Exchange'],['sel','rsn','',1],['rsn','nud','Runs small'],['nud','exi','Exchange instead'],['exi','sws'],['sws','met'],['met','slt','Pick-up'],['slt','rev'],['rev','lbl','Submit'],['lbl','yrs'],['yrs','trk'],['trk','cou','On the day'],['cou','don','Swapped'],['don','brk'],
- ['acc','hub','Returns tile'],['hub','sel','Return'],['nud','rme','Keep returning',0,1],['rme','slt'],['slt','adr','Change',1],['trk','ntf','',1],['cou','rsc','Reschedule'],['cou','mis','No-show'],['trk','can','Cancel'],['can','cnd','Confirm'],
- ['gst','det','Find my order'],['det','how','',1],['exi','oos','Select a size',1],['exi','mpd','Color / size',1],['met','sto','In-store'],['sto','rvs'],['rvs','lbs','Submit'],['lbs','yrs'],['pdp','acc','',1]];
+ ['sel','select',4,1,'Return Item(s)','Only returnable items are listed. No size controls.','u',()=>{S.mode='return';S.sel={watch:true};}],
+ ['rsn','select',5,1,'Return Reason','The existing picker, now required for every item.','u',()=>{S.mode='return';S.sel={watch:true};S.sheet='reason';S.rItem='watch';}],
+ ['rdy','select',6,1,'Reason chosen','Reason and quantity set, ready to continue.','u',()=>{S.mode='return';S.sel={watch:true};S.rsn={watch:'expect'};}],
+ ['rme','method',7,1,'Return Method','Pick-up or store, both free, and the refund: store credit now, or how you paid.','u',()=>{redemo();}],
+ ['rsl','slot',8,1,'Schedule Pick-up','A day and a 4-hour window. Courier calls 30 min before.','n',()=>{redemo();}],
+ ['rrv','review',9,1,'Review Return','Items, slot, refund amount and where it goes.','n',()=>{redemo();}],
+ ['rlb','label',10,1,'Return Label','QR instead of a printed label. Emailed, and can go to Wallet.','n',()=>{redemo();S.sub=true;}],
+ ['ryr','returns',11,1,'Your Returns','Named status, next date and progress on every card.','u',()=>{redemo();S.sub=true;}],
+ ['rtk','track',12,1,'Details · booked','The existing stepper plus a named, dated timeline.','u',()=>{redemo();S.sub=true;S.stage=0;}],
+ ['rco','track',13,1,'Courier on the way','Live ETA on the day, with call and reschedule.','n',()=>{redemo();S.sub=true;S.stage=1;}],
+ ['rdn','track',14,1,'Refunded','Every step done and dated, refund sent.','u',()=>{redemo();S.sub=true;S.stage=last();}],
+ ['rbk','breakdown',15,1,'Refund Breakdown','Per-item result, total and bank reference.','n',()=>{redemo();S.sub=true;S.stage=last();S.which='new';}],
+ ['exi','select',4,2,'Exchange Item(s)','Exchange tab: only exchangeable items, suggested size preselected.','n',()=>{demo();S.ack={};}],
+ ['oos','select',5,2,'Choose a Size','The size modal, as on the product page: stock for every size, sold out greyed.','n',()=>{demo();S.sheet='size';S.rItem='dress';}],
+ ['sws','swap',6,2,'Exchange Summary','What goes back, what arrives, AED 0, size held for 48h.','n',()=>{demo();}],
+ ['met','method',7,2,'Exchange Method','Courier swaps at your door, or swap in store.','u',()=>{demo();}],
+ ['slt','slot',8,2,'Schedule Pick-up','The courier brings the new size and takes the old one.','n',()=>{demo();}],
+ ['rev','review',9,2,'Review Exchange','Items, new size and slot before submitting.','n',()=>{demo();}],
+ ['lbl','label',10,2,'Exchange Label','Show the QR to the courier.','n',()=>{demo();S.sub=true;}],
+ ['yrs','returns',11,2,'Your Returns','The exchange appears with its own status.','u',()=>{demo();S.sub=true;}],
+ ['trk','track',12,2,'Details · booked','Named, dated timeline for the exchange.','u',()=>{demo();S.sub=true;S.stage=0;}],
+ ['cou','track',13,2,'Courier on the way','Live ETA on the day, with call and reschedule.','n',()=>{demo();S.sub=true;S.stage=1;}],
+ ['don','track',14,2,'Exchange complete','Every step done and dated.','u',()=>{demo();S.sub=true;S.stage=last();}],
+ ['brk','breakdown',15,2,'Exchange Breakdown','What went back and what arrived, AED 0.','n',()=>{demo();S.sub=true;S.stage=last();S.which='new';}],
+ ['pdp','pdp',1,3,'Product page','Before purchase: returnable line and size advice.','n',()=>{S.hist=[];},'Before purchase'],
+ ['hub','hub',2,3,'Returns & Exchanges hub','Every eligible item, with Return or Exchange.','n',()=>{S.tab='start';}],
+ ['mpd','order',5,3,'Mini PDP','Tap colour or size on any product card. Editable in the exchange flow, read-only elsewhere.','n',()=>{demo();S.scr='select';S.sheet='mpdp';S.rItem='dress';}],
+ ['nud','select',6,3,'Fit → Exchange instead','In the return flow, a fit reason offers the exchange in one tap.','n',()=>{S.mode='return';S.sel={dress:true};S.rsn={dress:'small'};}],
+ ['adr','slot',8,3,'Choose a Pick-up Address','The existing saved-address sheet.','m',()=>{demo();S.sheet='addr';}],
+ ['ntf','lock',12,3,'Step notifications','A push (and email) at every stage.','n',()=>{demo();S.sub=true;}],
+ ['rsc','slot',13,3,'Reschedule pick-up','Same slot picker, open until 8am on the day.','n',()=>{demo();S.sub=true;S.resched=true;}],
+ ['mis','track',14,3,'Pick-up missed','One-tap rebook, another time, or a store.','n',()=>{demo();S.sub=true;S.missed=true;}],
+ ['gst','guest',2,4,'Guest start','Order number plus email or mobile.','n',()=>{},'From the delivery email or SMS'],
+ ['how','how',3,4,'How Returns Work','One policy in four steps.','n',()=>{}],
+ ['sto','store',8,4,'In-Store','Stores are selectable, with hours. Swap at the counter.','u',()=>{demo();S.method='store';}],
+ ['rvs','review',9,4,'Review · drop-off','Store and items before submitting.','n',()=>{demo();S.method='store';}],
+ ['lbs','label',10,4,'Label · store','Show the QR at the counter.','n',()=>{demo();S.method='store';S.sub=true;}],
+ ['can','track',13,4,'Cancel request','Self-serve cancel before collection.','n',()=>{demo();S.sub=true;S.sheet='cancel';}],
+ ['cnd','track',14,4,'Cancelled','A clear end state, with a way to start again.','n',()=>{demo();S.sub=true;S.cancel=true;}]];
+const SCROLL={nud:130,exi:170,sel:150,rsn:150,rdy:150};
+const HPR=['acc','ord','det','sel','rsn','rdy','rme','rsl','rrv','rlb','ryr','rtk','rco','rdn','rbk'];
+const HPX=['acc','ord','det','exi','oos','sws','met','slt','rev','lbl','yrs','trk','cou','don','brk'];
+const HP=[...new Set([...HPR,...HPX])];
+const nxt=(a,b)=>[HPR,HPX].some(P=>P.includes(a)&&P.indexOf(b)===P.indexOf(a)+1);
+const E=[['acc','ord','Orders'],['ord','det'],['det','sel','Return / Exchange'],['sel','rsn','',1],['rsn','rdy','Reason'],['rdy','rme','Continue'],['rme','rsl','Pick-up'],['rsl','rrv'],['rrv','rlb','Submit'],['rlb','ryr'],['ryr','rtk'],['rtk','rco','On the day'],['rco','rdn','Refunded'],['rdn','rbk'],
+ ['det','exi','Exchange tab'],['exi','oos','Size',1],['oos','sws','Continue'],['sws','met'],['met','slt','Pick-up'],['slt','rev'],['rev','lbl','Submit'],['lbl','yrs'],['yrs','trk'],['trk','cou','On the day'],['cou','don','Swapped'],['don','brk'],
+ ['acc','hub','Returns tile',0,1],['exi','mpd','Colour / size',1,1],['rsn','nud','Runs small'],['slt','adr','Change',1],['trk','ntf','',1],['cou','rsc','Reschedule'],['cou','mis','No-show'],
+ ['gst','det','Find my order'],['det','how','',1],['met','sto','In-store'],['sto','rvs'],['rvs','lbs','Submit'],['trk','can','Cancel'],['can','cnd','Confirm'],['pdp','acc','',1]];
 let num=0;const board=document.getElementById('board');
-const HP=['acc','ord','det','sel','rsn','nud','exi','sws','met','slt','rev','lbl','yrs','trk','cou','don','brk'];
 board.innerHTML=BANDS.map(b=>`<div class="band" style="grid-column:${b[0]+1}/${b[1]+2}">${b[2]}<small>${b[3]}</small></div>`).join('')+
- LANES.map((l,i)=>`<div class="lane ${i===0?'hp':''}" style="grid-row:${i+2}">${l[0]}<small>${l[1]}</small></div>`).join('')+
- N.map(x=>{S=fresh();S.pay='card';S.hist=['x'];S.scr=x[1];x[7]();const n=x[3]===1?String(++num):'';
+ LANES.map((l,i)=>`<div class="lane ${i<2?'hp':''}" style="grid-row:${i+2}">${l[0]}<small>${l[1]}</small></div>`).join('')+
+ N.map(x=>{S=fresh();S.pay='card';S.hist=['x'];S.scr=x[1];x[7]();const n=x[3]===1?String(HPR.indexOf(x[0])+1):x[3]===2?String(HPX.indexOf(x[0])+1):'';
   return `<figure class="node ${HP.includes(x[0])?'hp':''}" id="n-${x[0]}" style="grid-column:${x[2]+1};grid-row:${x[3]+1}">${x[8]?`<span class="entry">${x[8]} ↓</span>`:''}<div class="frame">${frame()}</div><figcaption class="lab"><b>${n?`<span class="num">${n}</span>`:''}${x[4]}</b><p>${x[5]}</p><span class="tg ${x[6]}">${x[6]==='n'?'New':x[6]==='u'?'Updated':'Original flow'}</span></figcaption></figure>`;}).join('')+
  '<svg class="wires" id="wires"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="currentColor"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#2b6cff"/></marker></defs></svg>';
 for(const [id,y] of Object.entries(SCROLL)){const bd=document.querySelector('#n-'+id+' .bd');if(bd)bd.scrollTop=y;}
 function wires(){const svg=document.getElementById('wires');svg.setAttribute('width',board.scrollWidth);svg.setAttribute('height',board.scrollHeight);svg.style.color=getComputedStyle(document.documentElement).getPropertyValue('--wire');
  const box=id=>{const el=document.getElementById('n-'+id),f=el.querySelector('.frame');return{l:el.offsetLeft,t:el.offsetTop,w:f.offsetWidth,h:f.offsetHeight,b:el.offsetTop+el.offsetHeight,c:el.offsetLeft+f.offsetWidth/2,m:el.offsetTop+f.offsetHeight/2};};
  let out='';
- for(const [f,t,lab,dash,vf] of E){const A=box(f),B=box(t),hp=HP.includes(f)&&HP.includes(t)&&HP.indexOf(t)===HP.indexOf(f)+1?' hp':'';let d,lx,ly,anchor='middle';
+ for(const [f,t,lab,dash,vf] of E){const A=box(f),B=box(t),hp=nxt(f,t)?' hp':'';let d,lx,ly,anchor='middle';
   if(vf){const x1=A.c,y1=A.b+6,x2=B.l-6,y2=B.m;d=`M${x1} ${y1}V${y2}H${x2}`;out+=`<path d="${d}" class="${dash?'dash':''}${hp}" marker-end="url(#${hp?'ahb':'ah'})"/>`+(lab?`<text class="${hp}" x="${x1+8}" y="${y2-9}" text-anchor="start">${lab}</text>`:'');continue;}
   if(B.l===A.l){if(B.t>A.t){d=`M${A.c} ${A.b+6}V${B.t-8}`;ly=(A.b+B.t)/2;}else{d=`M${A.c} ${A.t-6}V${B.b+8}`;ly=(A.t+B.b)/2;}lx=A.c+10;anchor='start';}
   else if(B.l>A.l){const x1=A.l+A.w+4,x2=B.l-6,y1=A.m,y2=B.m;
