@@ -205,6 +205,16 @@ svg.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-
 .bl button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .bl span{color:#6e6e6e;font-weight:400}
 .brow{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.brow svg{width:16px;height:16px;flex:none}
+.csh img{display:block;width:100%;height:auto}
+.faq{padding-top:8px}.fq{border-bottom:1px solid #e3e3e3}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:16px 0;font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;color:#111;text-align:left;min-height:48px}
+.fq button svg{width:20px;height:20px;flex:none;transition:transform .2s}.fq.on button svg{transform:rotate(180deg)}
+.fq p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#111}
+.assist{background:#f6f6f6;padding:24px 32px 32px;margin-top:24px}.assist h4{margin:0 0 16px;font-size:22px;font-weight:600}
+.assist>p{margin:0 0 24px;font-size:15px;line-height:1.45}
+.arow{display:flex;gap:24px;align-items:flex-start;margin-bottom:24px;font-size:15px;line-height:1.45}.arow svg{width:28px;height:28px;flex:none}
+.arow .lnk{font-size:15px;color:#111;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
+.online{color:#3d7a52;font-weight:600}
 .nrb{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#111;margin-top:8px}.nrb svg{width:20px;height:20px;flex:none}.nrb.ok{color:var(--ok)}
 .bq{display:flex;align-items:center;gap:16px;margin-top:8px}
 .bq button{width:36px;height:36px;border-radius:50%;border:1.5px solid #111;background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
@@ -268,6 +278,10 @@ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 cat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 6h6M3 11h4M3 16h5"/><circle cx="15" cy="11" r="5"/><path d="M19 15l3 3"/></svg>',
 bagt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7h14v14H5z"/><path d="M9 7V5a3 3 0 016 0v2"/><circle cx="12" cy="14" r="2"/></svg>',
 des:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12l3-8 3 8M4 9h4M14 4h6l-6 8h6M9 20l6-6"/></svg>',
+chev:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-4.5 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>',
+mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M3 6l9 7 9-7M3 18l6.5-6M21 18l-6.5-6"/></svg>',
+phone:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5l3 4-2 2.2a12 12 0 0 0 6.8 6.8l2.2-2 4 3-1.6 2.6c-.6.9-1.7 1.3-2.7 1A17 17 0 0 1 3.9 8.8c-.3-1 .1-2.1 1-2.7z"/></svg>',
 noret:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><path d="M9 8h4.6a3.5 3.5 0 0 1 0 7H8.2"/><path d="M10.8 12.4 8.2 15l2.6 2.6"/><path d="M4.8 19.2 19.2 4.8"/></svg>',
 retok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><path d="M9 8h4.6a3.5 3.5 0 0 1 0 7H8.2"/><path d="M10.8 12.4 8.2 15l2.6 2.6"/></svg>',
 xch:'<svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.2"><path d="M2 5.5h11l-3-3M14 10.5H3l3 3"/></svg>',
@@ -361,7 +375,7 @@ const FLOW=[['1 · Start',[['account','Account'],['hub','Returns hub'],['guest',
  ['3 · Method & pick-up',[['method','Method'],['slot','Pick-up slot'],['store','Drop-off'],['review','Review'],['label','QR label']]],
  ['4 · Track & refund',[['returns','Your returns'],['track','Return details'],['breakdown','Refund breakdown']]],
  ['Before purchase',[['pdp','Product page']]]];
-const MODAL=['select','swap','method','slot','store','review'];
+const MODAL=['select','swap','method','slot','store','review','how'];
 
 /* components */
 const opt=(on,act,v,inner)=>`<button class="opt ${on?'on':''}" data-a="${act}" data-v="${v}"><span class="rdo"></span><span>${inner}</span></button>`;
@@ -417,8 +431,19 @@ guest:()=>['Start a Return',`<div class="pad"><div class="ttl">No account? No pr
  </div>`,
  `<button class="btn" data-a="guestgo">Find My Order</button>`,true],
 
-how:()=>['How Returns Work',`<div class="pad">`+[['Start within 30 days','In the app, or as a guest'],['Pick-up or drop-off','Book a slot or visit a store'],['Quality check','Within 48h of arrival'],['Refund or exchange','Back to how you paid']].map((s,i)=>`<div style="display:flex;gap:16px;margin-bottom:24px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px">${i+1}</span><div><div class="b" style="font-size:15px">${s[0]}</div><div class="t2" style="font-size:13px">${s[1]}</div></div></div>`).join('')+
- `<div class="info">${I.info}<span>Opened beauty, jewellery and Final Sale items can’t be returned.</span></div></div>`,'',true],
+how:()=>{const F=[
+ ['How do I exchange an item?','Go to Your Orders, open the order and tap <b>Return / Exchange</b>, then the <b>Exchange</b> tab. Pick the item and your new size. We hold the new size for you, and our courier swaps it at your door for free. One-size and non-returnable items can’t be exchanged.'],
+ ['I’ve received wrong or damaged items','Open the order, tap <b>Return / Exchange</b> and choose the reason that fits. Pick-up is free, and you can choose a refund, store credit or an exchange.'],
+ ['What is your refund policy?','When you return items, you choose how you’re refunded: instant store credit, or back to the payment method you used. Cash payments for online orders are refunded as a gift card you can use in store or online. Items can be returned within 30 days; your order shows the exact date. Opened beauty, jewellery and Final Sale items can’t be returned.'],
+ ['How do I return an item?','Open the order and tap <b>Return / Exchange</b>. Choose the items and a reason, then book a free pick-up slot or drop it off in store. Show the QR code to the courier or at the counter. We check the item within 48 hours of arrival and refund you straight after.'],
+ ['Can I exchange a gift item?','Yes. In Returns &amp; Exchanges, tap <b>Start with your order number</b> and enter the order number from the gift receipt. Gift returns are refunded as store credit.']];
+ const op=S.faq===undefined?2:S.faq;
+ return ['Returns',`<div class="csh"><img src="img/cs-returns.jpg" alt="Customer Service, Returns"></div>
+ <div class="pad faq">${F.map((f,i)=>`<div class="fq${i===op?' on':''}"><button data-a="faq" data-v="${i}" aria-expanded="${i===op}"><span>${f[0]}</span>${I.chev}</button>${i===op?`<p>${f[1]}</p>`:''}</div>`).join('')}</div>
+ <div class="assist"><h4>Need Assistance?</h4><p>Our Customer Care team is available from 10am - 10pm, 7 days a week.</p>
+ <div class="arow">${I.chat}<div><button class="lnk" data-a="toast" data-v="Chat isn’t part of this prototype.">Chat with us</button> <span class="online">● Online</span><br>Wait time <b>Approximate 5 minutes.</b></div></div>
+ <div class="arow">${I.mail}<div>Email us at <a class="lnk" href="mailto:help@bloomingdales.ae">help@bloomingdales.ae</a></div></div>
+ <div class="arow">${I.phone}<div>Call us <a class="lnk" href="mailto:help@bloomingdales.ae">help@bloomingdales.ae</a></div></div></div>`,'',true];},
 
 order:()=>['Order Details',`<div class="pad" style="padding-bottom:16px"><div class="meta">Order ID: <b>BAE18497222</b><br><span class="t2">Order placed on 16 November 2026</span></div></div>
  <div class="grey" style="padding:16px 16px">${policy()}
@@ -627,7 +652,7 @@ const N=[
  ['rsc','slot',13,3,'Reschedule pick-up','Same slot picker, open until 8am on the day.','n',()=>{demo();S.sub=true;S.resched=true;}],
  ['mis','track',14,3,'Pick-up missed','One-tap rebook, another time, or a store.','n',()=>{demo();S.sub=true;S.missed=true;}],
  ['gst','guest',2,4,'Guest start','Order number plus email or mobile.','n',()=>{},'From the delivery email or SMS'],
- ['how','how',3,4,'How Returns Work','One policy in four steps.','n',()=>{}],
+ ['how','how',3,4,'Returns help','Customer Service FAQs with the refund policy open, plus chat, email and phone.','u',()=>{}],
  ['sto','store',8,4,'In-Store','Stores are selectable, with hours. Swap at the counter.','u',()=>{demo();S.method='store';}],
  ['rvs','review',9,4,'Review · drop-off','Store and items before submitting.','n',()=>{demo();S.method='store';}],
  ['lbs','label',10,4,'Label · store','Show the QR at the counter.','n',()=>{demo();S.method='store';S.sub=true;}],
