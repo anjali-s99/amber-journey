@@ -236,6 +236,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brown);outline-
 .bl button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .bl span{color:#6e6e6e;font-weight:400}
 .brow{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.brow svg{width:16px;height:16px;flex:none}
+.nrb{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#111;margin-top:8px}.nrb svg{width:20px;height:20px;flex:none}
 .bq{display:flex;align-items:center;gap:16px;margin-top:8px}
 .bq button{width:36px;height:36px;border-radius:50%;border:1.5px solid #111;background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
 .bq button:disabled{border-color:#cfcfcf;color:#cfcfcf;cursor:default}.bq b{font-size:16px;font-weight:500;min-width:8px;text-align:center}
@@ -334,7 +335,7 @@ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 cat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 6h6M3 11h4M3 16h5"/><circle cx="15" cy="11" r="5"/><path d="M19 15l3 3"/></svg>',
 bagt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7h14v14H5z"/><path d="M9 7V5a3 3 0 016 0v2"/><circle cx="12" cy="14" r="2"/></svg>',
 des:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12l3-8 3 8M4 9h4M14 4h6l-6 8h6M9 20l6-6"/></svg>',
-noret:'<svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.2"><circle cx="8" cy="8" r="6.5"/><path d="M3.4 12.6l9.2-9.2M5.5 6.2A3 3 0 0 1 10.7 7M10.5 9.8A3 3 0 0 1 5.3 9"/></svg>',
+noret:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 5.3A9.2 9.2 0 1 1 3.1 11"/><path d="M2.9 4.6l3.4.6-.6 3.4"/><path d="M15.2 13.6a3.4 3.4 0 0 0-3.4-3.4H8.6"/><path d="M10.2 8.4l-1.8 1.8 1.8 1.8"/><path d="M4.6 19.4L19.4 4.6"/></svg>',
 xch:'<svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.2"><path d="M2 5.5h11l-3-3M14 10.5H3l3 3"/></svg>',
 mc:'<span class="pmi"><svg viewBox="0 0 28 18"><circle cx="11" cy="9" r="6.5" fill="#eb001b"/><circle cx="17" cy="9" r="6.5" fill="#f79e1b" fill-opacity=".9"/></svg></span>',
 gift:'<span class="pmi dk"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.1"><rect x="2" y="6" width="12" height="8"/><path d="M1.5 4h13v2h-13zM8 4v10M8 4C6 1 4 2 5 4M8 4c2-3 4-2 3 0"/></svg></span>',
@@ -440,7 +441,7 @@ const exPick=i=>{const cur=S.swap[i.id]||i.size,cc=S.col[i.id]||i.col;
 const bagCard=(i,can,ex)=>{const q=qn(i),mx=i.ord||1;
  return `<div class="bc">${pimg(i.id)}<div style="flex:1"><div class="brand">${i.brand}</div><div class="pname">${i.name}</div>
  <div class="var" style="margin-top:8px">${vl(i)}</div>
- ${!i.ok?`<div class="brow">${I.noret}<span>Non-Returnable</span></div><div class="sm t2" style="margin-top:4px">${i.why.replace('Not returnable: ','')}</div>`:!can?`<div class="brow">${I.noret}<span>One size, can’t be exchanged</span></div>`:''}
+ ${!i.ok?nrBadge(i):!can?`<div class="brow">${I.noret}<span>One size, can’t be exchanged</span></div>`:''}
  <div class="price">${aed(i.price)}</div>
  ${can?`<div class="bq"><button data-a="qty" data-v="${i.id}|-1" ${q<=1?'disabled':''} aria-label="Fewer">−</button><b>${q}</b><button data-a="qty" data-v="${i.id}|1" ${q>=mx?'disabled':''} aria-label="More">+</button><span class="sm t2">${mx} ordered</span></div>`:''}</div></div>`;};
 const vl=i=>`${i.col?`<button class="vlk" data-a="mpdp" data-v="${i.id}">${i.col}</button>`:''}<button class="vlk" data-a="mpdp" data-v="${i.id}">${i.size}</button>`;
@@ -454,6 +455,7 @@ function qr(seed){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;let c=
  return `<svg class="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="Return QR code">${c}${f(0,0)}${f(18,0)}${f(0,18)}</svg>`;}
 const mapSvg=k=>`<svg class="map" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice"><rect width="360" height="150" fill="#ecebe7"/><path d="M-10 40L370 120M60-10L140 160M250-10L210 160M-10 100L370 70" stroke="#fff" stroke-width="9"/><path d="M-10 128L370 18" stroke="#f3d27a" stroke-width="7"/><path d="M0 0h360" stroke="none"/><rect x="${k?150:190}" y="50" width="70" height="40" fill="#f2e8cf"/><text x="${k?12:16}" y="26" font-size="22" letter-spacing="8" fill="#9a9a9a" font-family="Inter,sans-serif">${k?'Abu Dhabi':'Dubai'}</text><path d="M${k?185:225} 70c0-9 14-9 14 0 0 7-7 14-7 14s-7-7-7-14z" fill="#d93025"/><circle cx="${k?192:232}" cy="70" r="2.6" fill="#8c1d14"/></svg>`;
 const tabbar=()=>`<div class="tabbar"><span>${I.home}Home</span><span>${I.cat}Categories</span><span>${I.bagt}<em>4</em>Bag</span><span>${I.des}Designers</span><span class="on">${I.acc}Account</span></div>`;
+const nrBadge=i=>`<div class="nrb">${I.noret}<span>Non-Returnable</span></div><div class="sm t2" style="margin-top:4px">${(i.why||'').replace('Not returnable: ','').replace(/^./,c=>c.toUpperCase())}</div>`;
 const policy=()=>`<div class="info">${I.info}<div><b>Returnable until Sat 19 Dec</b><br>Refund to ${orig()} or store credit<br>Free pick-up or in-store drop-off</div></div>`;
 
 /* screens: [title, body, footer, back, extra] */
@@ -471,7 +473,7 @@ hub:()=>{const n=1+(S.sub&&!S.cancel?1:0);return['Returns & Exchanges',`<div cla
  (S.tab==='track'?`<div class="grey pad">${returnsCards()}</div>`:`<div class="grey pad"><div class="card"><div class="cap">Shipment 1 of 1</div><div class="status ok">Delivered</div>
  <div class="meta" style="margin:8px 0 4px">Order ID: <b>BAE18497222</b><br><span class="t2">Delivered on 19 November 2026</span></div>
  <div class="info" style="margin-bottom:4px">${I.info}<span>Returnable until <b>Sat 19 Dec</b> · 9 days left</span></div>
- ${ITEMS.map(i=>`<div style="border-top:1px solid #ececec;padding-top:16px;margin-top:16px">${prodRow(i,i.ok?`<div class="hbt"><button class="btn" data-a="start" data-v="${i.id}">Return</button>${i.one?'':`<button class="btn o" data-a="startx" data-v="${i.id}">Exchange</button>`}</div>`:`<div class="sm red" style="margin-top:8px">${i.why}</div>`)}</div>`).join('')}</div>
+ ${ITEMS.map(i=>`<div style="border-top:1px solid #ececec;padding-top:16px;margin-top:16px">${prodRow(i,i.ok?`<div class="hbt"><button class="btn" data-a="start" data-v="${i.id}">Return</button>${i.one?'':`<button class="btn o" data-a="startx" data-v="${i.id}">Exchange</button>`}</div>`:nrBadge(i))}</div>`).join('')}</div>
  <button class="lnk s" data-a="go" data-v="guest">Can’t see your order? Start with your order number</button><br><button class="lnk s" data-a="go" data-v="how">Learn how returns work</button></div>`),'',true];},
 
 guest:()=>['Start a Return',`<div class="pad"><div class="ttl">No account? No problem.</div><p class="t2" style="margin:0 0 24px;font-size:13.5px">Use the order number from your confirmation email.</p>
@@ -488,7 +490,7 @@ order:()=>['Order Details',`<div class="pad" style="padding-bottom:16px"><div cl
  <div class="card" style="padding:0;margin:0"><div style="display:flex;justify-content:space-between;padding:16px 16px;border-bottom:1px solid #ececec;font-size:12.5px"><span>SHIPMENT <b>1 OF 1</b></span><span>Shipping from <b>UAE</b></span></div>
  <div class="pad" style="text-align:center">${steps(4,3,true)}<div class="status ok">Delivered</div><div class="t2 sm">3 Items</div>
  <div class="btns" style="margin:16px 0 4px"><button class="btn" data-a="toast" data-v="Track Order isn’t part of this prototype.">Track Order</button><button class="btn o" data-a="go" data-v="select">Return / Exchange</button></div></div>
- ${ITEMS.map(i=>`<div class="pad" style="border-top:1px solid #ececec">${prodRow(i,`<div class="sm" style="margin-top:8px">${i.ok?'<span class="ok">Returnable</span>':`<span class="red">${i.why}</span>`}</div>`)}</div>`).join('')}</div></div>`,'',true],
+ ${ITEMS.map(i=>`<div class="pad" style="border-top:1px solid #ececec">${prodRow(i,`<div class="sm" style="margin-top:8px">${i.ok?'<span class="ok">Returnable</span>':''}</div>${i.ok?'':nrBadge(i)}`)}</div>`).join('')}</div></div>`,'',true],
 
 select:()=>{const ex=S.mode==='exchange',ok=picked().length&&picked().every(i=>ex?xd(i):S.rsn[i.id]);
  return[ex?'Exchange Item(s)':'Return Item(s)',`<div class="utabs mt"><button class="${ex?'':'on'}" data-a="mode" data-v="return">Return</button><button class="${ex?'on':''}" data-a="mode" data-v="exchange">Exchange</button></div><div class="pad"><div style="font-size:13.5px">${ex?'Select the item(s) you want to exchange.':'Please select the item(s) you want to return.'}</div>
