@@ -53,3 +53,7 @@ Options: A corner mini pill, B animated bottom pill, C bottom sheet, D centre mo
 `return-flow/test.html` is the version to share with stakeholders: six tasks to complete on the phone (exchange a size, return for store credit, drop off in store, check a refund, a missed pick-up, what can be returned), each with an optional hint, an ease rating and a note. At the end, testers copy their feedback to send back. Progress is kept in their browser. `return-flow/screens.html` is the flow map of every screen. Add a scenario to the prototype's address to open it directly, for example `return-flow/#hpx` for the Exchange path or `return-flow/#missed` for a missed pick-up.
 
 When a screen depends on how the customer paid, a "Customer paid with" switch appears under the walkthrough. Customer, order, dates and stock are placeholders.
+
+## Coach sign-in
+
+`coach-sign-in/index.html` shows four clickable options for Continue with Google, side by side. Pick a customer, then click through each option on mobile or desktop. Names, emails and codes are made up.
