@@ -56,4 +56,4 @@ When a screen depends on how the customer paid, a "Customer paid with" switch ap
 
 ## Coach sign-in
 
-`coach-sign-in/index.html` shows two clickable phases side by side: an email code for social login registration now, and passwordless registration and login later. Below them, each place a password appears today is shown next to its passwordless version. Names, emails and codes are made up.
+`coach-sign-in/index.html` shows two clickable phases side by side. Phase 1: OTP verification + password. Phase 2: passwordless (OTP only). Both include the Account Details page. Below them, each place a password appears today is shown next to its passwordless version. Names, emails and codes are made up.
