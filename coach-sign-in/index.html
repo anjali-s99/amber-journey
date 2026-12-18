@@ -69,7 +69,7 @@ figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}
 <li><b>Emails:</b> the password reset email, and any welcome or account emails.</li>
 <li><b>Existing customers:</b> a message telling them their password is no longer used.</li></ul></div></section>
 
-<script src="screens.js?v=5"></script>
+<script src="screens.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -93,6 +93,7 @@ const K={
  mcode:['Coach emails her a code.','Confirm'],
  sep:['She said no, so nothing was linked.','Sign in with email'],
  name:['Her email is checked, so she only adds her details. No password.','Create account'],
+ gdet:['Google gave Coach her name and email, so she only adds her phone number, birthday and consent.','Create account'],
  form:['The Create Account page. She can register with Google from here. Registering with an email and password stays the same as today.','Google']};
 const FIRST=(i,p)=>i?[p.who=='new-email'?'She has no account yet. Registering and signing in start on the same page.':'She used to have a password. Now she signs in with a code.','Continue']
  :p.no?['She signs in with her email and password, same as today.','Sign in']:[{'new-google':'She registers with Google. She has no Coach account yet.','has-account':'She has a Coach account, and uses Google for the first time.','back-google':'She has used Google here before, so there’s no code.'}[p.who],'Continue with Google'];
@@ -127,7 +128,8 @@ function Proto(i){
   e._f=f;e.onfocus=e.onblur=f;e.oninput=()=>{f();const m=e.parentNode.parentNode.querySelector('.er');if(m)m.remove()};f()};
  const fill=al=>{let d=false;const R=START.includes(k)&&!al?q('main section')[0]||root:root;
   [...R.querySelectorAll('main input,section input,input')].forEach(e=>{const l=e.nextElementSibling;if(e.value||!l||l.tagName!='LABEL'||e.type!='text')return;const x=l.textContent;
-   e.value=/Password/.test(x)?PW:/Email/.test(x)?ME:/First/.test(x)?'Sara':/Last/.test(x)?'Ahmed':/Phone/.test(x)?'50 555 0100':'';if(e.value)d=true;e._f&&e._f()});return d};
+   e.value=/Password/.test(x)?PW:/Email/.test(x)?ME:/First/.test(x)?'Sara':/Last/.test(x)?'Ahmed':/Phone/.test(x)?'50 555 0100':'';if(e.value)d=true;e._f&&e._f()});
+  q('input[aria-label="Phone number"]').forEach(e=>{if(!e.value){e.value='50 555 0100';d=true}});return d};
  const submit=x=>{const d=fill(x=='regcode');if(d){clearTimeout(t1);t1=setTimeout(()=>open(x),650)}else open(x)};
  const vb=()=>find(K[k][1]);
  const err=t=>{root.querySelectorAll('.er').forEach(e=>e.remove());if(!t)return;const z=document.createElement('p');z.className='er';z.setAttribute('role','alert');z.textContent=t;root.querySelector('.otp').append(z)};
@@ -135,7 +137,7 @@ function Proto(i){
   e.oninput=()=>{e.value=typed=e.value.replace(/\D/g,'').slice(0,6);e._f();err();ring()};e.onkeydown=x=>{if(x.key=='Enter')verify()};
   p.put=x=>{e.value=typed=x;e._f();err();ring()}};
  const verify=()=>{if(typed.length<6)return err('Enter the 6-digit code from your email.');if(typed!=code)return err('That code isn’t right. Check the email and try again.');
-  const has=google(p.who)!='new';open({gcode:'new',gohas:i?'linkedpw':'linkedcode',mcode:has?'back':'name'}[k])};
+  const has=google(p.who)!='new';open({gcode:'gdet',gohas:i?'linkedpw':'linkedcode',mcode:has?'back':'name'}[k])};
  const see=()=>{const e=root.querySelector('.hint')||(CODES.includes(k)&&vb());if(!e||!dev.clientHeight)return;const x=e.getBoundingClientRect().bottom-dev.getBoundingClientRect().bottom+20;if(x>0)dev.scrollTop+=x};
  const ring=()=>{q('.hint').forEach(e=>e.classList.remove('hint'));const m=gd.querySelector('[data-mail]');if(m)m.style.boxShadow='';if(!$('hint').checked)return;
   let g=goal()[1];if(CODES.includes(k)&&typed.length<6)g='mail';if(g=='mail'){if(m)m.style.boxShadow='0 0 0 2px currentColor';return}const e=g&&find(g);if(e)e.classList.add('hint')};
@@ -154,7 +156,7 @@ function Proto(i){
   if(CODES.includes(k)&&nav&&t=='Sign in')return open(home);
   const same='This stays the same as today, so it isn’t part of this prototype.';
   if(t=='Sign in'&&!nav&&k=='signin')return p.who=='new-google'?say('Sara has no Coach account yet. Try Continue with Google.'):(p.pw=true,submit('back'));
-  if(t=='Create account')return k=='name'?submit('new'):k=='form'?say('Registering with an email and password stays the same as today. Try Google.'):i==0?open('form'):say(same);
+  if(t=='Create account')return k=='name'||k=='gdet'?submit('new'):k=='form'?say('Registering with an email and password stays the same as today. Try Google.'):i==0?open('form'):say(same);
   if(t=='Forgot Password'||t=='Reset it')return say(same);
   if(t=='Continue')return submit('mcode');
   if(t=='Continue with Google'||t=='Google')return open('wait');
@@ -177,7 +179,7 @@ const rp=new ResizeObserver(()=>P.forEach(p=>p.size()));document.querySelectorAl
 pick(0,'new-google');pick(1,'new-email');tab(0);
 // password touch points: today and later, side by side
 const TP=[['Sign in page','signin','nopw','The password box and Forgot Password go. One email box replaces them.'],
- ['Create account','form','name','No password or password rules. The customer enters their email and a code first, then fills in the rest of the form. Customers who use Google, Apple or Amber skip the form.'],
+ ['Create account','form','name','No password or password rules. The customer enters their email and a code first, then fills in the rest of the form. Customers who sign up with Google only add their phone number, birthday and consent, because Google gives Coach their name and email.'],
  ['Forgot password','forgot','','Removed, with its reset email and new password screens. There’s no password to reset.']];
 const still=k=>k?`<div class="shot" data-k="${k}" aria-hidden="true"><div></div></div>`:'<div class="shot gone"><span>Not needed any more</span></div>';
 $('tp').innerHTML=TP.map(t=>`<article><h3>${t[0]}</h3><div class="pair"><figure><figcaption>Today</figcaption>${still(t[1])}</figure><figure><figcaption>Phase 2</figcaption>${still(t[2])}</figure></div><p>${t[3]}</p></article>`).join('');
