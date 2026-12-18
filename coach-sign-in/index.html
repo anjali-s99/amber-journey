@@ -177,9 +177,7 @@ pick(0,'new-google');pick(1,'new-email');tab(0);
 // password touch points: today and later, side by side
 const TP=[['Sign in page','signin','nopw','The password box and Forgot Password go. One email box replaces them.'],
  ['Create account','form','name','No password or password rules. The customer enters their email and a code first, then their name.'],
- ['Sign in at checkout','coT','coL','Same change as the sign-in page. Guest checkout stays.'],
- ['Forgot password','forgot','','Removed, with its reset email and new password screens. There’s no password to reset.'],
- ['Second sign-in page (/login)','lgT','nopw','A separate page with its own password box. Send people to the main sign-in page instead.']];
+ ['Forgot password','forgot','','Removed, with its reset email and new password screens. There’s no password to reset.']];
 const still=k=>k?`<div class="shot" data-k="${k}" aria-hidden="true"><div></div></div>`:'<div class="shot gone"><span>Not needed any more</span></div>';
 $('tp').innerHTML=TP.map(t=>`<article><h3>${t[0]}</h3><div class="pair"><figure><figcaption>Today</figcaption>${still(t[1])}</figure><figure><figcaption>Phase 2</figcaption>${still(t[2])}</figure></div><p>${t[3]}</p></article>`).join('');
 $('tp').innerHTML+=`<article class="wide"><h3>Account Details page</h3><div class="tall">${[['Today, with Google','acG','Matches the live page. It doesn’t offer a password to change.'],['Today, with password','acP','We haven’t seen this version. The Password box is our assumption.'],['Phase 2','acL','The Password box is removed. An alert at the top tells customers they only need a code.']].map(t=>`<figure><figcaption>${t[0]}</figcaption>${still(t[1])}<p>${t[2]}</p></figure>`).join('')}</div></article>`;
