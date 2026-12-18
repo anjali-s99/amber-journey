@@ -92,7 +92,8 @@ const K={
  gohas:['Her email already has a Coach account. One code checks it’s her and links the two.','Confirm'],
  mcode:['Coach emails her a code.','Confirm'],
  sep:['She said no, so nothing was linked.','Sign in with email'],
- name:['Her email is checked, so she only adds her details. No password.','Create account']};
+ name:['Her email is checked, so she only adds her details. No password.','Create account'],
+ form:['The Create Account page. She can register with Google from here. Registering with an email and password stays the same as today.','Google']};
 const FIRST=(i,p)=>i?[p.who=='new-email'?'She has no account yet. Registering and signing in start on the same page.':'She used to have a password. Now she signs in with a code.','Continue']
  :p.no?['She signs in with her email and password, same as today.','Sign in']:[{'new-google':'She registers with Google. She has no Coach account yet.','has-account':'She has a Coach account, and uses Google for the first time.','back-google':'She has used Google here before, so there’s no code.'}[p.who],'Continue with Google'];
 const WAIT=['wait','linking'], START=['signin','nopw'], DONE=['new','back','linkedpw','linkedcode'];
@@ -112,7 +113,7 @@ function Proto(i){
  p.size=()=>{const w=v=='m'?390:1440;if(dev.clientWidth)sc.style.cssText=`width:${w}px;zoom:${dev.clientWidth/w}`};
  const open=x=>{clearTimeout(t1);k=x;tip.hidden=true;
   if(CODES.includes(x)){typed='';let c;do c=String(Math.floor(100000+Math.random()*900000));while(c==code);code=c}
-  if(![...WAIT,...START,...DONE,'acct'].includes(x))n++;if(DONE.includes(x))p.last=x;if(START.includes(x))p.pw=false;
+  if(![...WAIT,...START,...DONE,'acct','form'].includes(x))n++;if(DONE.includes(x))p.last=x;if(START.includes(x))p.pw=false;
   p.show();dev.scrollTop=0;see();if(x=='wait')t1=setTimeout(()=>open(afterG()),1500);};
  const afterG=()=>({linked:'back',new:'gcode',has:'gohas'})[google(p.who)];
  const goal=()=>START.includes(k)?FIRST(i,p):K[k]||['',''];
@@ -153,10 +154,10 @@ function Proto(i){
   if(CODES.includes(k)&&nav&&t=='Sign in')return open(home);
   const same='This stays the same as today, so it isn’t part of this prototype.';
   if(t=='Sign in'&&!nav&&k=='signin')return p.who=='new-google'?say('Sara has no Coach account yet. Try Continue with Google.'):(p.pw=true,submit('back'));
-  if(t=='Create account')return k=='name'?submit('new'):say(same);
+  if(t=='Create account')return k=='name'?submit('new'):k=='form'?say('Registering with an email and password stays the same as today. Try Google.'):i==0?open('form'):say(same);
   if(t=='Forgot Password'||t=='Reset it')return say(same);
   if(t=='Continue')return submit('mcode');
-  if(t=='Continue with Google')return open('wait');
+  if(t=='Continue with Google'||t=='Google')return open('wait');
   if(t=='Apple')return say('Apple works the same way as Google here.');if(t=='Amber')return say('Amber keeps its existing flow, so it isn’t shown.');
   if(t=='Open Gmail')return say('Sara’s email is in the box above this screen.');
   if(t=='Link accounts')return open('gohas');
