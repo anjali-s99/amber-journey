@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important
 <header class="band" id="try" style="padding-top:20px">
 <style>
 .nav h1{font-size:clamp(27px,2.8vw,36px)}#try .lead{max-width:none;margin-top:6px}.pickr{margin:14px 0 18px;border:0;padding:0}.pickr legend{padding:0;margin-bottom:6px;font-weight:700}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.who button{line-height:1.25;border:1px solid var(--line);background:none;border-radius:2px;min-height:44px;padding:8px 14px;font-size:15px;text-align:start}.who button:hover{border-color:var(--ink)}.who [aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.rows{display:grid;gap:10px;align-self:start}.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 8px}.wl{grid-column:1/-1;font-size:13px;line-height:1.2;color:var(--mid)}#cko .opt{max-width:560px;margin:0 auto}.d #cko .opt{max-width:none}#ckos{border-top:1px solid var(--line)}.who button{line-height:1.2;border:1px solid var(--line);background:none;border-radius:2px;min-height:44px;padding:8px 14px;font-size:15px;text-align:start}.who button:hover{border-color:var(--ink)}.who [aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
 #three{margin-top:18px}.tabs{display:none;margin-top:18px}@media(max-width:600px){.tabs{flex-wrap:wrap}.tabs button{flex:1 1 45%!important}}.tabs button{flex:1;line-height:1.25;padding:6px 10px}
 .three{display:grid;grid-template-columns:repeat(2,minmax(0,560px));justify-content:space-between;gap:clamp(20px,5vw,80px)}
 .opt{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 5;gap:12px;align-content:start}
@@ -46,12 +46,13 @@ button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important
 .d .tabs{display:flex}.d .three{grid-template-columns:minmax(0,1fr)}.d .opt:not(.on){display:none}.d .gd{min-height:0}
 @media(max-width:899px){.tabs{display:flex}.three{grid-template-columns:minmax(0,1fr);justify-items:center}.opt{width:100%;max-width:560px}.d .opt{max-width:none}.opt:not(.on){display:none}.dev{height:min(640px,80vh)}}
 </style>
-<p class="lead">Pick a customer in each phase, then click through the screens. This is a design prototype, not the live Coach site.</p>
+<p class="lead">Pick how Sara signs in and who she is, then click through the screens. Google, Apple and Amber show their own screens, as they would on the live site. This is a design prototype, not the live Coach site.</p>
 <div class="seg tabs" id="tabs" role="group" aria-label="Option"></div>
 <div class="three" id="three"></div>
 <div class="foot"><button type="button" id="again">Start all again</button><label><input type="checkbox" id="hint" checked>Show me where to click</label><span>Sara and her details are made up. Nothing you type is saved or sent.</span></div>
 </header>
 
+<section class="band" id="ckos" aria-label="Checkout use case"><div id="cko"></div></section>
 <style>
 .tps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:44px clamp(24px,4vw,56px);margin-top:30px}
 .tps p{color:var(--mid);margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
@@ -69,114 +70,185 @@ figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}
 <li><b>Emails:</b> the password reset email, and any welcome or account emails.</li>
 <li><b>Existing customers:</b> a message telling them their password is no longer used.</li></ul></div></section>
 
-<script src="screens.js?v=7"></script>
+<script src="screens.js?v=8"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
-const O=[{n:'Phase 1: OTP verification + password',t:'Phase 1',k:'signin',p:'The first time someone uses Google or Apple, Coach emails them a 6-digit code. Password sign-in stays the same.',
-  w:[['new-google','New customer'],['has-account','Already has a Coach account'],['back-google','Coming back with Google']]},
- {n:'Phase 2: passwordless (OTP only)',t:'Phase 2',k:'nopw',p:'One page for everyone. Customers enter their email and get a code, or use Google, Apple or Amber.',
-  w:[['new-email','New customer'],['email','Already has a Coach account']]}];
+const O=[{n:'Phase 1: OTP verification + password',t:'Phase 1',p:'The first time someone uses Google or Apple, Coach emails them a 6-digit code. Password sign-in stays the same.',
+  w:[['new','New customer'],['has-account','Already has a Coach account'],['back','Has used it here before']]},
+ {n:'Phase 2: passwordless (OTP only)',t:'Phase 2',p:'One page for everyone. Customers enter their email and get a code, or use Google, Apple or Amber.',
+  w:[['new','New customer'],['has-account','Already has a Coach account'],['back','Has used it here before']]},
+ {n:'Use case: signing in before checkout',t:'Checkout',p:'Sara shops as a guest, then signs in at checkout. Her account already has items in its bag from before.',
+  w:[['has-account','Has a Coach account, first time with this provider'],['back','Has used it here before']],
+  b:[['full','Items saved in her account'],['empty','Nothing saved in her account']]}];
+const PV=[['google','Google'],['apple','Apple'],['amber','Amber']];
+const PVB={google:'Continue with Google',apple:'Apple',amber:'Amber'};
 let v='m';
 const draw=()=>{document.body.classList.toggle('d',v=='d');$('vm').setAttribute('aria-pressed',v=='m');$('vd').setAttribute('aria-pressed',v=='d');P.forEach(p=>p.show())};
 const CSS='<style>:host{all:initial}*{box-sizing:border-box}.s{font:16px/normal "Helvetica LT Pro",Helvetica,Arial,sans-serif;background:#fff;color:#000}input,button,select{font-family:inherit}</style>';
 $('vm').onclick=()=>{v='m';draw()};$('vd').onclick=()=>{v='d';draw()};
-// ---- the four clickable prototypes
-const ME='sara.ahmed@gmail.com', PW='Coachbag26';
+// ---- the clickable prototypes
+const ME='sara.ahmed@gmail.com', PW='Coachbag26', RELAY='x7k2m9q4pd@privaterelay.appleid.com';
 let P=[];
-const google=w=>w=='new-google'||w=='new-email'?'new':w=='back-google'?'linked':'has';
-// what each screen is doing, and the control to press next ('mail' = the button in Sara's email)
+const NATS=['gch','gcs','apf','apb','apx','am1','am2','am3'];
 const K={
- wait:['Google checks who she is. In real life, Google’s own window opens here.','Wait a moment.'],
  gcode:['Coach emails her a code. Her account is only created after she enters it.','Confirm'],
  gohas:['Her email already has a Coach account. One code checks it’s her and links the two.','Confirm'],
  mcode:['Coach emails her a code.','Confirm'],
  sep:['She said no, so nothing was linked.','Sign in with email'],
  name:['Her email is checked, so she only adds her details. No password.','Create account'],
  gdet:['Google gave Coach her name and email, so she only adds her phone number, birthday and consent.','Create account'],
- form:['The Create Account page. She can register with Google from here. Registering with an email and password stays the same as today.','Google']};
-const FIRST=(i,p)=>i?p.no?['She signs in with her email and a code instead.','Continue']:[p.who=='new-email'?'She has no account yet. She registers with Google.':'She has a Coach account, and uses Google for the first time.','Continue with Google']
- :p.no?['She signs in with her email and password, same as today.','Sign in']:[{'new-google':'She registers with Google. She has no Coach account yet.','has-account':'She has a Coach account, and uses Google for the first time.','back-google':'She has used Google here before, so there’s no code.'}[p.who],'Continue with Google'];
-const WAIT=['wait','linking'], START=['signin','nopw'], DONE=['new','back','linkedpw','linkedcode'];
-const CODES=['gcode','gohas','mcode'];
+ form:['The Create Account page. She can register with Google from here. Registering with an email and password stays the same as today.','Google'],
+ gch:['Google’s own screen opens. She picks her Google account.','@gacct'],
+ gcs:['First time only: Google asks if Coach can see her name and email.','@gcont'],
+ apf:['Apple’s own sheet. She can share her real email, or hide it behind an Apple relay address.','@acont'],
+ apb:['She has used Apple here before, so Apple only asks her to confirm.','@acont'],
+ apx:['Face ID checks it’s her.','Wait a moment.'],
+ am1:['Amber’s existing sign-in, drawn from the Amber screens in the Coach Figma file. It stays the same in every phase.','@amnext'],
+ am2:['Amber asks where to send its code.','@amsend'],
+ am3:['Amber emails her a code, as it does today. Coach doesn’t send a second one.','Confirm'],
+ coSheet:['',''],
+ mrg:['Her account has 2 items saved from before. She chooses what to do with them.','Merge and review my bag'],
+ bagM:['Her saved items are now in this bag. She checks it, then goes on to checkout.','Checkout securely']};
+const WAIT=['wait','apx'], START=['signin','nopw','coSheet'], DONE=['new','back','linkedpw','linkedcode','ship','shipM'];
+const CODES=['gcode','gohas','mcode','am3'];
 const PCSS='<style>a,button,label{cursor:pointer}button:disabled{cursor:default}:focus-visible{outline:2px solid #000;outline-offset:2px}.pw{-webkit-text-security:disc}.hint{outline:3px solid #000!important;outline-offset:4px!important;animation:r 1.4s ease-in-out infinite}@keyframes r{50%{outline-offset:8px}}@media(prefers-reduced-motion:reduce){.hint{animation:none}}.er{color:#ee0011;font-size:14px;line-height:1.4;margin:8px 0 0;text-align:start}</style>';
-const BK='background: #000001; color: #ffffff; border: 1px solid #000001';
-$('three').innerHTML=O.map((o,i)=>`<article class="opt" data-n="${i}" aria-label="${o.n}"><h2>${o.n}</h2><p>${o.p}</p><div class="who" role="group" aria-label="Customer, ${o.t}">${o.w.map(c=>`<button type="button" data-w="${c[0]}">${c[1]}</button>`).join('')}</div><div class="gd" aria-live="polite"></div><div class="dev" tabindex="0" role="group" aria-label="${o.t}, clickable screen"><div class="sc"></div><div class="tip" role="status" hidden></div></div></article>`).join('');
-$('tabs').innerHTML=O.map((o,i)=>`<button type="button" data-n="${i}">${o.t}</button>`).join('');
-
-const tab=n=>{document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));document.querySelectorAll('.opt').forEach((b,i)=>b.classList.toggle('on',i==n));if(P[n]){P[n].size();P[n].see()}};
+const pickRow=(lab,i,attr,list)=>`<div class="who" role="group" aria-label="${lab}"><span class="wl">${lab}</span>${list.map(c=>`<button type="button" data-${attr}="${c[0]}">${c[1]}</button>`).join('')}</div>`;
+const card=(o,i)=>`<article class="opt${i==2?' cko on':''}" data-n="${i}" aria-label="${o.n}"><h2>${o.n}</h2><p>${o.p}</p><div class="rows">${pickRow('Signs in with',i,'pv',PV)}${pickRow('Customer',i,'w',o.w)}${o.b?pickRow('Her account’s bag',i,'b',o.b):''}</div><div class="gd" aria-live="polite"></div><div class="dev" tabindex="0" role="group" aria-label="${o.t}, clickable screen"><div class="sc"></div><div class="tip" role="status" hidden></div></div></article>`;
+$('three').innerHTML=O.slice(0,2).map(card).join('');
+$('cko').innerHTML=card(O[2],2);
+$('tabs').innerHTML=O.slice(0,2).map((o,i)=>`<button type="button" data-n="${i}">${o.t}</button>`).join('');
+const tab=n=>{document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));document.querySelectorAll('#three .opt').forEach((b,i)=>b.classList.toggle('on',i==n));if(P[n]){P[n].size();P[n].see()}};
 function Proto(i){
  const box=document.querySelector(`.opt[data-n="${i}"]`),dev=box.querySelector('.dev'),sc=box.querySelector('.sc'),gd=box.querySelector('.gd'),tip=box.querySelector('.tip'),root=sc.attachShadow({mode:'open'});
- const home=START[i];let k,code='',typed='',t1=0,t2=0,n=0;const p={no:false,who:''};
- const q=x=>[...root.querySelectorAll(x)],find=t=>{const l=q('a,button').filter(e=>e.textContent.trim()==t);return l.find(e=>e.closest('main'))||l[0]};
- const say=t=>{tip.textContent=t;tip.hidden=false;clearTimeout(t2);t2=setTimeout(()=>tip.hidden=true,3200)};
- const key=()=>k=='acct'?(i?(p.who=='new-email'?'acN':'acL'):p.pw?'acP':p.who=='new-google'?'acG':'acF'):k=='sep'?(i?'sep1':'sep3'):k=='gohas'&&i?'gohasL':k=='gcode'&&i?'gcodeL':k;
+ const home=['signin','nopw','coBag'][i],CK=i==2;let k,code='',typed='',t1=0,t2=0,n=0;const p={no:false,who:'',pv:'google',bag:'full',hide:false,linked:false};
+ const q=x=>[...root.querySelectorAll(x)],find=t=>{if(t&&t[0]=='@')return q(`[data-act="${t.slice(1)}"]`)[0];const l=q('a,button').filter(e=>e.textContent.trim()==t&&!e.closest('[inert]'));return l.find(e=>e.closest('main,aside,[role=dialog]'))||l[0]};
+ const say=t=>{tip.textContent=t;tip.hidden=false;clearTimeout(t2);t2=setTimeout(()=>tip.hidden=true,3600)};
+ const PN={google:'Google',apple:'Apple',amber:'Amber'};
+ const key=()=>{if(k=='acct')return i?(p.who=='new'?'acN':'acL'):p.pw?'acP':p.who=='new'?'acG':'acF';
+  if(k=='sep')return i==1?'sep1':'sep3';if(NATS.includes(k))return k+['','L','C'][i];
+  if(k=='gohas')return ['gohas','gohasL','gohasC'][i];if(k=='gcode')return ['gcode','gcodeL','gcodeC'][i];return k};
  p.size=()=>{const w=v=='m'?390:1440;if(dev.clientWidth)sc.style.cssText=`width:${w}px;zoom:${dev.clientWidth/w}`};
  const open=x=>{clearTimeout(t1);k=x;tip.hidden=true;
   if(CODES.includes(x)){typed='';let c;do c=String(Math.floor(100000+Math.random()*900000));while(c==code);code=c}
-  if(![...WAIT,...START,...DONE,'acct','form'].includes(x))n++;if(DONE.includes(x))p.last=x;if(START.includes(x))p.pw=false;
-  p.show();dev.scrollTop=0;see();if(x=='wait')t1=setTimeout(()=>open(afterG()),1500);};
- const afterG=()=>({linked:'back',new:'gcode',has:'gohas'})[google(p.who)];
- const goal=()=>START.includes(k)?FIRST(i,p):K[k]||['',''];
- p.start=()=>{n=0;p.no=false;open(home)};
+  if(![...WAIT,...START,...DONE,...NATS,'acct','form','coBag','mrg','bagM'].includes(x))n++;if(DONE.includes(x))p.last=x;if(START.includes(x))p.pw=false;
+  p.show();dev.scrollTop=0;see();if(x=='apx')t1=setTimeout(afterProvider,1300)};
+ const kind=()=>p.pv=='apple'&&p.hide?'new':({new:'new',back:'linked','has-account':'has'})[p.who];
+ const afterSignin=()=>open(p.bag=='full'?'mrg':'ship');
+ function afterProvider(){const g=kind();
+  if(p.pv=='amber')return open('am1');
+  if(g=='linked')return CK?afterSignin():open('back');
+  open(g=='new'?'gcode':'gohas')}
+ const cancel=()=>{p.hide=false;open(CK?'coSheet':home);say(`She closed ${PN[p.pv]}’s screen. Nothing changed on Coach.`)};
+ const startPv=()=>{p.hide=false;p.linked=false;if(p.pv=='google')open('gch');else if(p.pv=='apple')open(p.who=='back'?'apb':'apf');else open('am1')};
+ const goal=()=>{
+  if(k=='coBag')return['Sara is shopping as a guest. Her bag has 2 items.','Checkout securely'];
+  if(START.includes(k)){
+   if(p.no)return i==1?['She signs in with her email and a code instead.','Continue']:['She signs in with her email and password, same as today.','Sign in'];
+   const w={new:'She has no Coach account yet.','has-account':'She has a Coach account, and uses '+PN[p.pv]+' here for the first time.',back:'She has used '+PN[p.pv]+' here before.'}[p.who];
+   return[(CK?'She signs in to check out faster. ':'')+w,PVB[p.pv]]}
+  let g=K[k]||['',''];
+  if(k=='gcode'&&p.pv=='apple'&&p.hide)g=[p.who=='has-account'?'Apple gives Coach a hidden relay email, so Coach can’t tell she already has an account. It makes a new one and sends the code to the relay email, which Apple forwards to her.':'Apple gives Coach a hidden relay email. Coach sends the code there, and Apple forwards it to her.','Confirm'];
+  if(k=='gch'&&p.who=='back')g=['Google’s own screen. She has used Google here before, so there’s no permission step.','@gacct'];
+  if(k=='am3'&&CK)g=['Amber emails her a code, as it does today. Then she’s signed in to her Coach account.','Confirm'];
+  if(p.pv!='google'&&['gdet','gcode','gohas'].includes(k))g=[g[0].replace(/Google/g,PN[p.pv]),g[1]];
+  return g};
+ p.start=()=>{n=0;p.no=false;p.hide=false;p.linked=false;open(home)};
+ const swap=()=>{ // provider name and relay email on Coach's own screens, never on the page behind
+  if(NATS.includes(k))return;const ap=p.pv=='apple',hid=ap&&p.hide;if(!ap&&!hid)return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;
+  while(t=tw.nextNode()){if(t.parentElement.closest('[inert]'))continue;let s=t.nodeValue;
+   if(ap)s=s.replace(/Google account/g,'Apple Account').replace(/with Google/g,'with Apple').replace(/Use Google/g,'Use Apple');
+   if(hid)s=s.replace(/sara\.ahmed@gmail\.com/g,RELAY).replace(/sar\*{5}ed@gmail\.com/g,'x7k*****pd@privaterelay.appleid.com');
+   if(s!=t.nodeValue)t.nodeValue=s}
+  if(k=='gdet'&&ap)q('main img[data-i="google"]').forEach(e=>e.src=ICONS.apple);
+  if(hid)q('input').forEach(e=>{if(e.value==ME)e.value=RELAY})};
+ const radios=()=>q('[data-act="ashare"],[data-act="ahide"]').forEach(b=>{const on=(b.dataset.act=='ahide')==p.hide;b.setAttribute('aria-pressed',on);b.querySelector('.rad').style.cssText=`width:22px;height:22px;border-radius:50%;flex:none;box-sizing:border-box;${on?'background:#007aff;border:7px solid #007aff;box-shadow:inset 0 0 0 4px #fff':'border:1.5px solid #c7c7cc'}`});
  p.show=()=>{root.innerHTML=CSS+PCSS+'<div class="s">'+SCREENS[key()][v].replace(/\{\{(\w\w)\}\}/g,(a,h)=>HEADS[h])+'</div>';
   q('[data-i]').forEach(e=>e.src=ICONS[e.dataset.i]);
   q('input').forEach(e=>{e.autocomplete='off';if(e.type=='password'){e.type='text';e.classList.add('pw')}lab(e)});
+  if(CK&&p.linked&&['ship','shipM','bagM'].includes(k)&&!p.told){const hd=q('.s > header')[0],m=q('main')[0]||q('.s')[0];(hd||m).insertAdjacentHTML(hd?'afterend':'afterbegin',`<div role="status" style="display:flex;gap:12px;align-items:center;background:#f7f7f7;border-radius:2px;padding:12px;margin:12px;font-size:14px;line-height:1.4;letter-spacing:.2px"><img src="${ICONS.success}" alt="" style="width:16px;height:16px;flex:none"><span style="flex:1"><b>Your Google account is now linked to your Coach account.</b> Use Google to sign in from now on.</span><button type="button" aria-label="Close message" style="border:0;background:none;padding:0;font-size:18px;line-height:1">×</button></div>`)}
+  swap();if(k=='apf')radios();
   if(CODES.includes(k))codes();p.size();guide();ring()};
- const lab=e=>{const l=e.nextElementSibling;if(!l||l.tagName!='LABEL')return;if(['newpw','reset','one'].includes(k))e.removeAttribute('value'),e.value='';
+ const lab=e=>{const l=e.nextElementSibling;if(!l||l.tagName!='LABEL'||e.closest('[inert]'))return;if(e.value&&k=='am1')return;
   const f=()=>{const u=e.value||root.activeElement==e;l.style.cssText='position:absolute;pointer-events:none;color:#575757;'+(u?'left:12px;top:-8px;padding:0 4px;background:#fff;font-size:12px;line-height:16px':'left:16px;top:11px;font-size:16px;line-height:22px')};
   e._f=f;e.onfocus=e.onblur=f;e.oninput=()=>{f();const m=e.parentNode.parentNode.querySelector('.er');if(m)m.remove()};f()};
- const fill=al=>{let d=false;const R=START.includes(k)&&!al?q('main section')[0]||root:root;
-  [...R.querySelectorAll('main input,section input,input')].forEach(e=>{const l=e.nextElementSibling;if(e.value||!l||l.tagName!='LABEL'||e.type!='text')return;const x=l.textContent;
+ const fill=al=>{let d=false;const R=k=='coSheet'?q('aside')[0]:START.includes(k)&&!al?q('main section')[0]||root:root;
+  [...R.querySelectorAll('input')].forEach(e=>{if(e.closest('[inert]'))return;const l=e.nextElementSibling;if(e.value||!l||l.tagName!='LABEL'||e.type!='text')return;const x=l.textContent;
    e.value=/Password/.test(x)?PW:/Email/.test(x)?ME:/First/.test(x)?'Sara':/Last/.test(x)?'Ahmed':/Phone/.test(x)?'50 555 0100':'';if(e.value)d=true;e._f&&e._f()});
   q('input[aria-label="Phone number"]').forEach(e=>{if(!e.value){e.value='50 555 0100';d=true}});return d};
- const submit=x=>{const d=fill(x=='regcode');if(d){clearTimeout(t1);t1=setTimeout(()=>open(x),650)}else open(x)};
- const vb=()=>find(K[k][1]);
+ const submit=x=>{const d=fill(false);const go=typeof x=='function'?x:()=>open(x);if(d){clearTimeout(t1);t1=setTimeout(go,650)}else go()};
+ const vb=()=>find(goal()[1]);
  const err=t=>{root.querySelectorAll('.er').forEach(e=>e.remove());if(!t)return;const z=document.createElement('p');z.className='er';z.setAttribute('role','alert');z.textContent=t;root.querySelector('.otp').append(z)};
- const codes=()=>{const e=q('.otp input')[0];e.value=typed;e._f();e.setAttribute('aria-label','Enter OTP Code');
-  e.oninput=()=>{e.value=typed=e.value.replace(/\D/g,'').slice(0,6);e._f();err();ring()};e.onkeydown=x=>{if(x.key=='Enter')verify()};
-  p.put=x=>{e.value=typed=x;e._f();err();ring()}};
+ const codes=()=>{const e=q('.otp input')[0];e.value=typed;e._f&&e._f();e.setAttribute('aria-label','Enter OTP Code');
+  e.oninput=()=>{e.value=typed=e.value.replace(/\D/g,'').slice(0,6);e._f&&e._f();err();ring()};e.onkeydown=x=>{if(x.key=='Enter')verify()};
+  p.put=x=>{e.value=typed=x;e._f&&e._f();err();ring()}};
  const verify=()=>{if(typed.length<6)return err('Enter the 6-digit code from your email.');if(typed!=code)return err('That code isn’t right. Check the email and try again.');
-  const has=google(p.who)!='new';open({gcode:'gdet',gohas:i?'linkedpw':'linkedcode',mcode:has?'back':'name'}[k])};
+  if(k=='am3'){if(CK)return afterSignin();return open(p.who=='new'?'new':'back')}
+  if(k=='gcode')return open('gdet');
+  if(k=='gohas'){p.linked=true;if(CK)return afterSignin();return open(i?'linkedpw':'linkedcode')}
+  if(k=='mcode')return open(p.who=='new'?'name':'back')};
  const see=()=>{const e=root.querySelector('.hint')||(CODES.includes(k)&&vb());if(!e||!dev.clientHeight)return;const x=e.getBoundingClientRect().bottom-dev.getBoundingClientRect().bottom+20;if(x>0)dev.scrollTop+=x};
  const ring=()=>{q('.hint').forEach(e=>e.classList.remove('hint'));const m=gd.querySelector('[data-mail]');if(m)m.style.boxShadow='';if(!$('hint').checked)return;
   let g=goal()[1];if(CODES.includes(k)&&typed.length<6)g='mail';if(g=='mail'){if(m)m.style.boxShadow='0 0 0 2px currentColor';return}const e=g&&find(g);if(e)e.classList.add('hint')};
- const guide=()=>{let h;
-  if(DONE.includes(k))h=`<span class="go">Signed in. ${n?n+(n>1?' extra screens':' extra screen'):'No extra screens'} after the sign-in page.</span>${k.startsWith('linked')?'<span>Email to Sara: your Google account is now linked to your Coach account. If this wasn’t you, contact us.</span>':''}<div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`;
+ const mailTo=()=>p.pv=='apple'&&p.hide?'Email to Sara (sent to her Apple relay address, forwarded by Apple)':'Email to Sara';
+ const guide=()=>{let h;const pn=PN[p.pv];
+  if(DONE.includes(k)){
+   const lk=p.linked?`<span>Email to Sara: your ${pn=='Apple'?'Apple Account':pn+' account'} is now linked to your Coach account. If this wasn’t you, contact us.</span>`:'';
+   if(CK)h=`<span class="go">Signed in and at checkout with ${k=='shipM'?'4 items: her 2 and the 2 saved in her account':'her 2 guest items'}.</span>${k=='ship'&&p.bag=='full'?'<span>The 2 items saved in her account stay there for next time.</span>':''}${lk}<div class="bt"><button type="button" data-re>Start again</button></div>`;
+   else h=`<span class="go">Signed in. ${n?n+(n>1?' extra Coach screens':' extra Coach screen'):'No extra Coach screens'} after ${p.pw||p.no?'the sign-in page':pn}.</span>${k.startsWith('linked')?lk:''}${p.pv=='apple'&&p.hide&&p.who=='has-account'?'<span>She now has two Coach accounts: her old one, and a new one on the Apple relay email.</span>':''}<div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`}
   else if(k=='acct')h=`<span>${i?'The Password box is gone. An alert tells her she only needs a code.':p.pw?'She signed in with a password, so she can change it here. We haven’t seen this version of the live page.':'Same as the live page for customers who use Google or Apple.'}</span><div class="bt"><button type="button" data-bk>Back to My Account</button><button type="button" data-re>Start again</button></div>`;
-  else{const g=goal(),c=CODES.includes(k);h=`<span>${g[0]}</span>`+(c?`<div class="mail"><span>Email to Sara: your code is <b>${code.slice(0,3)} ${code.slice(3)}</b></span><button type="button" data-mail>Use code</button></div>`:k=='mailed'?`<div class="mail"><span>Email to Sara: reset your Coach password</span><button type="button" data-mail>Open link</button></div>`:`<span class="go">${WAIT.includes(k)?g[1]:'Click '+g[1]+'.'}</span>`)}
+  else{const g=goal(),c=CODES.includes(k);h=`<span>${g[0]}</span>`+(c?`<div class="mail"><span>${k=='am3'?'Email from Amber':mailTo()}: your code is <b>${code.slice(0,3)} ${code.slice(3)}</b></span><button type="button" data-mail>Use code</button></div>`:`<span class="go">${WAIT.includes(k)?g[1]:'Click '+(g[1][0]=='@'?({gacct:'Sara Ahmed',gcont:'Continue',acont:'Continue',amnext:'Continue',amsend:'Send Verification code'})[g[1].slice(1)]:g[1])+'.'}</span>`)}
   gd.innerHTML=h};
  gd.onclick=e=>{if(e.target.closest('[data-re]'))return p.start();if(e.target.closest('[data-ac]'))return open('acct');if(e.target.closest('[data-bk]'))return open(p.last);if(e.target.closest('[data-mail]')){p.put(code);see()}};
- root.addEventListener('click',ev=>{const e=ev.target.closest('a,button');if(!e)return;ev.preventDefault();const t=e.textContent.trim(),nav=!!e.closest('nav');
+ root.addEventListener('click',ev=>{const e=ev.target.closest('a,button');if(!e||e.closest('[inert]'))return;ev.preventDefault();const t=e.textContent.trim(),nav=!!e.closest('nav'),act=e.dataset.act;
+  if(act){
+   if(act=='gacct')return p.who=='back'&&!(p.pv=='apple'&&p.hide)?afterProvider():open('gcs');
+   if(act=='gother')return say('In this prototype Sara uses her own Google account.');
+   if(act=='gcont')return afterProvider();
+   if(act=='gcancel'||act=='gclose'||act=='aclose'||act=='amclose')return cancel();
+   if(act=='ashare'||act=='ahide'){p.hide=act=='ahide';radios();return say(p.hide?'Coach will get a hidden relay email, not sara.ahmed@gmail.com.':'Coach will get her real email.')}
+   if(act=='acont')return open('apx');
+   if(act=='amnext')return open('am2');if(act=='amsend')return open('am3');
+   return}
   if(t=='Show'||t=='Hide'){const f=e.parentNode.querySelector('input');f.classList.toggle('pw');e.textContent=t=='Show'?'Hide':'Show';return}
   if(e.getAttribute('aria-label')=='Close message'){const x=e.closest('[role=status]');if(x)x.remove();return}
-  if(CODES.includes(k)&&t==K[k][1])return verify();
-  if(e.getAttribute('aria-label')=='Close')return open(home);
+  if(CODES.includes(k)&&t==(K[k]||[])[1])return verify();
+  if(e.getAttribute('aria-label')=='Close'){if(k=='mrg')return open('ship');if(k=='coSheet')return open('coBag');return open(CK?'coSheet':home)}
   if(t=='Resend'){let c=code;while(c==code)c=String(Math.floor(100000+Math.random()*900000));code=c;typed='';p.show();return say('We’ve sent a new code. The old one no longer works.')}
   if(CODES.includes(k)&&nav&&t=='Sign in')return open(home);
   const same='This stays the same as today, so it isn’t part of this prototype.';
-  if(t=='Sign in'&&!nav&&k=='signin')return p.who=='new-google'?say('Sara has no Coach account yet. Try Continue with Google.'):(p.pw=true,submit('back'));
-  if(t=='Create account')return k=='name'||k=='gdet'?submit('new'):k=='form'?say('Registering with an email and password stays the same as today. Try Google.'):i==0?open('form'):say(same);
+  if(t=='Checkout securely')return k=='coBag'?open('coSheet'):k=='bagM'?open('shipM'):say(same);
+  if(t=='Merge and review my bag')return open('bagM');
+  if(t=='No, Continue with current items')return open('ship');
+  if(t=='Guest checkout')return say('Guest checkout stays the same as today.');
+  if(t=='Continue to shipping')return say('The rest of checkout stays the same as today.');
+  if(t=='Sign in'&&!nav&&(k=='signin'||k=='coSheet'))return p.who=='new'?say('Sara has no Coach account yet. Try a social button.'):(p.pw=true,submit(CK?afterSignin:'back'));
+  if(t=='Create account')return k=='name'||k=='gdet'?submit(CK?'ship':'new'):k=='form'?say('Registering with an email and password stays the same as today. Try Google.'):i==0?open('form'):say(same);
   if(t=='Forgot Password'||t=='Reset it')return say(same);
   if(t=='Continue')return submit('mcode');
-  if(t=='Continue with Google'||t=='Google')return open('wait');
-  if(t=='Apple')return say('Apple works the same way as Google here.');if(t=='Amber')return say('Amber keeps its existing flow, so it isn’t shown.');
+  const pv=t=='Continue with Google'||t=='Google'?'google':t=='Apple'?'apple':t=='Amber'?'amber':'';
+  if(pv){setPv(i,pv,false);return startPv()}
   if(t=='Open Gmail')return say('Sara’s email is in the box above this screen.');
-  if(t=='Link accounts')return open('gohas');
   if(t=='View All'||(t=='Account Details'&&k!='acct'))return open('acct');if(t=='My Account Dashboard'&&k=='acct')return open(p.last);
   if(t=='Sign out')return p.start();
   if(t=='Not now'){p.no=true;return open('sep')}
   if(t=='Use a different Google account'){p.no=false;return open(home)}
-  if(/^(Sign in with email|Use a different account|Use a different email)$/.test(t))return open(home);
+  if(/^(Sign in with email|Use a different account|Use a different email)$/.test(t))return open(CK?'coSheet':home);
   say('That part isn’t in this prototype.')});
  p.see=see;return p}
 P=O.map((o,i)=>Proto(i));
-const pick=(i,w)=>{P[i].who=w;document.querySelectorAll(`.opt[data-n="${i}"] [data-w]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==w));P[i].start()};
-$('three').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)pick(+b.closest('.opt').dataset.n,b.dataset.w)});
+const press=(i,a,val)=>document.querySelectorAll(`.opt[data-n="${i}"] [data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]==val));
+const setPv=(i,pv,restart=true)=>{P[i].pv=pv;press(i,'pv',pv);if(restart)P[i].start()};
+const pick=(i,w)=>{P[i].who=w;press(i,'w',w);P[i].start()};
+const pickB=(i,b)=>{P[i].bag=b;press(i,'b',b);P[i].start()};
+document.addEventListener('click',e=>{const b=e.target.closest('.opt [data-w],.opt [data-pv],.opt [data-b]');if(!b)return;const i=+b.closest('.opt').dataset.n;
+ if(b.dataset.w)pick(i,b.dataset.w);else if(b.dataset.pv)setPv(i,b.dataset.pv);else pickB(i,b.dataset.b)});
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.n)};
 $('again').onclick=()=>P.forEach(p=>p.start());$('hint').onchange=()=>P.forEach(p=>p.show());
 const rp=new ResizeObserver(()=>P.forEach(p=>p.size()));document.querySelectorAll('.dev').forEach(d=>rp.observe(d));
-pick(0,'new-google');pick(1,'new-email');tab(0);
+[0,1,2].forEach(i=>{P[i].pv='google';press(i,'pv','google');P[i].bag='full';press(i,'b','full')});
+pick(0,'new');pick(1,'new');pick(2,'has-account');tab(0);
 // password touch points: today and later, side by side
 const TP=[['Sign in page','signin','nopw','The password box and Forgot Password go. One email box replaces them.'],
  ['Create account','form','gdet','No password, no name and no email to type. Google gives Coach the customer’s name and email, so after the email code they only add their phone number, birthday and consent.'],
