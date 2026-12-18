@@ -69,7 +69,7 @@ figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}
 <li><b>Emails:</b> the password reset email, and any welcome or account emails.</li>
 <li><b>Existing customers:</b> a message telling them their password is no longer used.</li></ul></div></section>
 
-<script src="screens.js?v=4"></script>
+<script src="screens.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -92,7 +92,7 @@ const K={
  gohas:['Her email already has a Coach account. One code checks it’s her and links the two.','Confirm'],
  mcode:['Coach emails her a code.','Confirm'],
  sep:['She said no, so nothing was linked.','Sign in with email'],
- name:['Her email is checked, so she only adds her name.','Create account']};
+ name:['Her email is checked, so she only adds her details. No password.','Create account']};
 const FIRST=(i,p)=>i?[p.who=='new-email'?'She has no account yet. Registering and signing in start on the same page.':'She used to have a password. Now she signs in with a code.','Continue']
  :p.no?['She signs in with her email and password, same as today.','Sign in']:[{'new-google':'She registers with Google. She has no Coach account yet.','has-account':'She has a Coach account, and uses Google for the first time.','back-google':'She has used Google here before, so there’s no code.'}[p.who],'Continue with Google'];
 const WAIT=['wait','linking'], START=['signin','nopw'], DONE=['new','back','linkedpw','linkedcode'];
@@ -176,7 +176,7 @@ const rp=new ResizeObserver(()=>P.forEach(p=>p.size()));document.querySelectorAl
 pick(0,'new-google');pick(1,'new-email');tab(0);
 // password touch points: today and later, side by side
 const TP=[['Sign in page','signin','nopw','The password box and Forgot Password go. One email box replaces them.'],
- ['Create account','form','name','No password or password rules. The customer enters their email and a code first, then their name.'],
+ ['Create account','form','name','No password or password rules. The customer enters their email and a code first, then fills in the rest of the form. Customers who use Google, Apple or Amber skip the form.'],
  ['Forgot password','forgot','','Removed, with its reset email and new password screens. There’s no password to reset.']];
 const still=k=>k?`<div class="shot" data-k="${k}" aria-hidden="true"><div></div></div>`:'<div class="shot gone"><span>Not needed any more</span></div>';
 $('tp').innerHTML=TP.map(t=>`<article><h3>${t[0]}</h3><div class="pair"><figure><figcaption>Today</figcaption>${still(t[1])}</figure><figure><figcaption>Phase 2</figcaption>${still(t[2])}</figure></div><p>${t[3]}</p></article>`).join('');
