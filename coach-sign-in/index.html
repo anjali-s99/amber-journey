@@ -179,7 +179,7 @@ const rp=new ResizeObserver(()=>P.forEach(p=>p.size()));document.querySelectorAl
 pick(0,'new-google');pick(1,'new-email');tab(0);
 // password touch points: today and later, side by side
 const TP=[['Sign in page','signin','nopw','The password box and Forgot Password go. One email box replaces them.'],
- ['Create account','form','name','No password or password rules. The customer enters their email and a code first, then fills in the rest of the form. Customers who sign up with Google only add their phone number, birthday and consent, because Google gives Coach their name and email.'],
+ ['Create account','form','gdet','No password, no name and no email to type. Google gives Coach the customer’s name and email, so after the email code they only add their phone number, birthday and consent.'],
  ['Forgot password','forgot','','Removed, with its reset email and new password screens. There’s no password to reset.']];
 const still=k=>k?`<div class="shot" data-k="${k}" aria-hidden="true"><div></div></div>`:'<div class="shot gone"><span>Not needed any more</span></div>';
 $('tp').innerHTML=TP.map(t=>`<article><h3>${t[0]}</h3><div class="pair"><figure><figcaption>Today</figcaption>${still(t[1])}</figure><figure><figcaption>Phase 2</figcaption>${still(t[2])}</figure></div><p>${t[3]}</p></article>`).join('');
