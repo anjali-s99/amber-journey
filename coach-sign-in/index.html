@@ -69,7 +69,7 @@ figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}
 <li><b>Emails:</b> the password reset email, and any welcome or account emails.</li>
 <li><b>Existing customers:</b> a message telling them their password is no longer used.</li></ul></div></section>
 
-<script src="screens.js?v=6"></script>
+<script src="screens.js?v=7"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -95,7 +95,7 @@ const K={
  name:['Her email is checked, so she only adds her details. No password.','Create account'],
  gdet:['Google gave Coach her name and email, so she only adds her phone number, birthday and consent.','Create account'],
  form:['The Create Account page. She can register with Google from here. Registering with an email and password stays the same as today.','Google']};
-const FIRST=(i,p)=>i?[p.who=='new-email'?'She has no account yet. Registering and signing in start on the same page.':'She used to have a password. Now she signs in with a code.','Continue']
+const FIRST=(i,p)=>i?p.no?['She signs in with her email and a code instead.','Continue']:[p.who=='new-email'?'She has no account yet. She registers with Google.':'She has a Coach account, and uses Google for the first time.','Continue with Google']
  :p.no?['She signs in with her email and password, same as today.','Sign in']:[{'new-google':'She registers with Google. She has no Coach account yet.','has-account':'She has a Coach account, and uses Google for the first time.','back-google':'She has used Google here before, so there’s no code.'}[p.who],'Continue with Google'];
 const WAIT=['wait','linking'], START=['signin','nopw'], DONE=['new','back','linkedpw','linkedcode'];
 const CODES=['gcode','gohas','mcode'];
@@ -110,7 +110,7 @@ function Proto(i){
  const home=START[i];let k,code='',typed='',t1=0,t2=0,n=0;const p={no:false,who:''};
  const q=x=>[...root.querySelectorAll(x)],find=t=>{const l=q('a,button').filter(e=>e.textContent.trim()==t);return l.find(e=>e.closest('main'))||l[0]};
  const say=t=>{tip.textContent=t;tip.hidden=false;clearTimeout(t2);t2=setTimeout(()=>tip.hidden=true,3200)};
- const key=()=>k=='acct'?(i?(p.who=='new-email'?'acN':'acL'):p.pw?'acP':p.who=='new-google'?'acG':'acF'):k=='sep'?(i?'sep1':'sep3'):k=='gohas'&&i?'gohasL':k;
+ const key=()=>k=='acct'?(i?(p.who=='new-email'?'acN':'acL'):p.pw?'acP':p.who=='new-google'?'acG':'acF'):k=='sep'?(i?'sep1':'sep3'):k=='gohas'&&i?'gohasL':k=='gcode'&&i?'gcodeL':k;
  p.size=()=>{const w=v=='m'?390:1440;if(dev.clientWidth)sc.style.cssText=`width:${w}px;zoom:${dev.clientWidth/w}`};
  const open=x=>{clearTimeout(t1);k=x;tip.hidden=true;
   if(CODES.includes(x)){typed='';let c;do c=String(Math.floor(100000+Math.random()*900000));while(c==code);code=c}
