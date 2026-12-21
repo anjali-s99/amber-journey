@@ -189,7 +189,7 @@ function Proto(i){
    const w={new:'She has no Coach account yet.','has-account':'She has a Coach account, and uses '+PN[p.pv]+' here for the first time.',back:'She has used '+PN[p.pv]+' here before.'}[p.who];
    return[(CK?'She signs in to check out faster. ':'')+w,PVB[p.pv]]}
   let g=K[k]||['',''];const V=PN[p.via];
-  if(k=='form'&&p.pv=='email')g=p.who=='new'?['Create Account works the same as on the live site today. Click the button and the prototype fills the form for her.','Create account']:['Create Account stays the same as on the live site today. She already has an account, so she signs in instead.','Sign in'];
+  if(k=='form'&&p.pv=='email')g=['Create Account works the same as on the live site today. Click the button and the prototype fills the form for her.','Create account'];
   if(k=='socpw')g=['Her Coach account was made with '+V+', so it has no password. Coach tells her, and sends her to '+V+'.','@viacont'];
   if(k=='mcode1')g=['Before anything is linked, Coach emails her a code to check the email is hers.','Confirm'];
   if(k=='slink')g=['The code proved the email is hers, so it’s now safe to ask if she wants to link.','Link accounts'];
@@ -200,7 +200,7 @@ function Proto(i){
   if(p.pv!='google'&&['gdet','gcode','gohas'].includes(k))g=[g[0].replace(/Google/g,PN[p.pv]),g[1]];
   if(k=='gdet'&&p.pv=='apple'&&p.hide&&p.who=='has-account')g=['Because she hid her email, Coach can’t see that she already has an account. It treats her as a new customer, so it asks for the new-account details.','Create account'];
   return g};
- p.start=()=>{if(p.sel)p.pv=p.sel;n=0;p.lpw=false;p.no=false;p.hide=false;p.linked=false;p.hist=[];open(home)};
+ p.start=()=>{if(p.sel)p.pv=p.sel;p.reg=false;n=0;p.lpw=false;p.no=false;p.hide=false;p.linked=false;p.hist=[];open(home)};
  const swap=()=>{ // provider name and relay email on Coach's own screens, never on the page behind
   if(NATS.includes(k))return;const nk=p.pv=='email'?p.via:p.pv,ap=nk=='apple'||nk=='amber',nm=PN[nk],hid=p.pv=='apple'&&p.hide;
   if(nk&&nk!='google')q('img[data-via]').forEach(e=>{e.src=ICONS[nk=='amber'?'amber-black':nk];if(nk=='amber')e.style.width='30px'});if(!ap&&!hid)return;
@@ -246,7 +246,7 @@ function Proto(i){
   if(DONE.includes(k)){
    const lk=p.linked?`<span>Email to Sara: your ${pn=='Apple'?'Apple Account':pn+' account'} is now linked to your Coach account. If this wasn’t you, contact us.</span>`:'';
    if(CK)h=`<span class="go">Signed in and at checkout with ${k=='shipM'?'4 items: her 2 and the 2 saved in her account':'her 2 guest items'}.</span>${k=='ship'&&p.bag=='full'?'<span>The 2 items saved in her account stay there for next time.</span>':''}${lk}<div class="bt"><button type="button" data-re>Start again</button></div>`;
-   else h=`<span class="go">Signed in. ${n?n+(n>1?' extra Coach screens':' extra Coach screen'):'No extra Coach screens'} after ${p.pw||p.no||p.pv=='email'?'the sign-in page':pn}.</span>${p.lpw?`<span>Linked. She can now sign in with ${PN[p.via]} or her email and password.</span><span>Email to Sara: a password was added to your Coach account. If this wasn’t you, contact us.</span>`:''}${p.who=='social'&&p.sel=='email'&&i==1?`<span>Her account was made with ${PN[p.via]}. She can sign in with ${PN[p.via]} or an email code, so there’s nothing to link.</span>`:''}${k.startsWith('linked')?lk:''}${p.pv=='apple'&&p.hide&&p.who=='has-account'?'<span>She now has two Coach accounts: her old one, and a new one on the Apple relay email.</span>':''}<div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`}
+   else h=p.reg?`<span class="go">Account created. She lands on her account page with the welcome message.</span><div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`:`<span class="go">Signed in. ${n?n+(n>1?' extra Coach screens':' extra Coach screen'):'No extra Coach screens'} after ${p.pw||p.no||p.pv=='email'?'the sign-in page':pn}.</span>${p.lpw?`<span>Linked. She can now sign in with ${PN[p.via]} or her email and password.</span><span>Email to Sara: a password was added to your Coach account. If this wasn’t you, contact us.</span>`:''}${p.who=='social'&&p.sel=='email'&&i==1?`<span>Her account was made with ${PN[p.via]}. She can sign in with ${PN[p.via]} or an email code, so there’s nothing to link.</span>`:''}${k.startsWith('linked')?lk:''}${p.pv=='apple'&&p.hide&&p.who=='has-account'?'<span>She now has two Coach accounts: her old one, and a new one on the Apple relay email.</span>':''}<div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`}
   else if(k=='acct')h=`<span>${i?'The Password box is gone. An alert tells her she only needs a code.':p.pw?'She signed in with a password, so she can change it here. We haven’t seen this version of the live page.':'Same as the live page for customers who use Google or Apple.'}</span><div class="bt"><button type="button" data-bk>Back to My Account</button><button type="button" data-re>Start again</button></div>`;
   else{const g=goal(),c=CODES.includes(k);h=`<span>${g[0]}</span>`+(c?`<div class="mail"><span>${k=='am3'?'Text message from Amber':mailTo()}: your code is <b>${code.slice(0,3)} ${code.slice(3)}</b></span><button type="button" data-mail>Use code</button></div>`:`<span class="go">${WAIT.includes(k)?g[1]:'Click '+(g[1][0]=='@'?({gacct:'Sara Ahmed',gcont:'Continue',acont:'Continue',amnext:'Continue',viacont:'Continue with '+PN[p.via]})[g[1].slice(1)]:g[1].startsWith('#pv:')?PN[g[1].slice(4)]:g[1])+'.'}</span>`)}
   gd.innerHTML=h;steps.innerHTML=p.hist.map(s=>`<li class="${s[1]?'ext':''}"><span>${s[0]}</span></li>`).join('');steps.scrollTop=steps.scrollHeight;
@@ -283,7 +283,7 @@ function Proto(i){
   if(t=='Sign in'&&!nav&&k=='signin'&&p.pv=='email'&&p.who=='social')return submit('socpw');
   if(t=='Sign in'&&!nav&&(k=='signin'||k=='coSheet'))return p.who=='new'?say('Sara has no Coach account yet. Try a social button.'):(p.pw=true,submit(CK?afterSignin:'back'));
   if(t=='Create account'){if(k=='name'||k=='gdet')return submit(CK?'ship':'new');if(nav)return k=='form'?undefined:open('form');
-   if(k=='form'||k=='signin'){if(p.who!='new')return say('Creating an account with an email that’s already registered works the same as on the live site today. Try Sign in.');return submit('new')}return say(same)}
+   if(k=='form'||k=='signin'){p.reg=true;return submit('new')}return say(same)}
   if(t=='Forgot Password'||t=='Reset it')return say(same);
   if(t=='Continue')return submit('mcode');
   const pv=t=='Continue with Google'||t=='Google'?'google':t=='Apple'?'apple':t=='Amber'?'amber':'';
