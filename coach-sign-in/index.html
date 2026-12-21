@@ -224,8 +224,8 @@ function Proto(i){
   const y=Math.max(dv.top,Math.min(r.top+r.height/2,dv.bottom))-st.top;anno.style.top=Math.max(0,y-28)+'px'};
  const annotate=()=>{antg=null;anno.hidden=true;anno.innerHTML='';if(!$('notes').checked)return;const kk=key(),nm=PN[p.pv=='email'?p.via:p.pv];let t,x;
   if(['gohas','gohasL','gohasC'].includes(kk)){const bb=q('b').find(e=>e.textContent.startsWith('You already have a Coach account with this email')&&!e.closest('[inert]'));t=bb&&bb.parentElement;
-   x=kk=='gohasL'?'We confirm with a code before linking accounts, to keep each account safe. For account safety, we also sign her out on her other devices.':'We confirm with a code before linking accounts, to keep each account safe. For account safety, her old password stops working and we sign her out on her other devices.'}
-  if(kk=='fp3'){t=q('.fnote')[0];x='For account safety, changing the password signs her out on all her other devices.'}
+   x=kk=='gohasL'?'We confirm with a code before linking accounts, to keep each account safe. For security reasons, we also sign her out on her other devices.':'We confirm with a code before linking accounts, to keep each account safe. For security reasons, her old password stops working and we sign her out on her other devices.'}
+  if(kk=='fp3'){t=q('.fnote')[0];x='For security reasons, changing the password signs her out on all her other devices.'}
   if(kk=='slink'){t=q('.lnote')[0];x='We only ask to link after the email code, to keep each account safe.'}
   if(!t)return;antg=t;t.style.outline='2px dashed #c2185b';t.style.outlineOffset='3px';
   anno.innerHTML='<b>Design note</b><p>'+x+'</p>';anno.hidden=false;requestAnimationFrame(place)};
