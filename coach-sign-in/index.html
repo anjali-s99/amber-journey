@@ -56,10 +56,10 @@ button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important
 .stage{display:flex;justify-content:center}
 .stage{position:relative}
 .anno{position:absolute;left:calc(50% + 225px);width:min(250px,calc(50% - 235px));min-width:180px;padding:12px 14px;border:1.5px dashed #c2185b;background:#fdeef4;color:#5c0a2a;font-size:13px;line-height:1.45;border-radius:4px}
-.anno::before{content:'';position:absolute;top:26px;right:100%;width:40px;border-top:1.5px dashed #c2185b}
+.anno::before{content:'';position:absolute;top:26px;right:100%;width:var(--lw,40px);border-top:1.5px dashed #c2185b}.anno::after{content:'';position:absolute;top:21px;right:calc(100% + var(--lw,40px) - 1px);border:6px solid transparent;border-right:9px solid #c2185b;border-left:0}
 .anno b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}.anno p{margin:0}
-.d .anno,.narrowanno{position:static;width:auto;margin-top:12px}.d .anno::before{display:none}
-@media(max-width:1180px){.anno{position:static;width:auto;margin-top:12px}.anno::before{display:none}.stage{flex-direction:column;align-items:center}}
+.d .anno,.narrowanno{position:static;width:auto;margin-top:12px}.d .anno::before,.d .anno::after{display:none}
+@media(max-width:1180px){.anno{position:static;width:auto;margin-top:12px}.anno::before,.anno::after{display:none}.stage{flex-direction:column;align-items:center}}
 .d .stage{flex-direction:column}
 
 .frame{background:#111;border-radius:46px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.18);width:414px;max-width:100%}
@@ -221,13 +221,14 @@ function Proto(i){
  const anno=box.querySelector('.anno');let antg=null;
  const place=()=>{if(!antg||anno.hidden)return;const st=box.querySelector('.stage').getBoundingClientRect(),r=antg.getBoundingClientRect(),dv=dev.getBoundingClientRect();
   if(getComputedStyle(anno).position!=='absolute'){anno.style.top='';return}
-  const y=Math.max(dv.top,Math.min(r.top+r.height/2,dv.bottom))-st.top;anno.style.top=Math.max(0,y-28)+'px'};
+  const y=Math.max(dv.top,Math.min(r.top+r.height/2,dv.bottom))-st.top;anno.style.top=Math.max(0,y-28)+'px';
+  const a=anno.getBoundingClientRect();anno.style.setProperty('--lw',Math.max(16,a.left-Math.min(r.right,dv.right)-4)+'px')};
  const annotate=()=>{antg=null;anno.hidden=true;anno.innerHTML='';if(!$('notes').checked)return;const kk=key(),nm=PN[p.pv=='email'?p.via:p.pv];let t,x;
   if(['gohas','gohasL','gohasC'].includes(kk)){const bb=q('b').find(e=>e.textContent.startsWith('You already have a Coach account with this email')&&!e.closest('[inert]'));t=bb&&bb.parentElement;
    x=kk=='gohasL'?'We confirm with a code before linking accounts. To address the security gap, we also sign her out on her other devices.':'We confirm with a code before linking accounts. To address the security gap, her old password stops working and we sign her out on her other devices.'}
   if(kk=='fp3'){t=q('.fnote')[0];x='To address the security gap, changing the password signs her out on all her other devices.'}
   if(kk=='slink'){t=q('.lnote')[0];x='We only ask to link after the email code, to keep each account safe.'}
-  if(!t)return;antg=t;t.style.outline='2px dashed #c2185b';t.style.outlineOffset='3px';
+  if(!t)return;antg=t;
   anno.innerHTML='<b>Design note</b><p>'+x+'</p>';anno.hidden=false;requestAnimationFrame(place)};
  dev.addEventListener('scroll',()=>place(),{passive:true});addEventListener('resize',()=>place());
  const radios=()=>q('[data-act="ashare"],[data-act="ahide"]').forEach(b=>{const on=(b.dataset.act=='ahide')==p.hide;b.setAttribute('aria-pressed',on);b.querySelector('.rad').style.cssText=`width:22px;height:22px;border-radius:50%;flex:none;box-sizing:border-box;${on?'background:#007aff;border:7px solid #007aff;box-shadow:inset 0 0 0 4px #fff':'border:1.5px solid #c7c7cc'}`});
