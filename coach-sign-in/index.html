@@ -237,6 +237,7 @@ function Proto(i){
   q('input').forEach(e=>{e.autocomplete='off';if(e.type=='password'){e.type='text';e.classList.add('pw')}lab(e)});
   if(CK&&p.linked&&['ship','shipM','bagM'].includes(k)&&!p.told){const hd=q('.s > header')[0],m=q('main')[0]||q('.s')[0];(hd||m).insertAdjacentHTML(hd?'afterend':'afterbegin',`<div role="status" style="display:flex;gap:12px;align-items:center;background:#f7f7f7;border-radius:2px;padding:12px;margin:12px;font-size:14px;line-height:1.4;letter-spacing:.2px"><img src="${ICONS.success}" alt="" style="width:16px;height:16px;flex:none"><span style="flex:1"><b>Your Google account is now linked to your Coach account.</b> Use Google to sign in from now on.</span><button type="button" aria-label="Close message" style="border:0;background:none;padding:0;font-size:18px;line-height:1">×</button></div>`)}
   swap();if(k=='apf')radios();annotate();
+  clearTimeout(p.t8);const wm=q('[role=status]').find(x=>x.textContent.includes('Welcome to your Coach account'));if(wm){p.t8=setTimeout(()=>{wm.style.transition='opacity .4s';wm.style.opacity='0';setTimeout(()=>wm.remove(),400)},8000)}
   if(CODES.includes(k))codes();p.size();guide();ring()};
  const lab=e=>{const l=e.nextElementSibling;if(!l||l.tagName!='LABEL'||e.closest('[inert]'))return;if(e.value&&k=='am1')return;
   const f=()=>{const u=e.value||root.activeElement==e;l.style.cssText='position:absolute;pointer-events:none;color:#575757;'+(u?'left:12px;top:-8px;padding:0 4px;background:#fff;font-size:12px;line-height:16px':'left:16px;top:11px;font-size:16px;line-height:22px')};
