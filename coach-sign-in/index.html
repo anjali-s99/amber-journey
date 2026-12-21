@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important
 <p class="eyebrow">Try it</p><h2>Click through a journey</h2>
 <div class="jt" id="tabs" role="tablist" aria-label="Journey"></div>
 <div id="three"></div>
-<div class="foot"><label><input type="checkbox" id="hint" checked>Outline the next button to click</label><input type="checkbox" id="notes" hidden></div>
+<div class="foot"><label><input type="checkbox" id="hint" checked>Outline the next button to click</label><label><input type="checkbox" id="notes" checked>Show design notes</label></div>
 </section>
 
 <style>
@@ -101,7 +101,7 @@ figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}
 <li><b>Emails:</b> the password reset email, and any welcome or account emails.</li>
 <li><b>Existing customers:</b> a message telling them their password is no longer used.</li></ul></div></section>
 
-<script src="screens.js?v=14"></script>
+<script src="screens.js?v=15"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -218,7 +218,18 @@ function Proto(i){
    if(s!=t.nodeValue)t.nodeValue=s}
   if(k=='gdet'&&ap)q('main img[data-i="google"]').forEach(e=>e.src=ICONS[nk=='amber'?'amber-black':nk]);
   if(hid)q('input').forEach(e=>{if(e.value==ME)e.value=RELAY})};
- const annotate=()=>{};
+ const anno=box.querySelector('.anno');let antg=null;
+ const place=()=>{if(!antg||anno.hidden)return;const st=box.querySelector('.stage').getBoundingClientRect(),r=antg.getBoundingClientRect(),dv=dev.getBoundingClientRect();
+  if(getComputedStyle(anno).position!=='absolute'){anno.style.top='';return}
+  const y=Math.max(dv.top,Math.min(r.top+r.height/2,dv.bottom))-st.top;anno.style.top=Math.max(0,y-28)+'px'};
+ const annotate=()=>{antg=null;anno.hidden=true;anno.innerHTML='';if(!$('notes').checked)return;const kk=key(),nm=PN[p.pv=='email'?p.via:p.pv];let t,x;
+  if(['gohas','gohasL','gohasC'].includes(kk)){const bb=q('b').find(e=>e.textContent.startsWith('You already have a Coach account with this email')&&!e.closest('[inert]'));t=bb&&bb.parentElement;
+   x=kk=='gohasL'?'We confirm with a code before linking accounts, to keep each account safe. For account safety, we also sign her out on her other devices.':'We confirm with a code before linking accounts, to keep each account safe. For account safety, her old password stops working and we sign her out on her other devices.'}
+  if(kk=='fp3'){t=q('.fnote')[0];x='For account safety, changing the password signs her out on all her other devices.'}
+  if(kk=='slink'){t=q('.lnote')[0];x='We only ask to link after the email code, to keep each account safe.'}
+  if(!t)return;antg=t;t.style.outline='2px dashed #c2185b';t.style.outlineOffset='3px';
+  anno.innerHTML='<b>Design note</b><p>'+x+'</p>';anno.hidden=false;requestAnimationFrame(place)};
+ dev.addEventListener('scroll',()=>place(),{passive:true});addEventListener('resize',()=>place());
  const radios=()=>q('[data-act="ashare"],[data-act="ahide"]').forEach(b=>{const on=(b.dataset.act=='ahide')==p.hide;b.setAttribute('aria-pressed',on);b.querySelector('.rad').style.cssText=`width:22px;height:22px;border-radius:50%;flex:none;box-sizing:border-box;${on?'background:#007aff;border:7px solid #007aff;box-shadow:inset 0 0 0 4px #fff':'border:1.5px solid #c7c7cc'}`});
  p.show=()=>{root.innerHTML=CSS+PCSS+'<div class="s">'+SCREENS[key()][v].replace(/\{\{(\w\w)\}\}/g,(a,h)=>HEADS[h])+'</div>';
   q('[data-i]').forEach(e=>e.src=ICONS[e.dataset.i]);
