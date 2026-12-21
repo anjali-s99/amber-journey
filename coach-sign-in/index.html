@@ -179,6 +179,7 @@ function Proto(i){
   if(k=='gch'&&p.who=='back')g=['Google’s own screen. She has used Google here before, so there’s no permission step.','@gacct'];
   if(k=='am3'&&CK)g=['Amber texts her a code, as it does today. Then she’s signed in to her Coach account.','Continue'];
   if(p.pv!='google'&&['gdet','gcode','gohas'].includes(k))g=[g[0].replace(/Google/g,PN[p.pv]),g[1]];
+  if(k=='gdet'&&p.pv=='apple'&&p.hide&&p.who=='has-account')g=['Because she hid her email, Coach can’t see that she already has an account. It treats her as a new customer, so it asks for the new-account details.','Create account'];
   return g};
  p.start=()=>{n=0;p.no=false;p.hide=false;p.linked=false;p.hist=[];open(home)};
  const swap=()=>{ // provider name and relay email on Coach's own screens, never on the page behind
