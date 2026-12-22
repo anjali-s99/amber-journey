@@ -101,7 +101,7 @@ figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}
 <li><b>Emails:</b> the password reset email, and any welcome or account emails.</li>
 <li><b>Existing customers:</b> a message telling them their password is no longer used.</li></ul></div></section>
 
-<script src="screens.js?v=15"></script>
+<script src="screens.js?v=16"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -140,9 +140,9 @@ const K={
  gcs:['First time only: Google asks if Coach can see her name and email.','@gcont'],
  gem:['Google’s own sign-in. She types the email of a different Google account.','@gnext'],
  gph:['Google checks it’s her by sending a prompt to her phone.','Wait a moment.'],
- apf:['Apple’s own sheet. She can share her real email, or hide it behind an Apple relay address.','@acont'],
- apb:['She has used Apple here before, so Apple only asks her to confirm.','@acont'],
- apx:['Face ID checks it’s her.','Wait a moment.'],
+ apf:['First time with Apple only: Apple asks for her name, and whether to share or hide her email. Hide My Email is selected, so Coach gets a relay address.','@acont'],
+ apb:['She has used Apple here before. Apple’s own sheet asks her to confirm, and her email stays hidden.','@acont'],
+ apx:['Face ID checks it’s her, then Apple signs her in.','Wait a moment.'],
  am1:['Amber’s own page (myamber.ae) opens. She enters her phone number. This stays the same in every phase.','@amnext'],
  am3:['Amber texts her a code, as it does today. Coach doesn’t send a second one.','Continue'],
  coSheet:['',''],
@@ -158,7 +158,7 @@ $('tabs').innerHTML=O.map((o,i)=>`<button type="button" role="tab" data-n="${i}"
 let cur=0;
 const tab=n=>{cur=n;document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i==n));document.querySelectorAll('#three .opt').forEach((b,i)=>b.classList.toggle('on',i==n));if(P[n]){P[n].size();P[n].see();hashOut()}};
 const LBL={signin:'Coach: sign-in page',nopw:'Coach: sign-in page',form:'Coach: create account page',coBag:'Coach: bag',coSheet:'Coach: sign in to checkout',coGuest:'Coach: guest checkout',
- gch:'Google: choose an account',gem:'Google: sign in with another account',fp1:'Coach: forgot password',fp2:'Coach: check your email',fp3:'Coach: new password',gph:'Google: check on her phone',gcs:'Google: share name and email',apf:'Apple: share or hide email',apb:'Apple: confirm',apx:'Apple: Face ID',am1:'Amber: phone number',am3:'Amber: code',
+ gch:'Google: choose an account',gem:'Google: sign in with another account',fp1:'Coach: forgot password',fp2:'Coach: check your email',fp3:'Coach: new password',gph:'Google: check on her phone',gcs:'Google: share name and email',apf:'Apple: sign in',apb:'Apple: sign in',apx:'Apple: Face ID',am1:'Amber: phone number',am3:'Amber: code',
  gcode:'Coach: email code',gohas:'Coach: email code, link accounts',mcode:'Coach: email code',gdet:'Coach: add phone number',socpw:'Coach: account uses another sign-in',slink:'Coach: link accounts?',mcode1:'Coach: email code',name:'Coach: add details',sep:'Coach: accounts not linked',
  mrg:'Coach: merge your bag?',bagM:'Coach: merged bag',ship:'Coach: checkout',shipM:'Coach: checkout',new:'Coach: signed in, new account',back:'Coach: signed in',linkedcode:'Coach: signed in, accounts linked',linkedpw:'Coach: signed in, accounts linked',acct:'Coach: Account Details'};
 const URL_={gem:'accounts.google.com',gph:'accounts.google.com',gch:'accounts.google.com',gcs:'accounts.google.com',am1:'myamber.ae',am3:'myamber.ae',coBag:'coach.ae/bag',coSheet:'coach.ae/bag',coGuest:'coach.ae/bag',mrg:'coach.ae/bag',bagM:'coach.ae/bag',ship:'coach.ae/checkout',shipM:'coach.ae/checkout',acct:'coach.ae/account',new:'coach.ae/account',back:'coach.ae/account',linkedcode:'coach.ae/account',linkedpw:'coach.ae/account'};
@@ -168,28 +168,29 @@ function Proto(i){
  const q=x=>[...root.querySelectorAll(x)],find=t=>{if(t&&t[0]=='@')return q(`[data-act="${t.slice(1)}"]`)[0];if(t&&t.startsWith('#pv:'))return q(`[data-pv="${t.slice(4)}"]`).filter(e=>!e.closest('[inert]'))[0];const l=q('a,button').filter(e=>e.textContent.trim()==t&&!e.closest('[inert]'));return l.find(e=>e.closest('main,aside,[role=dialog]'))||l[0]};
  const say=t=>{tip.textContent=t;tip.hidden=false;clearTimeout(t2);t2=setTimeout(()=>tip.hidden=true,3600)};
  const PN={google:'Google',apple:'Apple',amber:'Amber',email:'Email'};
- const key=()=>{if(k=='acct')return i?(p.who=='new'?'acN':'acL'):p.pw?'acP':p.who=='new'?'acG':'acF';
+ const key=()=>{const nw=p.who=='new'||(p.pv=='apple'&&p.hide&&p.who=='has-account')||(p.pv=='google'&&p.alt);if(k=='acct')return i?(nw?'acN':'acL'):p.pw?'acP':nw?'acG':'acF';
   if(k=='sep')return i==1?'sep1':'sep3';if(NATS.includes(k))return k+['','L','C'][i];
   if(k=='gohas')return ['gohas','gohasL','gohasC'][i];if(k=='gcode')return ['gcode','gcodeL','gcodeC'][i];return k};
  p.size=()=>{const w=v=='m'?390:1440;if(dev.clientWidth)sc.style.cssText=`width:${w}px;zoom:${dev.clientWidth/w}`};
  const open=x=>{clearTimeout(t1);k=x;tip.hidden=true;const lb=LBL[x];if(lb&&p.hist[p.hist.length-1]?.[0]!==lb)p.hist.push([lb,NATS.includes(x)]);
   if(CODES.includes(x)){typed='';let c;do c=String(Math.floor(100000+Math.random()*900000));while(c==code);code=c}
   if(![...WAIT,...START,...DONE,...NATS,'acct','form','coBag','mrg','bagM'].includes(x))n++;if(DONE.includes(x))p.last=x;if(START.includes(x))p.pw=false;
-  p.show();dev.scrollTop=0;see();if(x=='apx')t1=setTimeout(afterProvider,1300);if(x=='gph')t1=setTimeout(()=>open('gcs'),1800)};
- const kind=()=>(p.pv=='apple'&&p.hide)||(p.pv=='google'&&p.alt)?'new':({new:'new',back:'linked','has-account':'has',social:'linked'})[p.who];
+  p.show();dev.scrollTop=0;see();if(x=='apx'){const st=()=>q('.apst')[0];t1=setTimeout(()=>{if(st())st().textContent='Signing in…';t1=setTimeout(()=>{if(st())st().textContent='Done';const sp=q('.apspin')[0];if(sp)sp.outerHTML='<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#007aff" stroke-width="3"/><path d="M12 20.5l5.5 5.5L28 15" fill="none" stroke="#007aff" stroke-width="3"/></svg>';t1=setTimeout(afterProvider,600)},800)},900)}if(x=='gph')t1=setTimeout(()=>open('gcs'),1800)};
+ const kind=()=>(p.pv=='apple'&&p.hide&&(p.who=='new'||p.who=='has-account'))||(p.pv=='google'&&p.alt)?'new':({new:'new',back:'linked','has-account':'has',social:'linked'})[p.who];
  const afterSignin=()=>open(p.bag=='full'?'mrg':'ship');
  function afterProvider(){const g=kind();
   if(p.pv=='amber')return open('am1');
   if(g=='linked')return CK?afterSignin():open('back');
   open(g=='new'?'gcode':'gohas')}
- const cancel=()=>{p.hide=false;open(CK?'coSheet':home);say(`She closed ${PN[p.pv]}’s screen. Nothing changed on Coach.`)};
- const startPv=()=>{p.hide=false;p.alt=false;p.linked=false;if(p.pv=='google')open('gch');else if(p.pv=='apple')open(p.who=='back'||p.who=='social'?'apb':'apf');else open('am1')};
+ const cancel=()=>{p.hide=p.pv=='apple';open(CK?'coSheet':home);say(`She closed ${PN[p.pv]}’s screen. Nothing changed on Coach.`)};
+ const startPv=()=>{p.hide=p.pv=='apple';p.alt=false;p.linked=false;if(p.pv=='google')open('gch');else if(p.pv=='apple')open(p.who=='back'||p.who=='social'?'apb':'apf');else open('am1')};
  const goal=()=>{
   if(k=='coBag')return['Sara is shopping as a guest. Her bag has 2 items.','Checkout securely'];
   if(START.includes(k)){
    if(p.no)return i==1?['She signs in with her email and a code instead.','Continue']:['She signs in with her email and password, same as today.','Sign in'];
    if(p.pv=='email'){const V=PN[p.via];if(i==1)return[{new:'She has no Coach account yet. She enters her email.','has-account':'She has a Coach account. She enters her email.',social:'Her Coach account was made with '+V+'. Today she enters her email instead.'}[p.who],'Continue'];
     if(CK)return['She signs in with her email and password.','Sign in'];
+    if(p.who=='social'&&p.via=='apple')return p.aerr?['Her Coach account was made with Apple, so it only knows her hidden Apple relay email. Coach finds no account for sara.ahmed@gmail.com. She signs in with Apple instead.','#pv:apple']:['Her Coach account was made with Apple, so it only has her hidden Apple relay email. Today she tries her real email and a password.','Sign in'];
     return p.who=='new'?['She has no Coach account yet. She registers with her email.','Create account']:p.who=='social'?['Her Coach account was made with '+V+', so it has no password. Today she tries her email and a password.','Sign in']:['She has a Coach account with a password.','Sign in']}
    const w={new:'She has no Coach account yet.','has-account':'She has a Coach account, and uses '+PN[p.pv]+' here for the first time.',back:'She has used '+PN[p.pv]+' here before.'}[p.who];
    return[(CK?'She signs in to check out faster. ':'')+w,PVB[p.pv]]}
@@ -198,7 +199,8 @@ function Proto(i){
   if(k=='socpw')g=['Her Coach account was made with '+V+', so it has no password. Coach tells her, and sends her to '+V+'.','@viacont'];
   if(k=='mcode1')g=['Before anything is linked, Coach emails her a code to check the email is hers.','Confirm'];
   if(k=='slink')g=['The code proved the email is hers, so it’s now safe to ask if she wants to link.','Link accounts'];
-  if(k=='mcode'&&p.who=='social')g=['Coach emails her a code. The code proves the email is hers, so she can sign in to her account even though it was made with '+V+'.','Confirm'];
+  if(k=='mcode'&&p.who=='social'&&p.via=='apple')g=['Her Apple account only has a hidden relay email, so Coach has no account for sara.ahmed@gmail.com. The code starts a new account on her real email.','Confirm'];
+  else if(k=='mcode'&&p.who=='social')g=['Coach emails her a code. The code proves the email is hers, so she can sign in to her account even though it was made with '+V+'.','Confirm'];
   if(k=='gcode'&&p.pv=='apple'&&p.hide)g=[p.who=='has-account'?'Apple gives Coach a hidden relay email, so Coach can’t tell she already has an account. It makes a new one and sends the code to the relay email, which Apple forwards to her.':'Apple gives Coach a hidden relay email. Coach sends the code there, and Apple forwards it to her.','Confirm'];
   if(k=='gcode'&&p.alt&&p.pv=='google')g=['This Google account uses a different email, sara.work@gmail.com. Coach has no account for it, so it treats her as a new customer.','Confirm'];
   if(k=='gch'&&(p.who=='back'||p.who=='social'))g=['Google’s own screen. She has used Google here before, so there’s no permission step.','@gacct'];
@@ -206,7 +208,7 @@ function Proto(i){
   if(p.pv!='google'&&['gdet','gcode','gohas'].includes(k))g=[g[0].replace(/Google/g,PN[p.pv]),g[1]];
   if(k=='gdet'&&p.pv=='apple'&&p.hide&&p.who=='has-account')g=['Because she hid her email, Coach can’t see that she already has an account. It treats her as a new customer, so it asks for the new-account details.','Create account'];
   return g};
- p.start=()=>{if(p.sel)p.pv=p.sel;p.reset=false;p.alt=false;p.reg=false;n=0;p.lpw=false;p.no=false;p.hide=false;p.linked=false;p.hist=[];open(home)};
+ p.start=()=>{if(p.sel)p.pv=p.sel;p.reset=false;p.alt=false;p.reg=false;n=0;p.lpw=false;p.no=false;p.hide=p.pv=='apple';p.aerr=false;p.linked=false;p.hist=[];open(home)};
  const swap=()=>{ // provider name and relay email on Coach's own screens, never on the page behind
   if(p.alt&&p.pv=='google'){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=tw.nextNode()){if(t.parentElement.closest('[inert]'))continue;const s=t.nodeValue.replace(/sara\.ahmed@gmail\.com/g,ALT).replace(/sar\*{5}ed@gmail\.com/g,'sar*****rk@gmail.com');if(s!=t.nodeValue)t.nodeValue=s}}
   if(NATS.includes(k))return;const nk=p.pv=='email'?p.via:p.pv,ap=nk=='apple'||nk=='amber',nm=PN[nk],hid=p.pv=='apple'&&p.hide;
@@ -257,7 +259,7 @@ function Proto(i){
   if(k=='gcode')return open('gdet');
   if(k=='gohas'){p.linked=true;if(CK)return afterSignin();return open(i?'linkedpw':'linkedcode')}
   if(k=='mcode1')return open('slink');
-  if(k=='mcode')return open(p.who=='new'?'name':'back')};
+  if(k=='mcode')return open(p.who=='new'||(p.who=='social'&&p.via=='apple')?'name':'back')};
  const see=()=>{const e=root.querySelector('.hint')||(CODES.includes(k)&&vb());if(!e||!dev.clientHeight)return;const x=e.getBoundingClientRect().bottom-dev.getBoundingClientRect().bottom+20;if(x>0)dev.scrollTop+=x};
  const ring=()=>{q('.hint').forEach(e=>e.classList.remove('hint'));const m=gd.querySelector('[data-mail]');if(m)m.style.boxShadow='';if(!$('hint').checked)return;
   let g=goal()[1];if(CODES.includes(k)&&typed.length<6)g='mail';if(g=='mail'){if(m)m.style.boxShadow='0 0 0 2px currentColor';return}const e=g&&find(g);if(e)e.classList.add('hint')};
@@ -265,8 +267,8 @@ function Proto(i){
  const guide=()=>{let h;const pn=PN[p.pv];
   if(DONE.includes(k)){
    const lk=p.linked?`<span>Email to Sara: your ${pn=='Apple'?'Apple Account':pn+' account'} is now linked to your Coach account. If this wasn’t you, contact us.</span>`:'';
-   if(CK)h=`${p.reset?'<span>Password changed. She’s signed out of Coach on every other device.</span>':''}<span class="go">Signed in and at checkout with ${k=='shipM'?'4 items: her 2 and the 2 saved in her account':'her 2 guest items'}.</span>${k=='ship'&&p.bag=='full'&&!p.alt&&!p.hide?'<span>The 2 items saved in her account stay there for next time.</span>':''}${CK&&(p.alt||p.hide)?'<span>She signed in with a different email, so Coach made a new account. Her old account and its saved bag are unchanged.</span>':''}${lk}<div class="bt"><button type="button" data-re>Start again</button></div>`;
-   else h=p.reset?`<span class="go">Password changed. She’s signed in here, and signed out of Coach on every other device.</span><span>Email to Sara: your Coach password was changed. If this wasn’t you, contact us.</span><div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`:p.reg?`<span class="go">Account created. She lands on her account page with the welcome message.</span><div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`:`<span class="go">Signed in. ${n?n+(n>1?' extra Coach screens':' extra Coach screen'):'No extra Coach screens'} after ${p.pw||p.no||p.pv=='email'?'the sign-in page':pn}.</span>${p.lpw?`<span>Linked. She can now sign in with ${PN[p.via]} or her email and password.</span><span>Email to Sara: a password was added to your Coach account. If this wasn’t you, contact us.</span>`:''}${p.who=='social'&&p.sel=='email'&&i==1?`<span>Her account was made with ${PN[p.via]}. She can sign in with ${PN[p.via]} or an email code, so there’s nothing to link.</span>`:''}${k.startsWith('linked')?lk:''}${p.pv=='apple'&&p.hide&&p.who=='has-account'?'<span>She now has two Coach accounts: her old one, and a new one on the Apple relay email.</span>':''}${p.alt&&p.pv=='google'&&p.who!='new'?'<span>She used a different Google account (sara.work@gmail.com), so Coach made a separate new account. Her old one is unchanged.</span>':''}<div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`}
+   if(CK)h=`${p.reset?'<span>Password changed. She’s signed out of Coach on every other device.</span>':''}<span class="go">Signed in and at checkout with ${k=='shipM'?'4 items: her 2 and the 2 saved in her account':'her 2 guest items'}.</span>${k=='ship'&&p.bag=='full'&&!p.alt&&!(p.hide&&p.who=='has-account')?'<span>The 2 items saved in her account stay there for next time.</span>':''}${CK&&(p.alt||(p.hide&&p.who=='has-account'))?'<span>She signed in with a different email, so Coach made a new account. Her old account and its saved bag are unchanged.</span>':''}${lk}<div class="bt"><button type="button" data-re>Start again</button></div>`;
+   else h=p.reset?`<span class="go">Password changed. She’s signed in here, and signed out of Coach on every other device.</span><span>Email to Sara: your Coach password was changed. If this wasn’t you, contact us.</span><div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`:p.reg?`<span class="go">Account created. She lands on her account page with the welcome message.</span><div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`:`<span class="go">Signed in. ${n?n+(n>1?' extra Coach screens':' extra Coach screen'):'No extra Coach screens'} after ${p.pw||p.no||p.pv=='email'?'the sign-in page':pn}.</span>${p.lpw?`<span>Linked. She can now sign in with ${PN[p.via]} or her email and password.</span><span>Email to Sara: a password was added to your Coach account. If this wasn’t you, contact us.</span>`:''}${p.who=='social'&&p.sel=='email'&&p.via=='apple'&&i==1?'<span>Her Apple account keeps a hidden email, so this made a separate account on her real email. Her Apple account is unchanged.</span>':''}${p.who=='social'&&p.sel=='email'&&p.via!='apple'&&i==1?`<span>Her account was made with ${PN[p.via]}. She can sign in with ${PN[p.via]} or an email code, so there’s nothing to link.</span>`:''}${k.startsWith('linked')?lk:''}${p.pv=='apple'&&p.hide?'<span>Her Coach account shows her hidden Apple relay email, never her real one.</span>':''}${p.pv=='apple'&&p.hide&&p.who=='has-account'?'<span>She now has two Coach accounts: her old one, and a new one on the Apple relay email.</span>':''}${p.alt&&p.pv=='google'&&p.who!='new'?'<span>She used a different Google account (sara.work@gmail.com), so Coach made a separate new account. Her old one is unchanged.</span>':''}<div class="bt"><button type="button" data-ac>See Account Details</button><button type="button" data-re>Start again</button></div>`}
   else if(k=='acct')h=`<span>${i?'The Password box is gone. An alert tells her she only needs a code.':p.pw?'She signed in with a password, so she can change it here. We haven’t seen this version of the live page.':'Same as the live page for customers who use Google or Apple.'}</span><div class="bt"><button type="button" data-bk>Back to My Account</button><button type="button" data-re>Start again</button></div>`;
   else if(k=='fp2')h=`<span>${goal()[0]}</span><div class="mail"><span>Email to Sara: “Reset your Coach password”</span><button type="button" data-mail>Open link</button></div>`;
   else{const g=goal(),c=CODES.includes(k);h=`<span>${g[0]}</span>`+(c?`<div class="mail"><span>${k=='am3'?'Text message from Amber':mailTo()}: your code is <b>${code.slice(0,3)} ${code.slice(3)}</b></span><button type="button" data-mail>Use code</button></div>`:`<span class="go">${WAIT.includes(k)?g[1]:'Click '+(g[1][0]=='@'?({gacct:'Sara Ahmed',gnext:'Next',gcont:'Continue',acont:'Continue',amnext:'Continue',viacont:'Continue with '+PN[p.via]})[g[1].slice(1)]:g[1].startsWith('#pv:')?PN[g[1].slice(4)]:g[1])+'.'}</span>`)}
@@ -282,12 +284,12 @@ function Proto(i){
    if(act=='gnext'){const f=q('input[aria-label="Email or phone"]')[0];if(f&&!f.value){f.value=ALT;f._f&&f._f();clearTimeout(t1);t1=setTimeout(()=>open('gph'),650);return}return open('gph')}
    if(act=='gcont')return afterProvider();
    if(act=='gcancel'||act=='gclose'||act=='aclose'||act=='amclose')return cancel();
-   if(act=='ashare'||act=='ahide'){p.hide=act=='ahide';radios();return say(p.hide?'Coach will get a hidden relay email, not sara.ahmed@gmail.com.':'Coach will get her real email.')}
+   if(act=='ashare'||act=='ahide'){p.hide=act=='ahide';radios();guide();return say(p.hide?'Coach gets a hidden relay email and only ever shows that.':'Coach gets her real email, so Apple works like Google from here.')}
    if(act=='acont')return open('apx');
    if(act=='viacont'){p.pv=p.via;return startPv()}
    if(act=='amnext'){const f=q('input[aria-label="Mobile phone"]')[0];if(f&&!f.value){f.value='50 555 0100';clearTimeout(t1);t1=setTimeout(()=>open('am3'),600);return}return open('am3')}
    return}
-  if(e.dataset.pv){setPv(i,e.dataset.pv,false);return startPv()}
+  if(e.dataset.pv){if(p.sel=='email'&&p.who=='social'&&e.dataset.pv==p.via){p.pv=p.via;return startPv()}setPv(i,e.dataset.pv,false);return startPv()}
   if(nav&&t=='Sign in'&&(k=='form'))return open(home);if(nav&&t=='Sign in'&&(k=='signin'||k=='coSheet'))return;if(nav&&t=='Create account'&&k=='form')return;
   if(nav&&t=='Sign in'&&k=='coGuest')return open('coSheet');if(nav&&t=='Guest checkout')return k=='coGuest'?undefined:open('coGuest');
   if(t=='Show'||t=='Hide'){const f=e.parentNode.querySelector('input');f.classList.toggle('pw');e.textContent=t=='Show'?'Hide':'Show';return}
@@ -302,6 +304,7 @@ function Proto(i){
   if(t=='No, continue with current items')return open('ship');
   if(t=='Guest checkout')return say('Guest checkout stays the same as today.');
   if(t=='Continue to shipping')return say('The rest of checkout stays the same as today.');
+  if(t=='Sign in'&&!nav&&k=='signin'&&p.pv=='email'&&p.who=='social'&&p.via=='apple')return submit(()=>{p.aerr=true;const s=q('main section button').find(x=>x.textContent.trim()=='Sign in');if(s&&!q('.er').length){const z=document.createElement('p');z.className='er';z.setAttribute('role','alert');z.textContent='The email or password you entered is incorrect.';s.before(z)}guide();ring()});
   if(t=='Sign in'&&!nav&&k=='signin'&&p.pv=='email'&&p.who=='social')return submit('socpw');
   if(t=='Sign in'&&!nav&&(k=='signin'||k=='coSheet'))return p.who=='new'?say('Sara has no Coach account yet. Try a social button.'):(p.pw=true,submit(CK?afterSignin:'back'));
   if(t=='Create account'){if(k=='name'||k=='gdet')return submit(CK?'ship':'new');if(nav)return k=='form'?undefined:open('form');
