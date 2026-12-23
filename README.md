@@ -57,3 +57,19 @@ When a screen depends on how the customer paid, a "Customer paid with" switch ap
 ## Coach sign-in
 
 `coach-sign-in/index.html` shows two clickable phases side by side. Phase 1: OTP verification + password. Phase 2: passwordless (OTP only). Both include the Account Details page. Below them, each place a password appears today is shown next to its passwordless version. Names, emails and codes are made up.
+
+## Coach: View similar products
+
+`coach-view-similar/index.html` is the clickable prototype of the View Similar feature on the Coach UAE product listing page. It opens with desktop and mobile side by side; Desktop and Mobile can also be shown on their own.
+
+View Similar opens a side sheet on desktop and a bottom modal on mobile, with the chosen product on top and similar products below. Quick View is desktop only. The options differ in where View Similar sits on the product card:
+
+- **A:** pill under the price.
+- **B:** pill on the photo, with Quick View centred on hover. Its panel lists one product per row with Add to Bag.
+- **C:** rings icon with a text link.
+- **D:** circle on the photo that opens into a pill on desktop; pill beside the swatches on mobile.
+- **E:** bar across the foot of the photo (desktop only).
+- **F:** side tab on the photo.
+- **G:** Quick View and View Similar side by side on hover (desktop only).
+
+Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. Add `#option-a` to `#option-g` to the page address to open an option directly. The similar products are a stand-in ranking, not a live feed.

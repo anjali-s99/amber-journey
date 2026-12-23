@@ -1,0 +1,39 @@
+/* Coach Web and Mobile tokens, written out from the design system's tokens.json as CSS variables and text classes.
+   Garamond MT Pro and Helvetica LT Pro are licensed: they load where installed. EB Garamond stands in for Garamond here. */
+:root{
+--color-black:#000;--color-white:#fff;--color-primary:#000001;--color-secondary:#fffffe;--color-neutral-light:#f7f7f7;--color-neutral-light-1:#f1f1f1;--color-neutral-light-2:#e1e1e1;--color-neutral-light-3:#c5c5c5;--color-neutral-inactive:#d8d8d8;--color-neutral-base:#949494;--color-neutral-1:#6d6d6d;--color-neutral-medium:#575757;--color-neutral-dark:#333;--color-neutral-dark-1:#161616;--color-standout-primary:#333;--color-success-primary:#057550;--color-error-primary:#e01;--color-sale:#c00;--color-scrim-dark:#000000bf;--color-scrim-light:#ffffff80;--color-cta-pill-bg:#f8f8f8;--color-product-image-bg:#f0f0f0;--color-section-bg:#ebebeb;--color-border-primary:#bbbcbc;--color-button-disabled:#f5f5f5;--color-label-code:#da07ac;--color-sale-tab-shadow:#d686f9;
+--font-sans:"Helvetica LT Pro","HelveticaLTPro-Roman",Helvetica,Arial,sans-serif;
+--font-serif:"Garamond MT Pro",Garamond,"EB Garamond",Times,serif;
+--font-sans-extended:"Helvetica Neue LT Pro","HelveticaNeue LT 53 Ex",Helvetica,Arial,sans-serif;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;--space-24:96px;--space-30:120px;
+--border-radius-none:0;--border-radius-xs:2px;--border-radius-s:4px;--border-radius-m:8px;--border-radius-l:12px;--border-radius-xl:16px;--border-radius-full:9999px;
+--border-width-xs:.5px;--border-width-s:1px;--border-width-m:2px;--border-width-l:4px;--border-width-xl:8px;
+--shadow-bottom:0 6px 10px -3px #0000001a;--shadow-top:0 -6px 10px -3px #0000001a;--shadow-left:-6px 0 10px -3px #0000001a;--shadow-right:6px 0 10px -3px #0000001a;--shadow-navbar:0 1px 4px 0 #0000001a;--shadow-corner-cta:0 5.71px 15.24px 0 #00000029;
+}
+.text-display1-xl{font:700 44px/1.15 var(--font-sans);letter-spacing:.2px}
+.text-display1-l{font:700 30px/1.15 var(--font-sans);letter-spacing:.2px}
+.text-display1-m{font:700 26px/1.15 var(--font-sans);letter-spacing:.2px}
+.text-display1-s{font:700 20px/1.2 var(--font-sans);letter-spacing:.2px}
+.text-display1-xs{font:700 16px/1.2 var(--font-sans);letter-spacing:.2px}
+.text-display1-xxs{font:700 14px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-display1-xxxs{font:700 12px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-body1-l{font:400 16px/1.35 var(--font-sans);letter-spacing:.2px}
+.text-body1-m{font:400 14px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-body1-s{font:400 12px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-body1-xs{font:400 10px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-body2-l{font:400 20px/1.4 var(--font-serif);letter-spacing:.2px}
+.text-body2-m{font:400 16px/1.4 var(--font-serif);letter-spacing:.2px}
+.text-body2-s{font:400 14px/1.4 var(--font-serif);letter-spacing:.2px}
+.text-cta1-m{font:400 14px/1 var(--font-sans);letter-spacing:1.25px}
+.text-cta1-s{font:400 12px/1 var(--font-sans);letter-spacing:1.25px}
+.text-cta1-xs{font:400 10px/1 var(--font-sans);letter-spacing:1.25px}
+.text-cta1-pill-xs{font:400 10px/1.2 var(--font-sans)}
+.text-cta2-xxs{font:400 10px/1 var(--font-sans-extended);letter-spacing:.2px}
+.text-link1-m{font:400 14px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-link1-s{font:400 12px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-link1-xs{font:400 10px/1.4 var(--font-sans);letter-spacing:.2px}
+.text-eyebrow1-l{font:400 12px/1.15 var(--font-sans);letter-spacing:1.25px}
+.text-eyebrow1-m{font:400 10px/1.35 var(--font-sans);letter-spacing:1px}
+.text-label1-m{font:700 12px/1.35 var(--font-sans);letter-spacing:1px}
+.text-label1-xs{font:700 10px/1.35 var(--font-sans);letter-spacing:1px}
+.text-cta2-xs{font:400 12px/1 var(--font-sans-extended);letter-spacing:.2px}

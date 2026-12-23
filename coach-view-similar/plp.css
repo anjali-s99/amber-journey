@@ -1,0 +1,170 @@
+/* View similar: PLP and panel styles. Values come from the Coach tokens. ".m" on the root is the mobile layout (under 769px). */
+.plp,.plp *{box-sizing:border-box}
+.plp{position:relative;overflow:hidden;background:var(--color-white);color:var(--color-black);font:400 14px/1.4 var(--font-sans);letter-spacing:.2px}
+.plp :is(h1,h2,h3,p,ul){margin:0;padding:0}
+.plp ul{list-style:none}
+.plp img{display:block}
+.plp button{cursor:pointer;color:inherit}
+.plp button:focus-visible,.plp a:focus-visible{outline:1px solid var(--color-primary);outline-offset:2px}
+.raw{margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:start}
+.quiet{color:var(--color-neutral-medium)}
+.page{height:100%;overflow-y:auto;overflow-x:hidden}
+.page.is-locked{overflow:hidden}
+.plp .strip{padding:12px;background:var(--color-black);color:var(--color-white);text-align:center}
+.bar{position:relative;z-index:5}
+.m .bar{position:sticky;top:-1px}
+.wrap{max-width:1344px;margin:0 auto;padding:16px 12px 80px}
+.cats{padding:28px 24px 40px;background:var(--color-product-image-bg);text-align:center}
+.cats ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1010px;margin:20px auto 0}
+.cats img{height:84px;margin:0 auto 20px}
+.m .cats{padding:32px 0 28px 12px}
+.m .cats ul{display:flex;overflow-x:auto;scrollbar-width:none;margin-top:24px}
+.m .cats li{flex:0 0 33%}
+.m .cats img{margin-bottom:24px}
+.title{margin:40px 12px 0!important;text-transform:uppercase}
+.m .title{margin:36px 0 0!important;font-size:16px}
+.body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 56px;margin-top:44px}
+.m .body{display:block;margin-top:20px}
+.side h2{height:40px}
+.side button{display:flex;align-items:center;justify-content:space-between;width:100%;height:47px;padding:0 8px 0 4px;border-bottom:1px solid var(--color-neutral-light-1);text-transform:uppercase}
+.side li:first-child button{border-top:1px solid var(--color-neutral-light-1)}
+.m .side{display:none}
+.tools{display:flex;justify-content:space-between;align-items:center;height:48px;margin-bottom:0}
+.tools .sort{display:inline-flex;align-items:center;gap:2px;height:44px}
+.m .tools{margin-bottom:24px}
+.filt{height:42px;padding:0 16px;border:1px solid var(--color-neutral-inactive);border-radius:2px;background:none;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 12px;align-items:start}
+.m .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 4px;margin:0 -12px}
+.gift{grid-column:1/-1}
+.gift img{width:100%}
+.more{display:flex;justify-content:center;padding-top:56px}
+
+/* Product card, as live */
+.card{position:relative}
+.pic{position:relative;aspect-ratio:4/5;background:var(--color-product-image-bg)}
+.pic .shot{display:block;width:100%;height:100%}
+.pic img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;z-index:1;top:12px;inset-inline-start:8px;pointer-events:none}
+.hit{position:absolute;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;padding:0;background:none}
+.fav{top:0;inset-inline-end:0}
+.info{padding:12px 8px 0}
+.info a{color:inherit;text-decoration:none}
+.info .nm{text-wrap:pretty}
+.info .pr{margin-top:6px}
+.meta{display:flex;align-items:center;justify-content:space-between;min-height:25px;margin-top:10px}
+.sws{display:flex;gap:4px;margin-inline-start:-4px}
+.hov{position:absolute;z-index:2;inset:auto 0 0;display:flex;opacity:0}
+.card:is(:where(.plp:not(.m)) :hover,:focus-within,.sim) .hov{opacity:1}
+.hov button{flex:1;height:36px;padding:0;border:1px solid var(--color-primary);background:var(--color-white);text-align:center;text-transform:uppercase;white-space:nowrap}
+.hov button+button{border-inline-start:0}
+.hov button:is(:where(.plp:not(.m)) :hover){background:var(--color-primary);color:var(--color-white)}
+.m .hov{display:none}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides>*{flex:0 0 100%;scroll-snap-align:start;overflow:hidden;height:100%}
+.zoom1 img{transform:scale(1.9);transform-origin:50% 82%}
+.zoom2 img{transform:scale(2.6);transform-origin:86% 78%}
+.dots{position:absolute;z-index:1;inset:auto 0 8px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--color-neutral-inactive)}
+.dots i.on{background:var(--color-neutral-medium)}
+
+/* Panel shell */
+.scrim{position:absolute;z-index:20;inset:0;background:var(--color-scrim-dark)}
+.scrim .away{position:absolute;inset:0;width:100%;height:100%;cursor:default!important}
+.dlg{position:absolute;display:grid;background:var(--color-white)}
+.x{position:absolute;z-index:3;top:24px;inset-inline-end:12px;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0}
+.m .x{top:12px}
+.dlg--duo .x{top:20px}.m .dlg--duo .x{top:8px}.m .dlg--gallery .x{top:8px}.m .dlg--shelf .x{top:8px}
+.anc{display:flex;gap:16px;align-items:center}
+.anc img{background:var(--color-product-image-bg);object-fit:cover}
+.anc .t{display:grid;gap:4px;justify-items:start}
+.anc .go{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{white-space:nowrap;width:max-content;flex:none}
+.page,.list,.dlg--duo{scrollbar-width:thin;scrollbar-color:var(--color-neutral-light-3) transparent}
+.m .page,.m .list{scrollbar-width:none}
+.list{overflow-y:auto;overscroll-behavior:contain}
+.list ul{display:grid;gap:28px 12px}
+.it{position:relative}
+.it .ph{position:relative;display:block;width:100%;aspect-ratio:4/5;background:var(--color-product-image-bg)}
+.it .ph img{width:100%;height:100%;object-fit:cover}
+.it .tx{display:grid;gap:4px;justify-items:start;padding:10px 4px 0}
+.it .add{margin-top:6px}
+.arrows{display:none}
+
+.say{position:absolute;z-index:40;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px)}
+.say .coach-toast{box-shadow:var(--shadow-corner-cta)}
+.fab{position:absolute;z-index:6;bottom:24px;inset-inline-end:20px}
+.fab .coach-round-btn{width:48px;height:48px;border-color:transparent;box-shadow:var(--shadow-corner-cta)}
+
+/* Options E to G: the Coach UK pattern (rings icon, pill, "Your pick" panel) */
+.plp .tp-e{position:relative;gap:8px;height:36px;margin-top:12px;padding:0 16px 0 12px;border-color:var(--color-neutral-inactive)}
+.plp .tp-e:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
+.plp .tp-e::after,.tp-f::after{content:"";position:absolute;inset:-6px}
+.tp-f{position:absolute;z-index:3;bottom:8px;inset-inline-end:8px;gap:5px;padding:0 10px 0 7px;border-color:var(--color-neutral-inactive)}
+.tp-f:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
+.tp-f--quick{inset-inline:8px auto;padding:0 10px;opacity:0}
+.card:is(:where(.plp:not(.m)) :hover,:focus-within,.sim) .tp-f--quick{opacity:1}
+.m .card:has(.tp-f) .dots{justify-content:flex-start;bottom:18px;padding-inline-start:10px}
+.tp-g{display:inline-flex;align-items:center;gap:6px;height:44px;margin-top:2px}
+.tp-g span{padding-bottom:4px;margin-top:4px;border-bottom:1px solid currentColor}
+.tp-g:is(:where(.plp:not(.m)) :hover){color:var(--color-neutral-medium)!important}
+.dlg--pick{inset-block:0;inset-inline-end:0;width:min(560px,100%);grid-template-rows:auto auto auto minmax(0,1fr);box-shadow:var(--shadow-left)}
+.dlg--pick .hd{display:none}
+.dlg--pick .anc{padding:16px 72px 16px 24px;border-bottom:1px solid var(--color-neutral-inactive)}
+.dlg--pick .anc img{width:72px;height:90px}
+.dlg--grid .list ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dlg--rows .list ul{gap:0}
+.dlg--rows .it{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--color-neutral-light-1)}
+.dlg--rows .it .tx{padding:0 44px 0 0}
+.dlg--rows .it .fav{top:50%;margin-top:-22px;inset-inline-end:-10px}
+.dlg--pick .x{top:12px}
+.m .dlg--pick{inset:auto 0 0;width:auto;height:76%;box-shadow:var(--shadow-top)}
+.m .dlg--pick .anc{padding:10px 64px 10px 12px;gap:12px}
+.m .dlg--pick .anc img{width:56px;height:70px}
+.m .dlg--grid .list ul{gap:24px 8px}
+.m .dlg--rows .it{grid-template-columns:96px minmax(0,1fr)}
+.dlg--pick{grid-template-rows:auto minmax(0,1fr)}
+.dlg--pick .list{padding:24px 24px 40px}
+.m .dlg--pick .list{padding:16px 12px 32px}
+.dlg--rows .list,.m .dlg--rows .list{padding-top:4px}
+.dlg--rows .it:first-child{border-top:0}
+
+/* On-photo triggers, options D to F */
+.on-dot,.on-bar,.on-tab,.on-peek{position:absolute;z-index:3;color:var(--color-black)}
+/* D: circle that opens into a pill on hover */
+.plp .on-dot{bottom:8px;inset-inline-end:8px;display:flex;align-items:center;justify-content:flex-end;height:34px;min-width:34px;padding:0 6px;border:1px solid var(--color-neutral-inactive);border-radius:var(--border-radius-full);background:var(--color-white)}
+.on-dot::after{content:"";position:absolute;inset:-6px}
+.on-dot span{display:none;margin-inline:6px 5px;white-space:nowrap}
+.plp:not(.m) .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot span,.on-dot:focus-visible span{display:block}
+.plp .on-dot:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
+/* E: bar across the foot of the photo */
+.plp .on-bar{inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;border-top:1px solid var(--color-neutral-inactive);background:var(--color-white)}
+.plp .on-bar:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
+.card:has(.on-bar) .hov{bottom:36px}
+.m .on-bar::after{content:"";position:absolute;inset:-4px 0}
+.m .card:has(.on-bar) .dots{bottom:42px}
+.card:has(.on-bar) :is(.shot,.slides>a) img{transform:scale(.9);transform-origin:50% 8%}
+/* F: tab on the edge of the photo */
+.plp .on-tab{top:48px;right:0;bottom:auto;left:auto;display:flex;align-items:center;gap:6px;width:28px;padding:10px 0;justify-content:center;writing-mode:vertical-rl;border:1px solid var(--color-neutral-inactive);border-right:0;border-radius:2px 0 0 2px;background:var(--color-white)}
+.on-tab span{white-space:nowrap}
+.on-tab::after{content:"";position:absolute;inset:0 0 0 -16px}
+.plp .on-tab:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
+
+/* A and C: centred on the card. B: the pill lifts clear of the Quick View bar */
+.plp .tp-e,.plp .tp-g{display:flex;width:max-content;margin-inline:auto}
+
+
+/* D on desktop: at rest a circle; on hover Quick View and View Similar are two equal pills */
+.plp .on-dot{width:34px;padding:0;justify-content:center}
+.plp .card:has(.on-dot) .tp-f--quick{bottom:8px;width:calc(50% - 12px);height:34px;padding:0;justify-content:center}
+.plp .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot,.plp .on-dot:focus-visible{width:calc(50% - 12px)}
+.plp .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot span,.plp .on-dot:focus-visible span{margin-inline:0 5px}
+/* D on mobile: a labelled pill on the swatch row, so the photo stays clear and the card gets no taller */
+.plp .beside{position:relative;flex:none;gap:5px;height:32px;padding:0 12px 0 8px;border-color:var(--color-neutral-inactive);background:var(--color-white)}
+.plp .beside::after{content:"";position:absolute;inset:-6px}
+.plp .beside:is(:active,.sim){background:var(--color-black);border-color:var(--color-black);color:var(--color-white)}
+.m .meta:has(.beside){min-height:32px}
+/* Phones have no hover: nothing on the mobile layout reacts to a pointer passing over it, only to a tap */
+.m .coach-swatch:not([aria-pressed="true"]){border-color:transparent}
+.m .coach-pill-btn:not(:active,.sim){background-color:var(--color-white)}
