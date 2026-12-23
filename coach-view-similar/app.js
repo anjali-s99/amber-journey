@@ -4,12 +4,12 @@ const h = React.createElement, { useState, useRef, useEffect, useLayoutEffect } 
 /* The seven options. "hover" is what the shopper sees on desktop, "tap" on mobile. */
 const OPTIONS = [
   { id: 'a', name: 'Pill under price', at: '.tp-e', panel: 'grid', hover: 'the pill fills black from the left and the rings close together.' },
-  { id: 'b', name: 'Pill on product image', at: '.tp-f', panel: 'rows', hover: 'Quick View appears in the middle of the product image. Over the pill, Quick View goes away and the pill fills black.' },
-  { id: 'c', name: 'Link under product image', at: '.tp-g', panel: 'grid', hover: 'the underline redraws from the left and the rings close together.' },
-  { id: 'd', name: 'Circle on product image', nameM: 'Pill beside swatches', at: '.on-dot', atM: '.beside', panel: 'grid', hover: 'the circle opens into a labelled pill the same size as Quick View, then fills black.' },
-  { id: 'e', desktopOnly: true, name: 'Bar on product image', at: '.on-bar', panel: 'grid', hover: 'Quick View rises above the bar, then the bar fills black from below.' },
-  { id: 'f', name: 'Side tab on product image', at: '.on-tab', panel: 'grid', hover: 'the tab widens as you enter the card, then fills black from the edge.' },
-  { id: 'g', desktopOnly: true, name: 'Split bar on product image', at: '.hov .vs', panel: 'grid', hover: 'Quick View and View Similar rise side by side, then the one under the pointer fills black.' }
+  { id: 'b', name: 'Pill on image', at: '.tp-f', panel: 'rows', hover: 'Quick View appears in the middle of the image. Over the pill, Quick View goes away and the pill fills black.' },
+  { id: 'c', name: 'Link under image', at: '.tp-g', panel: 'grid', hover: 'the underline redraws from the left and the rings close together.' },
+  { id: 'd', name: 'Circle on image', nameM: 'Pill beside swatches', at: '.on-dot', atM: '.beside', panel: 'grid', hover: 'the circle opens into a labelled pill the same size as Quick View, then fills black.' },
+  { id: 'e', desktopOnly: true, name: 'Bar on image', at: '.on-bar', panel: 'grid', hover: 'Quick View rises above the bar, then the bar fills black from below.' },
+  { id: 'f', name: 'Side tab on image', at: '.on-tab', panel: 'grid', hover: 'the tab widens as you enter the card, then fills black from the edge.' },
+  { id: 'g', desktopOnly: true, name: 'Split bar on image', at: '.hov .vs', panel: 'grid', hover: 'Quick View and View Similar rise side by side, then the one under the pointer fills black.' }
 ];
 
 /* Names, prices, colours and badges as listed on coach.ae, 22 December 2026. */

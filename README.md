@@ -65,11 +65,11 @@ When a screen depends on how the customer paid, a "Customer paid with" switch ap
 View Similar opens a side sheet on desktop and a bottom modal on mobile, with the chosen product on top and similar products below. Quick View is desktop only. The options differ in where View Similar sits on the product card:
 
 - **A:** pill under the price.
-- **B:** pill on the product image, with Quick View centred on hover. Its panel lists one product per row with Add to Bag.
-- **C:** link under the product image, with a rings icon.
-- **D:** circle on the product image that opens into a pill on desktop; pill beside the swatches on mobile.
-- **E:** bar across the foot of the product image (desktop only).
-- **F:** side tab on the product image.
-- **G:** split bar on the product image, with Quick View and View Similar side by side on hover (desktop only).
+- **B:** pill on the image, with Quick View centred on hover. Its panel lists one product per row with Add to Bag.
+- **C:** link under the image, with a rings icon.
+- **D:** circle on the image that opens into a pill on desktop; pill beside the swatches on mobile.
+- **E:** bar across the foot of the image (desktop only).
+- **F:** side tab on the image.
+- **G:** split bar on the image, with Quick View and View Similar side by side on hover (desktop only).
 
 Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. Add `#option-a` to `#option-g` to the page address to open an option directly. The similar products are a stand-in ranking, not a live feed.
