@@ -87,7 +87,7 @@ body{margin:0;background:var(--color-section-bg);color:var(--color-black);font:4
 .ctl button:focus-visible{outline:2px solid #000;outline-offset:2px}
 .ctl h1{margin:0;font-size:16px;line-height:1.3}
 .ctl h1 span{font-weight:400;color:var(--color-neutral-medium);margin-inline-start:8px}
-.opts{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px}
 .opts button{flex:1 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--color-neutral-inactive);border-radius:2px;background:#fff;white-space:nowrap}
 .opts button:hover{border-color:#000}
 .opts button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
@@ -107,4 +107,4 @@ body{margin:0;background:var(--color-section-bg);color:var(--color-black);font:4
 .pane>.fit{position:absolute;top:0;transform-origin:0 0}
 .pane .plp{width:100%;height:100%}
 @media(max-width:768px){.ctl{grid-template-columns:minmax(0,1fr);padding:10px 12px;gap:8px}.ctl h1 span{display:block;margin:0;font-size:13px}.acts2{overflow-x:auto;scrollbar-width:none;padding:2px}.acts2 button{flex:1 0 auto}.opts button{flex:none}.note{font-size:13px}}
-@media(max-width:600px){.seg{display:none}}
+@media(max-width:600px){.opts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg{display:none}}
