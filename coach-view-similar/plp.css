@@ -189,3 +189,9 @@
 .pdp-tx{display:grid;gap:16px;justify-items:start}
 .pdp-add{width:100%;margin-top:8px}
 .pdp-add>*{width:100%}
+
+/* Product names stop after two lines, with an ellipsis. In a row of cards a name always takes two lines of space, so prices,
+   View Similar buttons, swatches and Add to Bag line up across the row. The full name stays in the page for screen readers. */
+.plp :is(.nm,.it h3,.anc :is(h2,h3)){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.plp :is(.nm,.it h3){min-height:2.8em}
+.plp :is(.nm,.it h3) a:focus-visible{outline-offset:-1px}
