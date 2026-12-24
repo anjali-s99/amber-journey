@@ -105,7 +105,7 @@ function Panel({ bag, rows, out, close, saved, save, add, go }) {
       h('button', { type: 'button', className: 'x', 'data-close': true, 'aria-label': 'Close', onClick: close }, Icon('close', 24)),
       h('div', { className: 'anc' }, h('img', { src: bag.img, alt: '' }),
         h('div', { className: 't' }, h('span', { className: 'text-eyebrow1-m quiet' }, 'Your pick'), h('h2', { className: 'text-body2-m', style: { margin: 0 } }, bag.name), h(C.Price, { price: bag.text }))),
-      h('div', { className: 'list' }, h('ul', null, similarTo(bag).map((b, i) => h('li', { key: b.id, className: 'it', style: { '--i': i } },
+      h('div', { className: 'list' }, rows && h('h2', { className: 'lt' }, 'Similar products'), h('ul', null, similarTo(bag).map((b, i) => h('li', { key: b.id, className: 'it', style: { '--i': i } },
         h('a', { className: 'ph', href: '#product', onClick: go, tabIndex: -1, 'aria-hidden': true }, h('img', { src: b.img, alt: '' })),
         h(Heart, { on: !!saved[b.id], flip: () => save(b.id) }),
         h('div', { className: 'tx' }, h('h3', { className: 'text-body2-m' }, h('a', { href: '#product', onClick: go, style: { color: 'inherit', textDecoration: 'none' } }, b.name)), h(C.Price, { price: b.text }),
