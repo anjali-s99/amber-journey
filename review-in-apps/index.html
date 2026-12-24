@@ -34,9 +34,10 @@ button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
 .tabs button{min-height:64px;padding:8px;border:0;border-left:1px solid #3a3a42;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}.tabs button:first-child{border-left:0}
 .tabs button b{font-size:14px;font-weight:600;line-height:1.25;text-wrap:balance}.tabs button span{font-size:12px;line-height:1.2;opacity:.7}
 .tabs button[aria-selected=true]{background:#fff;color:#111}
-.list{border-top:1px solid var(--line)}
+.list{border-top:0}
 .list button{width:100%;display:flex;gap:24px;align-items:center;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);text-align:left}
 .list .l{width:18px;font-size:15px}.list .n{display:block;font-size:19px}.list .d{display:block;font-size:13px;color:var(--dim)}
+.list .hlbox{border:1px solid rgba(255,255,255,.55);margin:0 -16px 8px;padding:0 15px}.list .hlbox button:last-child{border-bottom:0}
 .list button[aria-pressed=true]{color:#fff}.list button[aria-pressed=true] .n,.list button[aria-pressed=true] .l{font-weight:700}
 .row{display:flex;align-items:center;gap:16px}
 .restart{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;height:44px;padding:0 16px;line-height:1;border:1.5px solid #fff;background:none;color:#fff;font-size:15px;font-weight:600}
@@ -168,10 +169,10 @@ const MIDI={brand:'Zimmermann',name:'Lace Midi Dress',img:'assets/dress-v2.png',
 const CLUTCH={brand:'Zimmermann',name:'Shell Clutch',img:'assets/clutch-v3.png',meta:'Pearl · Qty 1'};
 const OPTS=[
  ['A','Corner mini pill','Slides in from the right to a bottom corner'],
- ['B','Animated bottom pill','Slides in from the right, just above the tab bar'],
- ['C','Bottom sheet','App sheet with rating stars'],
- ['D','Centre modal','Pops in over a dimmed page'],
- ['E','Side slide-in card','Slides in from the right edge'],
+ ['B','Side slide-in card','Slides in from the right edge'],
+ ['C','Animated bottom pill','Slides in from the right, just above the tab bar'],
+ ['D','Bottom sheet','App sheet with rating stars'],
+ ['E','Centre modal','Pops in over a dimmed page'],
  ['F','Docked bar','Rises from behind the tab bar']];
 let st={opt:'A',multi:true,more:false};
 const fresh=()=>({screen:'home',msg:'in',card:false,product:DRESS,rating:0,fromOrder:false});
@@ -202,8 +203,13 @@ const rowR=w=>{const h=Math.round(w*4/3);return `<div style="display:flex;flex-s
 const stackC=(d,ring)=>{const o=Math.round(d*.55),sl=SLOTS(),ni=sl.filter(x=>x!='+N').length,pos=i=>sl[i]=='+N'?(ni-1)*o+d-PLUSOV:i*o,tw=pos(sl.length-1)+d;return `<span style="position:relative;display:block;width:${tw}px;height:${d}px;flex-shrink:0">${sl.map((src,i)=>`<span style="position:absolute;left:${pos(i)}px;top:0;width:${d}px;height:${d}px;z-index:${src=='+N'?6:5-i};box-sizing:border-box;border-radius:50%;border:2px solid ${ring};background:${src=='+N'?'#cbcbcb':'#f5f5f5'};display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?MORE(Math.round(d*.28),0,d,2):`<img src="${src}" alt="" style="max-width:${Math.round(d*.62)}px;max-height:${Math.round(d*.66)}px;object-fit:contain;display:block">`}</span>`).join('')}</span>`};
 const thumbs=(w,h)=>st.multi?stackR(Math.round(h*3/4)):`<div class="tile" style="width:${w}px;height:${h}px;flex-shrink:0"><img src="assets/dress-v2.png" alt="" style="max-height:${h-8}px"></div>`;
 const out=()=>st.msg==='out';
+/* Design system components: pill avatars (circles) and card thumbnails (3:4 tiles). Later images sit on top; +N is grey with a black count */
+const PLUS=()=>`+${NI()-2}`;
+const circ=(d,ring)=>{const o=Math.round(d*.62),sl=st.multi?SLOTS():[PICS[0]],tw=(sl.length-1)*o+d;return `<span style="position:relative;display:block;width:${tw}px;height:${d}px;flex-shrink:0">${sl.map((src,i)=>`<span style="position:absolute;left:${i*o}px;top:0;width:${d}px;height:${d}px;z-index:${i+1};box-sizing:border-box;border-radius:50%;border:2px solid ${ring};background:${src=='+N'?'#cbcbcb':'#f5f5f5'};display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?`<span style="font-size:14px;font-weight:500;color:#111;line-height:1">${PLUS()}</span>`:`<img src="${src}" alt="" style="max-width:${Math.round(d*.6)}px;max-height:${Math.round(d*.68)}px;object-fit:contain;display:block">`}</span>`).join('')}</span>`};
+const tiles=(w)=>{const h=Math.round(w*4/3),sl=st.multi?SLOTS():[PICS[0]],o=sl.length>2?Math.round(w*.54):Math.round(w*.68),tw=(sl.length-1)*o+w;return `<div style="position:relative;width:${tw}px;height:${h}px;flex-shrink:0">${sl.map((src,i)=>`<div style="position:absolute;left:${i*o}px;top:0;width:${w}px;height:${h}px;z-index:${i+1};box-sizing:border-box;border-left:${i?'2px solid #fff':'0'};background:${src=='+N'?'#cbcbcb':'#ececec'};display:flex;align-items:center;justify-content:center;overflow:hidden">${src=='+N'?`<span style="font-size:14px;font-weight:500;color:#111;line-height:1">${PLUS()}</span>`:`<img src="${src}" alt="" style="max-width:${w-12}px;max-height:${h-12}px;display:block">`}</div>`).join('')}</div>`};
 
-/* Pill settings (options A and E): colour, transparency, image, position */
+
+/* Pill settings (options A and C; B card has shadow only): colour, transparency, image, position */
 const cfg={color:'white',alpha:'100',img:'product',pos:'left',shadow:'on'};
 const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
   if(!t)return `background:${d?'#111':'#fff'};color:${d?'#fff':'#111'};border:1px solid ${d?'#111':'#e3e3e3'};${cfg.shadow==='on'?`box-shadow:0 10px 26px rgba(0,0,0,${d?.28:.18});`:''}`;
@@ -212,17 +218,16 @@ const skin=()=>{const d=cfg.color==='black',t=cfg.alpha==='70';
    ?`background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),rgba(28,28,30,.7);color:#fff;border:.5px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)${cfg.shadow==='on'?',0 12px 30px rgba(0,0,0,.3)':''};`
    :`background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 55%),rgba(255,255,255,.7);color:#111;border:.5px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.04);backdrop-filter:blur(18px) saturate(190%) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.04)${cfg.shadow==='on'?',0 12px 30px rgba(0,0,0,.16)':''};`};
 const icon=()=>{const d=cfg.color==='black';
-  if(cfg.img==='star')return `<span style="width:40px;height:40px;border-radius:50%;background:${d?'#fff':'#111'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="${d?'#111':'#fff'}" aria-hidden="true"><path d="${S}"/></svg></span>`;
-  if(st.multi)return stackC(36,d?'#111':'#fff');
-  return `<span style="position:relative;width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="assets/dress-v2.png" alt="" style="max-height:33px"></span>`};
+  if(cfg.img==='star')return `<span style="width:44px;height:44px;border-radius:50%;background:${d?'#fff':'#111'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="wig" width="20" height="20" viewBox="0 0 24 24" fill="${d?'#111':'#fff'}" aria-hidden="true"><path d="${S}"/></svg></span>`;
+  return circ(44,d?'#111':'#fff')};
 
 const MSG={
-A:()=>{const r=cfg.pos==='right';return `<div class="${r?(out()?'a-outR':'a-inR'):(out()?'a-outL':'a-inL')}" style="position:absolute;bottom:103px;${r?'right':'left'}:16px;display:flex;align-items:center;height:58px;border-radius:29px;${skin()}">
-<button data-act="primary" style="height:56px;padding:0 16px 0 8px;border:0;border-radius:29px;background:transparent;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:inherit">${icon()}${ptext()}</button></div>`},
-B:()=>`<div style="position:absolute;left:16px;right:16px;bottom:103px;display:flex"><div role="button" tabindex="0" data-act="primary" class="${out()?'a-outR':'a-inR'}" style="position:relative;flex:1;display:flex;align-items:center;min-height:52px;padding:4px 8px 4px 4px;cursor:pointer;border-radius:30px;${skin()}">
+A:()=>{const r=cfg.pos==='right';return `<div class="${r?(out()?'a-outR':'a-inR'):(out()?'a-outL':'a-inL')}" style="position:absolute;bottom:103px;${r?'right':'left'}:16px;max-width:calc(100% - 32px);display:flex;border-radius:40px;${skin()}">
+<button data-act="primary" style="min-height:72px;padding:12px 24px 12px 12px;border:0;border-radius:40px;background:transparent;display:flex;align-items:center;gap:16px;font:600 16px/1.3 Inter,sans-serif;color:inherit;text-align:left">${icon()}<span>Review your recent purchase</span></button></div>`},
+C:()=>`<div style="position:absolute;left:16px;right:16px;bottom:103px;display:flex"><div role="button" tabindex="0" data-act="primary" class="${out()?'a-outR':'a-inR'}" style="position:relative;flex:1;display:flex;align-items:center;min-height:52px;padding:4px 8px 4px 4px;cursor:pointer;border-radius:30px;${skin()}">
 ${icon()}
 <div style="flex:1;min-width:0;padding:0 8px 0 16px">${ptext()}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-right:8px"><path d="M9 6l6 6-6 6"/></svg></div></div>`,
-C:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
+D:()=>`<button class="scrim ${out()?'a-fadeOut':'a-fade'}" data-act="close" aria-label="Dismiss"></button>
 <div class="${out()?'a-sheetOut':'a-sheet'}" role="dialog" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column">
 <div class="handle"><i></i></div><div class="hdr">${st.multi?'Review Your Purchases':'Rate Your Purchase'}</div>
 ${st.multi?`<div class="tile" style="height:170px">${rowR(88)}</div>
@@ -231,24 +236,23 @@ ${st.multi?`<div class="tile" style="height:170px">${rowR(88)}</div>
 <div style="padding:24px 16px 0;display:flex;flex-direction:column;align-items:center"><div class="cap" style="margin-top:4px">${SUB()}</div>
 <div style="font-size:16px;font-weight:500;margin-top:16px">Overall Rating</div><div style="display:flex;gap:8px;margin-top:8px">${[1,2,3,4,5].map(n=>`<button class="star" style="width:52px;height:52px" data-act="rate" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(46,'none')}</button>`).join('')}</div><div class="cap" style="margin-top:4px">Click to rate</div></div>`}
 <div style="padding:24px 16px 32px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
-D:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
+E:()=>`<div class="scrim ${out()?'a-fadeOut':'a-fade'}"></div>
 <div class="${out()?'a-popOut':'a-pop'}" role="dialog" style="position:absolute;left:16px;right:16px;top:160px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div class="hdr" style="height:56px">${st.multi?'Review Your Purchases':'Review Your Purchase'}<button class="x" data-act="close" aria-label="Close" style="top:6px">${X}</button></div>
 <div class="tile" style="height:180px">${st.multi?rowR(92):'<img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:150px">'}</div>
 <div style="padding:24px 24px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><div style="font-size:14px;line-height:1.45;color:#555">${st.multi?`${NI()} items from order #[NUMBER] were delivered.`:'Zimmermann Sleeveless Lace Dress · Delivered [DATE]'}</div></div>
 <div style="padding:24px 16px 16px;display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-act="primary">${CTA()}</button><button class="btn sm out" data-act="close">Cancel</button></div></div>`,
-E:()=>`<div class="${out()?'a-outR':'a-inR'}" role="status" style="position:absolute;right:12px;bottom:100px;width:318px;background:#fff;box-shadow:${cfg.shadow==='on'?'0 16px 40px rgba(0,0,0,.25),':''}0 0 0 1px rgba(0,0,0,.06);display:flex">
-<div class="tile" style="flex-shrink:0;position:relative;padding:16px;box-sizing:border-box;min-width:104px">${st.multi?stackR(st.more?40:48):'<img src="assets/dress-v2.png" alt="Sleeveless lace dress" style="height:118px">'}</div>
-<div style="flex:1;padding:16px 16px 16px 16px;display:flex;flex-direction:column;gap:4px;position:relative"><button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:40px;height:40px">${X}</button>
-<div style="font-size:15px;font-weight:600;line-height:1.3;padding-right:24px">${T()}</div><div style="font-size:12px;color:#6b6b6b;line-height:1.4">${st.multi?`${NI()} items from order #[NUMBER] were delivered.`:SUB()}</div>
-<button class="btn sm" style="margin-top:4px;font-size:14px" data-act="primary">${CTA()}</button></div></div>`,
+B:()=>`<div class="${out()?'a-outR':'a-inR'}" role="button" tabindex="0" data-act="primary" style="position:absolute;left:16px;right:16px;bottom:100px;background:#f8f8f8;cursor:pointer;box-shadow:${cfg.shadow==='on'?'0 16px 40px rgba(0,0,0,.25),':''}0 0 0 1px rgba(0,0,0,.04);display:flex;gap:16px;padding:16px;text-align:left">
+${tiles(60)}
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-right:16px"><div style="font-size:15px;font-weight:600;line-height:1.35">Review recent purchase</div><div style="font-size:13px;color:#333;line-height:1.4">${st.multi?NI()+' · ':''}Delivered 2 days ago</div></div>
+<button class="x" data-act="close" aria-label="Close" style="position:absolute;right:0;top:0;width:44px;height:44px">${X}</button></div>`,
 F:()=>`<div style="position:absolute;left:0;right:0;bottom:89px;height:200px;overflow:hidden;pointer-events:none"><div class="${out()?'a-sink':'a-rise'}" role="status" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e3e3;box-shadow:0 -8px 20px rgba(0,0,0,.08);padding:16px 16px;display:flex;flex-direction:column;gap:16px;pointer-events:auto">
 <button class="x" data-act="close" aria-label="Close" style="position:absolute;right:4px;top:4px;width:40px;height:40px">${X}</button>
 <div style="display:flex;gap:16px;align-items:center;padding-right:32px">${thumbs(42,50)}<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="font-size:15px;font-weight:600;line-height:1.3">${T()}</div><div style="font-size:12px;color:#6b6b6b">${SUB()}</div></div></div>
 <button class="btn sm" data-act="primary">${CTA()}</button></div></div>`
 };
 
-const homeBase=()=>`<div class="hb"><div class="feed"><div><img src="assets/home-feed.jpg" alt="Shopping app homepage, Beauty tab"></div></div><img class="sbar" src="assets/home-status.png" alt=""><div class="tbar"><img src="assets/home-tabbar.png" alt="Tab bar: Home, Categories, Bag, Designers, Account"></div></div>`;
+const homeBase=()=>`<div class="hb"><div class="feed"><div><img src="assets/home-feed-v2.jpg" alt="Shopping app homepage, All tab"></div></div><img class="sbar" src="assets/home-status-v2.png" alt=""><div class="tbar"><img src="assets/home-tabbar-v2.png" alt="Tab bar: Home, Categories, Bag, Designers, Account"></div></div>`;
 const home=()=>`${homeBase()}<button class="ghost" data-act="replay" aria-label="Home tab: show the message again"></button>${st.msg!=='hidden'?`<div class="mw">${MSG[st.opt]()}</div>`:''}`;
 
 const stars=(key,size,box)=>[1,2,3,4,5].map(n=>`<button class="star" style="width:${box}px;height:${box}px" data-act="fstar" data-k="${key}" data-n="${n}" aria-label="${n} star${n>1?'s':''}">${star(size,'none')}</button>`).join('');
@@ -323,7 +327,7 @@ scr.addEventListener('click',e=>{
 scr.addEventListener('input',e=>{if(e.target.id==='rv')document.getElementById('cnt').textContent=e.target.value.length+'/400'});
 
 const list=document.getElementById('list');
-function drawList(){list.innerHTML=OPTS.map(([l,n,d])=>`<button data-o="${l}" aria-pressed="${st.opt===l}"><span class="l">${l}</span><span><span class="n">${n}</span><span class="d">${d}</span></span></button>`).join('')}
+function drawList(){const row=([l,n,d])=>`<button data-o="${l}" aria-pressed="${st.opt===l}"><span class="l">${l}</span><span><span class="n">${n}</span><span class="d">${d}</span></span></button>`;list.innerHTML=`<div class="hlbox">${OPTS.slice(0,2).map(row).join('')}</div>`+OPTS.slice(2).map(row).join('')}
 function restart(){clearTimeout(timer);prev='home';feedY=0;Object.assign(st,fresh());scr.innerHTML='';requestAnimationFrame(render)}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.dataset.o===st.opt)return;st.opt=b.dataset.o;drawList();drawCfg();restart()});
 document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',()=>{const v=t.dataset.multi;if(t.getAttribute('aria-selected')==='true')return;st.multi=v!=='0';st.more=v==='5';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===t)));syncURL();restart()}));
@@ -331,9 +335,9 @@ document.getElementById('restart').addEventListener('click',restart);
 
 
 /* Pill settings panel + shareable URL */
-const PILLS=['A','B'];
+const PILLS=['A','C'];
 function drawCfg(){
-  const on=PILLS.includes(st.opt)||st.opt==='E',card=st.opt==='E';
+  const on=PILLS.includes(st.opt)||st.opt==='B',card=st.opt==='B';
   document.getElementById('cfg-h').textContent=card?'Card settings':'Pill settings';
   document.querySelectorAll('.cfg-row').forEach(r=>{if(r.dataset.row!=='pos')r.hidden=card&&r.dataset.row!=='shadow'});
   document.querySelectorAll('.seg').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(cfg[k]===b.dataset.v)))});
