@@ -113,20 +113,12 @@
 .dlg--pick .hd{display:none}
 .dlg--pick .anc{padding:16px 72px 16px 24px;border-bottom:1px solid var(--color-neutral-inactive)}
 .dlg--pick .anc img{width:72px;height:90px}
-.dlg--grid .list ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dlg--rows .list ul{gap:0}
-.dlg--rows .it{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--color-neutral-light-1)}
-.dlg--rows .it .tx{padding:0 44px 0 0}
-.dlg--rows .it .fav{top:50%;margin-top:-22px;inset-inline-end:-10px}
 .dlg--pick .x{top:12px}
 .m .dlg--pick{inset:auto 0 0;width:auto;height:76%;box-shadow:var(--shadow-top)}
 .m .dlg--pick .anc{padding:16px 64px 16px 12px;gap:16px}
-.m .dlg--grid .list ul{gap:24px 8px}
-.m .dlg--rows .it{grid-template-columns:96px minmax(0,1fr)}
 .dlg--pick{grid-template-rows:auto minmax(0,1fr)}
 .dlg--pick .list{padding:24px 24px 40px}
 .m .dlg--pick .list{padding:16px 12px 32px}
-.dlg--rows .it:first-child{border-top:0}
 
 /* On-photo triggers, options D to F */
 .on-dot,.on-bar,.on-tab,.on-peek{position:absolute;z-index:3;color:var(--color-black)}
@@ -167,16 +159,33 @@
 .m .coach-swatch:not([aria-pressed="true"]){border-color:transparent}
 .m .coach-pill-btn:not(:active,.sim){background-color:var(--color-white)}
 
-/* B's list. Spacing from the design system: 24px (space-6) around the title, 16px (space-4) between stacked blocks, 4px (space-1) from name to price */
-.dlg--rows .list{padding-top:24px}
-.m .dlg--rows .list{padding-top:24px}
-.dlg--rows .lt{margin-bottom:16px;font:700 20px/1.2 var(--font-sans);letter-spacing:.2px}
-.m .dlg--rows .lt{font-size:16px}
-.dlg--rows .it{align-items:start;padding:16px 0}
-.dlg--rows .it:first-child{padding-top:0}
-.dlg--rows .it .add{margin-top:12px}
-/* The heart sits level with the first line of the product name */
-.dlg--rows .it .fav{top:5px;margin-top:0}
-.dlg--rows .it:first-child .fav{top:-11px}
 /* "Your pick" on mobile: 16px (space-4) above, below and beside the image, 12px side margins; close icon 12px from the corner, as on the design system's drawer */
 .m .dlg--pick .x{top:2px;inset-inline-end:2px}
+
+/* Recommendations: always two columns, in the side sheet and the modal. Spacing from the design system: 24px between rows,
+   16px from price to Add to Bag, 4px from name to price. Add to Bag lines up across each row, however long the names are. */
+.dlg--grid .list ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.m .dlg--grid .list ul{gap:24px 8px}
+.dlg--grid .it{display:flex;flex-direction:column}
+.dlg--grid .it .tx{flex:1;grid-template-rows:auto auto 1fr;padding-top:12px}
+.dlg--grid .it .add{align-self:end;margin-top:12px}
+.dlg--grid .it .add button{position:relative}
+.dlg--grid .it .add button::after{content:"";position:absolute;inset:-8px 0}
+.dlg--grid .it h3 a:hover{text-decoration:underline!important;text-underline-offset:3px}
+/* B's list title */
+.m .dlg--pick .list:has(.lt){padding-top:24px}
+.dlg--pick .lt{margin-bottom:16px;font:700 20px/1.2 var(--font-sans);letter-spacing:.2px}
+.m .dlg--pick .lt{font-size:16px}
+
+/* Product page a recommendation leads to */
+.pdp{position:absolute;inset:0;z-index:15;background:var(--color-white)}
+.pdp .back{display:inline-flex;align-items:center;gap:4px;height:44px;margin:0 12px}
+.m .pdp .back{margin:0}
+.pdp-in{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px 64px;align-items:start;padding:8px 12px 0}
+.m .pdp-in{grid-template-columns:minmax(0,1fr);gap:24px;padding:8px 0 0}
+.pdp-pic{position:relative;aspect-ratio:1;max-height:640px;width:100%;background:var(--color-product-image-bg)}
+.m .pdp-pic{aspect-ratio:4/5;max-height:none}
+.pdp-pic img{width:100%;height:100%;object-fit:contain}
+.pdp-tx{display:grid;gap:16px;justify-items:start}
+.pdp-add{width:100%;margin-top:8px}
+.pdp-add>*{width:100%}

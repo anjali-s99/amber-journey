@@ -62,10 +62,10 @@ When a screen depends on how the customer paid, a "Customer paid with" switch ap
 
 `coach-view-similar/index.html` is the clickable prototype of the View Similar feature on the Coach UAE product listing page. It opens with desktop and mobile side by side; Desktop and Mobile can also be shown on their own.
 
-View Similar opens a side sheet on desktop and a bottom modal on mobile, with the chosen product on top and similar products below. Quick View is desktop only. The options differ in where View Similar sits on the product card:
+View Similar opens a side sheet on desktop and a bottom modal on mobile, with the chosen product on top and similar products below in two columns, each with Add to Bag. Clicking a similar product's image or name opens its product page (a simple stand-in). The panel closes with the close icon, a click outside it, or Escape. Quick View is desktop only. The options differ in where View Similar sits on the product card:
 
 - **A:** pill under the price.
-- **B:** pill on the image, with Quick View centred on hover. Its panel lists one product per row with Add to Bag.
+- **B:** pill on the image, with Quick View centred on hover.
 - **C:** link under the image, with a rings icon.
 - **D:** circle on the image that opens into a pill on desktop; pill beside the swatches on mobile.
 - **E:** bar across the foot of the image (desktop only).

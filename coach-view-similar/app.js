@@ -3,13 +3,13 @@ const h = React.createElement, { useState, useRef, useEffect, useLayoutEffect } 
 
 /* The seven options. "hover" is what the shopper sees on desktop, "tap" on mobile. */
 const OPTIONS = [
-  { id: 'a', name: 'Pill under price', at: '.tp-e', panel: 'grid', hover: 'the pill fills black from the left and the rings close together.' },
-  { id: 'b', name: 'Pill on image', at: '.tp-f', panel: 'rows', hover: 'Quick View appears in the middle of the image. Over the pill, Quick View goes away and the pill fills black.' },
-  { id: 'c', name: 'Link under image', at: '.tp-g', panel: 'grid', hover: 'the underline redraws from the left and the rings close together.' },
-  { id: 'd', name: 'Circle on image', nameM: 'Pill beside swatches', at: '.on-dot', atM: '.beside', panel: 'grid', hover: 'the circle opens into a labelled pill the same size as Quick View, then fills black.' },
-  { id: 'e', desktopOnly: true, name: 'Bar on image', at: '.on-bar', panel: 'grid', hover: 'Quick View rises above the bar, then the bar fills black from below.' },
-  { id: 'f', name: 'Side tab on image', at: '.on-tab', panel: 'grid', hover: 'the tab widens as you enter the card, then fills black from the edge.' },
-  { id: 'g', desktopOnly: true, name: 'Split bar on image', at: '.hov .vs', panel: 'grid', hover: 'Quick View and View Similar rise side by side, then the one under the pointer fills black.' }
+  { id: 'a', name: 'Pill under price', at: '.tp-e', hover: 'the pill fills black from the left and the rings close together.' },
+  { id: 'b', name: 'Pill on image', at: '.tp-f', titled: true, hover: 'Quick View appears in the middle of the image. Over the pill, Quick View goes away and the pill fills black.' },
+  { id: 'c', name: 'Link under image', at: '.tp-g', hover: 'the underline redraws from the left and the rings close together.' },
+  { id: 'd', name: 'Circle on image', nameM: 'Pill beside swatches', at: '.on-dot', atM: '.beside', hover: 'the circle opens into a labelled pill the same size as Quick View, then fills black.' },
+  { id: 'e', desktopOnly: true, name: 'Bar on image', at: '.on-bar', hover: 'Quick View rises above the bar, then the bar fills black from below.' },
+  { id: 'f', name: 'Side tab on image', at: '.on-tab', hover: 'the tab widens as you enter the card, then fills black from the edge.' },
+  { id: 'g', desktopOnly: true, name: 'Split bar on image', at: '.hov .vs', hover: 'Quick View and View Similar rise side by side, then the one under the pointer fills black.' }
 ];
 
 /* Names, prices, colours and badges as listed on coach.ae, 22 December 2026. */
@@ -91,7 +91,7 @@ function Card({ bag, opt, m, open, saved, save, say, go }) {
       !onPhoto && trigger));
 }
 
-function Panel({ bag, rows, out, close, saved, save, add, go }) {
+function Panel({ bag, titled, out, close, saved, save, add, go }) {
   const keys = (e) => {
     if (e.key === 'Escape') return close();
     if (e.key !== 'Tab') return;
@@ -101,15 +101,30 @@ function Panel({ bag, rows, out, close, saved, save, add, go }) {
   };
   return h('div', { className: 'scrim' + (out ? ' is-out' : ''), onKeyDown: keys },
     h('button', { type: 'button', className: 'raw away', tabIndex: -1, 'aria-label': 'Close similar bags', onClick: close }),
-    h('div', { className: 'dlg dlg--pick dlg--' + (rows ? 'rows' : 'grid'), role: 'dialog', 'aria-modal': true, 'aria-label': 'Similar bags' },
+    h('div', { className: 'dlg dlg--pick dlg--grid', role: 'dialog', 'aria-modal': true, 'aria-label': 'Similar bags' },
       h('button', { type: 'button', className: 'x', 'data-close': true, 'aria-label': 'Close', onClick: close }, Icon('close', 24)),
       h('div', { className: 'anc' }, h('img', { src: bag.img, alt: '' }),
         h('div', { className: 't' }, h('span', { className: 'text-eyebrow1-m quiet' }, 'Your pick'), h('h2', { className: 'text-body2-m', style: { margin: 0 } }, bag.name), h(C.Price, { price: bag.text }))),
-      h('div', { className: 'list' }, rows && h('h2', { className: 'lt' }, 'Similar products'), h('ul', null, similarTo(bag).map((b, i) => h('li', { key: b.id, className: 'it', style: { '--i': i } },
-        h('a', { className: 'ph', href: '#product', onClick: go, tabIndex: -1, 'aria-hidden': true }, h('img', { src: b.img, alt: '' })),
+      h('div', { className: 'list' }, titled && h('h2', { className: 'lt' }, 'Similar products'), h('ul', null, similarTo(bag).map((b, i) => h('li', { key: b.id, className: 'it', style: { '--i': i } },
+        h('a', { className: 'ph', href: '#product', onClick: go(b), tabIndex: -1, 'aria-hidden': true }, h('img', { src: b.img, alt: '' })),
         h(Heart, { on: !!saved[b.id], flip: () => save(b.id) }),
-        h('div', { className: 'tx' }, h('h3', { className: 'text-body2-m' }, h('a', { href: '#product', onClick: go, style: { color: 'inherit', textDecoration: 'none' } }, b.name)), h(C.Price, { price: b.text }),
-          rows && h('div', { className: 'add' }, h(C.PillButton, { onClick: add }, 'Add to Bag')))))))));
+        h('div', { className: 'tx' }, h('h3', { className: 'text-body2-m' }, h('a', { href: '#product', onClick: go(b), style: { color: 'inherit', textDecoration: 'none' } }, b.name)), h(C.Price, { price: b.text }),
+          h('div', { className: 'add' }, h(C.PillButton, { onClick: add }, 'Add to Bag')))))))));
+}
+
+/* The product page a shopper lands on, kept to what the listing already knows about the bag. The live product page replaces this. */
+function Product({ bag, m, header, saved, save, add, back }) {
+  return h('div', { className: 'page pdp', role: 'region', 'aria-label': 'Product page: ' + bag.name }, header,
+    h('div', { className: 'wrap' },
+      h('button', { type: 'button', className: 'raw back text-body1-s', 'data-back': true, onClick: back }, Icon('chevron-left', 16), 'Back to Women’s Bags'),
+      h('div', { className: 'pdp-in' },
+        h('div', { className: 'pdp-pic' }, h('img', { src: bag.img, alt: bag.name }), h(Heart, { on: saved, flip: save })),
+        h('div', { className: 'pdp-tx' },
+          bag.badge && h('span', { className: 'text-eyebrow1-m quiet' }, bag.badge),
+          h('h1', { className: 'text-body2-l' }, bag.name),
+          h(C.Price, { price: bag.text }),
+          h('p', { className: 'text-body1-m quiet' }, 'Colour: ' + bag.colour),
+          h('div', { className: 'pdp-add' }, h(C.Button, { size: 'lg', onClick: add }, 'Add to bag'))))));
 }
 
 const fromHash = () => { const k = /^#option-([a-g])$/.exec(location.hash); return k ? k[1] : 'a'; };
@@ -118,7 +133,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /* One device: its own page, panel, message and demo pointer. Desktop and mobile can run next to each other. */
 function Screen({ O, m, small, held, run, lead, done, style, saved, save, bag, addToBag }) {
   const opt = O.id;
-  const [panel, setPanel] = useState(null), [out, setOut] = useState(false), [toast, setToast] = useState(null);
+  const [panel, setPanel] = useState(null), [out, setOut] = useState(false), [toast, setToast] = useState(null), [pdp, setPdp] = useState(null);
   const [box, setBox] = useState({ w: 1280, h: 800 }), [ptr, setPtr] = useState(null);
   const pane = useRef(), root = useRef(), page = useRef(), back = useRef(), timer = useRef(), token = useRef(0), scale = useRef(1);
 
@@ -138,16 +153,19 @@ function Screen({ O, m, small, held, run, lead, done, style, saved, save, bag, a
   useEffect(() => { const t = setTimeout(toGrid, 60); return () => clearTimeout(t); }, [small]);
 
   const say = (text, type) => { clearTimeout(timer.current); setToast({ text, type: type || 'success' }); timer.current = setTimeout(() => setToast(null), 2400); };
-  const go = (e) => { e.preventDefault(); say('This opens the product page.', 'info'); };
+  /* Every product image and name goes to that bag's own product page. */
+  const go = (b) => (e) => { e.preventDefault(); setToast(null); setPanel(null); setOut(false); setPdp(b); setTimeout(() => { const x = root.current && root.current.querySelector('[data-back]'); x && x.focus({ preventScroll: true }); }, 30); };
+  const leave = () => { setPdp(null); setTimeout(() => back.current && back.current.isConnected && back.current.focus({ preventScroll: true }), 40); };
+  const add = () => { addToBag(); say('Added to your bag.'); };
   const open = (b, el) => { back.current = el; setOut(false); setToast(null); setPanel(b); setTimeout(() => { const x = root.current.querySelector('[data-close]'); x && x.focus({ preventScroll: true }); }, 30); };
   const close = () => { setOut(true); setTimeout(() => { setPanel(null); setOut(false); setTimeout(() => back.current && back.current.isConnected && back.current.focus({ preventScroll: true }), 40); }, 240); };
-  useEffect(() => { if (page.current) page.current.inert = !!panel; }, [panel]);
+  useEffect(() => { if (page.current) page.current.inert = !!(panel || pdp); }, [panel, pdp]);
 
   /* Held hover state: the first two cards show what the pointer over the card, and over the button, look like. */
   const sim = (el, on) => el && el.classList.toggle('sim', on);
   const clearSim = () => root.current && root.current.querySelectorAll('.sim').forEach((n) => n.classList.remove('sim'));
   useEffect(() => {
-    clearSim(); if (!held || m) return;
+    clearSim(); if (!held || m) return; setPdp(null);
     const c = root.current.querySelectorAll('.card'); sim(c[0], true); sim(c[1], true); sim(c[1].querySelector(O.at), true);
     return clearSim;
   }, [held, opt, m]);
@@ -155,7 +173,7 @@ function Screen({ O, m, small, held, run, lead, done, style, saved, save, bag, a
   const stop = () => { token.current++; setPtr(null); clearSim(); };
   const play = async () => {
     const id = ++token.current, live = () => token.current === id;
-    setPanel(null); toGrid(); await wait(120); if (!live()) return;
+    setPanel(null); setPdp(null); toGrid(); await wait(120); if (!live()) return;
     const card = root.current.querySelectorAll('.card')[m ? 0 : 1], btn = card.querySelector((m && O.atM) || O.at);
     const spot = (el, fx, fy) => { const r = el.getBoundingClientRect(), o = root.current.getBoundingClientRect(); return { x: (r.left + r.width * fx - o.left) / scale.current, y: (r.top + r.height * fy - o.top) / scale.current }; };
     /* keep the trigger on screen */
@@ -171,16 +189,19 @@ function Screen({ O, m, small, held, run, lead, done, style, saved, save, bag, a
   useEffect(() => { if (!run) return; play(); return () => { stop(); setPanel(null); }; }, [run]);
   useEffect(() => stop, []);
 
-  const cards = BAGS.slice(0, 12).map((b) => h(Card, { key: b.id + opt + (m ? 'm' : 'd'), bag: b, opt, m, open, saved: !!saved[b.id], save: () => save(b.id), say, go }));
+  const cards = BAGS.slice(0, 12).map((b) => h(Card, { key: b.id + opt + (m ? 'm' : 'd'), bag: b, opt, m, open, saved: !!saved[b.id], save: () => save(b.id), say, go: go(b) }));
   cards.splice(8, 0, h('a', { key: 'gift', className: 'gift', href: '#gifts', onClick: (e) => e.preventDefault() }, h('img', { src: 'img/gift.jpg', alt: 'Gift our greatest. Shop gifts.' })));
   const cats = [['crossbody', 'Crossbody Bags'], ['shoulder', 'Shoulder Bags'], ['tote', 'Tote Bags'], ['satchel', 'Satchels & Carryall']];
+
+  const header = h(React.Fragment, null,
+    h('p', { className: 'strip text-eyebrow1-m' }, 'Buy now, pay later with Tabby & Tamara'),
+    h('div', { className: 'bar' }, h(C.Header, { nav: ['New', 'Women', 'Men', 'Bags', 'Shoes', 'Gifts', 'Sale', 'Outlet'], size: m ? 'mobile' : 'desktop', country: 'UAE', flag: 'ds/coach/assets/Flags/uae.svg', bagCount: bag })));
 
   return h('div', { className: 'pane' + (phone ? ' phone' : ''), ref: pane, style, 'data-device': m ? 'mobile' : 'desktop' },
       h('div', { className: 'fit', style: frame },
         h('div', { className: 'plp' + (m ? ' m' : ''), ref: root },
           h('div', { className: 'page' + (panel ? ' is-locked' : ''), ref: page },
-            h('p', { className: 'strip text-eyebrow1-m' }, 'Buy now, pay later with Tabby & Tamara'),
-            h('div', { className: 'bar' }, h(C.Header, { nav: ['New', 'Women', 'Men', 'Bags', 'Shoes', 'Gifts', 'Sale', 'Outlet'], size: m ? 'mobile' : 'desktop', country: 'UAE', flag: 'ds/coach/assets/Flags/uae.svg', bagCount: bag })),
+            header,
             h('div', { className: 'wrap' },
               h('section', { className: 'cats' }, h('h2', { className: 'text-display1-m' }, 'Women’s Bags'), h('ul', null, cats.map(([f, t]) => h('li', { key: f }, h('img', { src: 'img/cat-' + f + '.jpg', alt: '' }), h('span', { className: 'text-body1-s' }, t))))),
               h('h2', { className: 'title text-display1-m' }, 'Women’s Bags'),
@@ -191,7 +212,8 @@ function Screen({ O, m, small, held, run, lead, done, style, saved, save, bag, a
                   h('div', { className: 'grid' }, cards),
                   h('div', { className: 'more' }, h(C.LoadMore, { shown: 12, total: 365 })))))),
           h('div', { className: 'fab' }, h(C.RoundButton, { icon: 'chat', label: 'Open shopping assistant' })),
-          panel && h(Panel, { key: panel.id, bag: panel, rows: O.panel === 'rows', out, close, saved, save, go, add: () => { addToBag(); say('Added to your bag.'); } }),
+          pdp && h(Product, { key: 'p' + pdp.id, bag: pdp, m, header, saved: !!saved[pdp.id], save: () => save(pdp.id), add, back: leave }),
+          panel && h(Panel, { key: panel.id, bag: panel, titled: O.titled, out, close, saved, save, go, add }),
           toast && h('div', { className: 'say', role: 'status' }, h(C.Toast, { type: toast.type }, toast.text)),
           ptr && h('div', { className: 'ptr' + (ptr.press ? ' press' : '') + (ptr.finger ? ' finger' : ''), 'aria-hidden': true, style: { transform: 'translate(' + ptr.x + 'px,' + ptr.y + 'px)' } }, h('i'), h('svg', { width: 22, height: 28, viewBox: '0 0 22 28' }, h('path', { d: 'M2 1.5v20l5.2-4.7 3.4 8.2 3.6-1.5-3.4-8h7z', fill: '#000', stroke: '#fff', strokeWidth: 1.6, strokeLinejoin: 'round' }))))));
 }
