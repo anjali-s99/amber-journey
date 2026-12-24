@@ -103,8 +103,6 @@
 .plp .tp-e::after,.tp-f::after{content:"";position:absolute;inset:-6px}
 .tp-f{position:absolute;z-index:3;bottom:8px;inset-inline-end:8px;gap:5px;padding:0 10px 0 7px;border-color:var(--color-neutral-inactive)}
 .tp-f:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
-.tp-f--quick{inset-inline:8px auto;padding:0 10px;opacity:0}
-.card:is(:where(.plp:not(.m)) :hover,:focus-within,.sim) .tp-f--quick{opacity:1}
 .m .card:has(.tp-f) .dots{justify-content:flex-start;bottom:18px;padding-inline-start:10px}
 .tp-g{display:inline-flex;align-items:center;gap:6px;height:44px;margin-top:2px}
 .tp-g span{padding-bottom:4px;margin-top:4px;border-bottom:1px solid currentColor}
@@ -121,21 +119,16 @@
 .m .dlg--pick .list{padding:16px 12px 32px}
 
 /* On-photo triggers, options D to F */
-.on-dot,.on-bar,.on-tab,.on-peek{position:absolute;z-index:3;color:var(--color-black)}
-/* D: circle that opens into a pill on hover */
-.plp .on-dot{bottom:8px;inset-inline-end:8px;display:flex;align-items:center;justify-content:flex-end;height:34px;min-width:34px;padding:0 6px;border:1px solid var(--color-neutral-inactive);border-radius:var(--border-radius-full);background:var(--color-white)}
-.on-dot::after{content:"";position:absolute;inset:-6px}
-.on-dot span{display:none;margin-inline:6px 5px;white-space:nowrap}
-.plp:not(.m) .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot span,.on-dot:focus-visible span{display:block}
-.plp .on-dot:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
-/* E: bar across the foot of the photo */
+.on-bar,.on-tab,.on-peek{position:absolute;z-index:3;color:var(--color-black)}
+
+/* D: bar across the foot of the photo */
 .plp .on-bar{inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;border-top:1px solid var(--color-neutral-inactive);background:var(--color-white)}
 .plp .on-bar:is(:where(.plp:not(.m)) :hover,:active,.sim){border-color:var(--color-black);color:var(--color-white)}
 .card:has(.on-bar) .hov{bottom:36px}
 .m .on-bar::after{content:"";position:absolute;inset:-4px 0}
 .m .card:has(.on-bar) .dots{bottom:42px}
 .card:has(.on-bar) :is(.shot,.slides>a) img{transform:scale(.9);transform-origin:50% 8%}
-/* F: tab on the edge of the photo */
+/* E: tab on the edge of the photo */
 .plp .on-tab{top:48px;right:0;bottom:auto;left:auto;display:flex;align-items:center;gap:6px;width:28px;padding:10px 0;justify-content:center;writing-mode:vertical-rl;border:1px solid var(--color-neutral-inactive);border-right:0;border-radius:2px 0 0 2px;background:var(--color-white)}
 .on-tab span{white-space:nowrap}
 .on-tab::after{content:"";position:absolute;inset:0 0 0 -16px}
@@ -144,17 +137,6 @@
 /* A and C: centred on the card. B: the pill lifts clear of the Quick View bar */
 .plp .tp-e,.plp .tp-g{display:flex;width:max-content;margin-inline:auto}
 
-
-/* D on desktop: at rest a circle; on hover Quick View and View Similar are two equal pills */
-.plp .on-dot{width:34px;padding:0;justify-content:center}
-.plp .card:has(.on-dot) .tp-f--quick{bottom:8px;width:calc(50% - 12px);height:34px;padding:0;justify-content:center}
-.plp .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot,.plp .on-dot:focus-visible{width:calc(50% - 12px)}
-.plp .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot span,.plp .on-dot:focus-visible span{margin-inline:0 5px}
-/* D on mobile: a labelled pill on the swatch row, so the photo stays clear and the card gets no taller */
-.plp .beside{position:relative;flex:none;gap:5px;height:32px;padding:0 12px 0 8px;border-color:var(--color-neutral-inactive);background:var(--color-white)}
-.plp .beside::after{content:"";position:absolute;inset:-6px}
-.plp .beside:is(:active,.sim){background:var(--color-black);border-color:var(--color-black);color:var(--color-white)}
-.m .meta:has(.beside){min-height:32px}
 /* Phones have no hover: nothing on the mobile layout reacts to a pointer passing over it, only to a tap */
 .m .coach-swatch:not([aria-pressed="true"]){border-color:transparent}
 .m .coach-pill-btn:not(:active,.sim){background-color:var(--color-white)}

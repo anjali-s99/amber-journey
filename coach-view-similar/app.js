@@ -1,15 +1,14 @@
 {
 const h = React.createElement, { useState, useRef, useEffect, useLayoutEffect } = React, C = window.Coach;
 
-/* The seven options. "hover" is what the shopper sees on desktop, "tap" on mobile. */
+/* The six options. "hover" is what the shopper sees on desktop, "tap" on mobile. */
 const OPTIONS = [
   { id: 'a', name: 'Pill under price', at: '.tp-e', hover: 'the pill fills black from the left and the rings close together.' },
   { id: 'b', name: 'Pill on image', at: '.tp-f', titled: true, hover: 'Quick View appears in the middle of the image. Over the pill, Quick View goes away and the pill fills black.' },
   { id: 'c', name: 'Link under image', at: '.tp-g', hover: 'the underline redraws from the left and the rings close together.' },
-  { id: 'd', name: 'Circle on image', nameM: 'Pill beside swatches', at: '.on-dot', atM: '.beside', hover: 'the circle opens into a labelled pill the same size as Quick View, then fills black.' },
-  { id: 'e', desktopOnly: true, name: 'Bar on image', at: '.on-bar', hover: 'Quick View rises above the bar, then the bar fills black from below.' },
-  { id: 'f', name: 'Side tab on image', at: '.on-tab', hover: 'the tab widens as you enter the card, then fills black from the edge.' },
-  { id: 'g', desktopOnly: true, name: 'Split bar on image', at: '.hov .vs', hover: 'Quick View and View Similar rise side by side, then the one under the pointer fills black.' }
+  { id: 'd', desktopOnly: true, name: 'Bar on image', at: '.on-bar', hover: 'Quick View rises above the bar, then the bar fills black from below.' },
+  { id: 'e', name: 'Side tab on image', at: '.on-tab', hover: 'the tab widens as you enter the card, then fills black from the edge.' },
+  { id: 'f', desktopOnly: true, name: 'Split bar on image', at: '.hov .vs', hover: 'Quick View and View Similar rise side by side, then the one under the pointer fills black.' }
 ];
 
 /* Names, prices, colours and badges as listed on coach.ae, 22 December 2026. */
@@ -54,8 +53,7 @@ function Trigger({ opt, bag, open }) {
   if (opt === 'a') return h('button', { ...p, className: 'coach-pill-btn tp-e' }, h(Rings, { size: 18, w: 1.3 }), label('text-cta2-xs'));
   if (opt === 'b') return h('button', { ...p, className: 'coach-pill-btn tp-f' }, h(Rings, { size: 16, w: 1.4 }), label('text-cta2-xxs'));
   if (opt === 'c') return h('button', { ...p, className: 'raw tp-g' }, h(Rings, { size: 18, w: 1.3 }), label('text-cta2-xs'));
-  if (opt === 'd') return h('button', { ...p, className: 'raw on-dot' }, label('text-cta2-xxs'), h(Rings, { size: 20, w: 1.2 }));
-  if (opt === 'e') return h('button', { ...p, className: 'raw on-bar' }, h(Rings, { size: 16, w: 1.4 }), label('text-cta2-xs'));
+  if (opt === 'd') return h('button', { ...p, className: 'raw on-bar' }, h(Rings, { size: 16, w: 1.4 }), label('text-cta2-xs'));
   return h('button', { ...p, className: 'raw on-tab' }, h(Rings, { size: 16, w: 1.4 }), label('text-cta2-xxs'));
 }
 
@@ -64,11 +62,10 @@ function Heart({ on, flip }) {
 }
 
 function Card({ bag, opt, m, open, saved, save, say, go }) {
-  const [at, setAt] = useState(0), split = opt === 'g', onPhoto = 'bdef'.includes(opt), pill = opt === 'd';
+  const [at, setAt] = useState(0), split = opt === 'f', onPhoto = 'bde'.includes(opt);
   const quick = () => say('This opens Quick View, as it does today.', 'info');
   const show = (e) => open(bag, e.currentTarget), label = 'View bags similar to ' + bag.name;
-  const row = m && opt === 'd';
-  const trigger = split || row ? null : h(Trigger, { opt, bag, open: (e) => open(bag, e.currentTarget) });
+  const trigger = split ? null : h(Trigger, { opt, bag, open: (e) => open(bag, e.currentTarget) });
   const link = { href: '#product', onClick: go, tabIndex: -1, 'aria-hidden': true };
   const colours = bag.id === 5 ? ['Dark Brown', 'Black'] : [bag.colour];
   return h('article', { className: 'card' },
@@ -80,14 +77,12 @@ function Card({ bag, opt, m, open, saved, save, say, go }) {
       m && h('div', { className: 'dots' }, [0, 1, 2].map((n) => h('i', { key: n, className: n === at ? 'on' : '' }))),
       h(Heart, { on: saved, flip: save }),
       onPhoto && trigger,
-      !m && pill && h('button', { type: 'button', className: 'coach-pill-btn tp-f tp-f--quick', onClick: quick }, h('span', { className: 'text-cta2-xxs' }, 'Quick View')),
-      !m && !pill && h('div', { className: 'hov' }, h('button', { type: 'button', className: 'text-cta1-xs', onClick: quick }, 'Quick view'),
+      !m && h('div', { className: 'hov' }, h('button', { type: 'button', className: 'text-cta1-xs', onClick: quick }, 'Quick view'),
         split && h('button', { type: 'button', className: 'text-cta1-xs vs', 'aria-label': label, onClick: show }, 'View similar'))),
     h('div', { className: 'info' },
       h('h3', { className: 'nm text-body2-m' }, h('a', { href: '#product', onClick: go }, bag.name)),
       h('div', { className: 'pr' }, h(C.Price, { price: bag.text })),
-      h('div', { className: 'meta' }, h('div', { className: 'sws' }, colours.map((c) => h(C.ColorSwatch, { key: c, size: 'sm', name: c, color: INK[c], image: INK[c] ? undefined : 'img/swatch-cheetah.jpg' }))),
-        row && h('button', { type: 'button', className: 'coach-pill-btn beside', 'aria-label': label, onClick: show }, h(Rings, { size: 16, w: 1.4 }), h('span', { className: 'text-cta2-xxs' }, 'View Similar'))),
+      h('div', { className: 'meta' }, h('div', { className: 'sws' }, colours.map((c) => h(C.ColorSwatch, { key: c, size: 'sm', name: c, color: INK[c], image: INK[c] ? undefined : 'img/swatch-cheetah.jpg' })))),
       !onPhoto && trigger));
 }
 
@@ -127,7 +122,7 @@ function Product({ bag, m, header, saved, save, add, back }) {
           h('div', { className: 'pdp-add' }, h(C.Button, { size: 'lg', onClick: add }, 'Add to bag'))))));
 }
 
-const fromHash = () => { const k = /^#option-([a-g])$/.exec(location.hash); return k ? k[1] : 'a'; };
+const fromHash = () => { const k = /^#option-([a-f])$/.exec(location.hash); return k ? k[1] : 'a'; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* One device: its own page, panel, message and demo pointer. Desktop and mobile can run next to each other. */
@@ -174,14 +169,14 @@ function Screen({ O, m, small, held, run, lead, done, style, saved, save, bag, a
   const play = async () => {
     const id = ++token.current, live = () => token.current === id;
     setPanel(null); setPdp(null); toGrid(); await wait(120); if (!live()) return;
-    const card = root.current.querySelectorAll('.card')[m ? 0 : 1], btn = card.querySelector((m && O.atM) || O.at);
+    const card = root.current.querySelectorAll('.card')[m ? 0 : 1], btn = card.querySelector(O.at);
     const spot = (el, fx, fy) => { const r = el.getBoundingClientRect(), o = root.current.getBoundingClientRect(); return { x: (r.left + r.width * fx - o.left) / scale.current, y: (r.top + r.height * fy - o.top) / scale.current }; };
     /* keep the trigger on screen */
     const low = spot(btn, .5, 1).y - (root.current.clientHeight - 24); if (low > 0) page.current.scrollTop += low;
     await wait(lead); if (!live()) return;
     setPtr({ ...spot(card, m ? .5 : -.12, .9), finger: m }); await wait(80); if (!live()) return;
     if (!m) { setPtr(spot(card.querySelector('.pic'), .42, .42)); await wait(620); if (!live()) return; sim(card, true); await wait(1100); if (!live()) return; }
-    setPtr({ ...spot(btn, opt === 'd' && !m ? .8 : .5, .55), finger: m }); await wait(m ? 850 : 650); if (!live()) return; sim(btn, true); await wait(m ? 60 : 1300); if (!live()) return;
+    setPtr({ ...spot(btn, .5, .55), finger: m }); await wait(m ? 850 : 650); if (!live()) return; sim(btn, true); await wait(m ? 60 : 1300); if (!live()) return;
     setPtr((q) => ({ ...q, press: true })); await wait(260); if (!live()) return;
     btn.click(); setPtr(null); clearSim(); await wait(2800); if (!live()) return;
     close(); await wait(300); if (live()) done();
@@ -250,14 +245,14 @@ function App() {
         h('div', { className: 'seg', role: 'group', 'aria-label': 'View' }, [['both', 'Side by side'], ['desktop', 'Desktop'], ['mobile', 'Mobile']].map(([d, t]) => h('button', { key: d, type: 'button', id: 'device-' + d, 'aria-pressed': now === d, onClick: () => { setRun(0); setView(d); } }, t))),
         desk && h('button', { type: 'button', id: 'hold', 'aria-pressed': held, onClick: () => { setRun(0); setHeld(!held); } }, 'Hold hover state'),
         h('button', { type: 'button', id: 'play', className: 'go', onClick: play }, run ? 'Stop demo' : 'Play demo')),
-      h('div', { className: 'opts', role: 'group', 'aria-label': 'Design option' }, options.map((o) => h('button', { key: o.id, id: 'opt-' + o.id, type: 'button', 'aria-pressed': o.id === O.id, onClick: () => choose(o.id) }, h('b', null, o.id.toUpperCase()), (!desk && o.nameM) || o.name))),
+      h('div', { className: 'opts', role: 'group', 'aria-label': 'Design option' }, options.map((o) => h('button', { key: o.id, id: 'opt-' + o.id, type: 'button', 'aria-pressed': o.id === O.id, onClick: () => choose(o.id) }, h('b', null, o.id.toUpperCase()), o.name))),
       h('p', { className: 'note', 'aria-live': 'polite' }, held && desk ? [strong('First desktop card'), 'pointer over the card. ', strong('Second desktop card'), 'pointer over View Similar.']
         : !desk ? [strong('On tap'), 'the modal slides up from the bottom. Tap any View Similar button to try it.']
         : [strong(both ? 'Desktop' : 'On hover'), both ? 'on hover, ' : '', O.hover, both ? ' A click opens the side sheet. ' : ' ', both ? strong('Mobile') : strong('On click'), !both ? 'the side sheet slides in from the right.' : O.desktopOnly ? 'not offered for this option.' : 'a tap opens the modal.'])),
     h('div', { className: 'stage', ref: stage, style: { padding: pad, gap } },
       desk && h(Screen, { key: 'd' + O.id, ...common, m: false, held, lead: 0, style: { flex: '1 1 0' } }),
       phone && h(Screen, { key: 'm' + O.id, ...common, m: true, small, lead: both ? 2760 : 0, style: { flex: both ? '0 0 ' + phoneW + 'px' : '1 1 0' } }),
-      both && !phone && h('div', { className: 'none', style: { flex: '0 0 ' + phoneW + 'px' } }, h('p', null, h('b', null, 'Option ' + O.id.toUpperCase() + ' is desktop only'), 'Options A, B, C, D and F have a mobile version.'))));
+      both && !phone && h('div', { className: 'none', style: { flex: '0 0 ' + phoneW + 'px' } }, h('p', null, h('b', null, 'Option ' + O.id.toUpperCase() + ' is desktop only'), 'Options A, B, C and E have a mobile version.'))));
 }
 ReactDOM.createRoot(document.getElementById('app')).render(h(App));
 }

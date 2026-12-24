@@ -7,8 +7,8 @@
 .card button:is(:where(.plp:not(.m)) :hover,:focus-visible,.sim) .rings circle:last-child{transform:translateX(-1.2px)}
 
 /* Black fill wipes in */
-.plp .tp-e,.plp .tp-f,.plp .on-dot,.plp .on-bar,.plp .on-tab{background:linear-gradient(#000,#000) 0 0/0 100% no-repeat #fff;transition:background-size var(--slow) var(--ease),color var(--quick) .06s,border-color var(--quick)}
-.plp .tp-e:is(:where(.plp:not(.m)) :hover,:active,.sim),.plp .tp-f:is(:where(.plp:not(.m)) :hover,:active,.sim),.plp .on-dot:is(:where(.plp:not(.m)) :hover,:active,.sim){background-size:100% 100%}
+.plp .tp-e,.plp .tp-f,.plp .on-bar,.plp .on-tab{background:linear-gradient(#000,#000) 0 0/0 100% no-repeat #fff;transition:background-size var(--slow) var(--ease),color var(--quick) .06s,border-color var(--quick)}
+.plp .tp-e:is(:where(.plp:not(.m)) :hover,:active,.sim),.plp .tp-f:is(:where(.plp:not(.m)) :hover,:active,.sim){background-size:100% 100%}
 .plp .on-bar{background-position:0 100%;background-size:100% 0}
 .plp .on-bar:is(:where(.plp:not(.m)) :hover,:active,.sim){background-size:100% 100%}
 .plp .on-tab{background-position:100% 0;transition:background-size var(--slow) var(--ease),color var(--quick) .06s,width var(--slow) var(--ease)}
@@ -20,15 +20,10 @@
 .plp .tp-g:is(:where(.plp:not(.m)) :hover,.sim) span{animation:draw .5s var(--ease)}
 @keyframes draw{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}46%{background-size:0 1px;background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}
 
-/* D: circle opens into a pill */
-.plp .on-dot span{display:block;max-width:0;margin-inline:0;opacity:0;overflow:hidden;line-height:1.4;transition:max-width var(--slow) var(--ease),margin var(--slow) var(--ease),opacity var(--quick)}
-.plp:not(.m) .card:is(:where(.plp:not(.m)) :hover,.sim) .on-dot span,.plp .on-dot:focus-visible span{max-width:80px;margin-inline:6px 5px;opacity:1}
-
 /* Quick View comes in with the card */
-.hov,.tp-f--quick{transition:opacity var(--quick),transform var(--slow) var(--ease),background-size var(--slow) var(--ease),color var(--quick)}
+.hov{transition:opacity var(--quick),transform var(--slow) var(--ease),background-size var(--slow) var(--ease),color var(--quick)}
 .hov{transform:translateY(8px)}
-.tp-f--quick{transform:translateX(-8px)}
-.card:is(:where(.plp:not(.m)) :hover,:focus-within,.sim) :is(.hov,.tp-f--quick){transform:none}
+.card:is(:where(.plp:not(.m)) :hover,:focus-within,.sim) .hov{transform:none}
 .pic{overflow:hidden}
 
 /* B: the pill never moves. Quick View is a rectangle in the middle of the photo, and stays away while the pointer is on the pill */
@@ -39,9 +34,6 @@
 /* Quick View and View Similar bars fill from below */
 .plp .hov button{background:linear-gradient(#000,#000) 0 100%/100% 0 no-repeat #fff;transition:background-size var(--slow) var(--ease),color var(--quick) .06s}
 .plp .hov button:is(:where(.plp:not(.m)) :hover,:focus-visible,.sim){background-size:100% 100%;color:#fff}
-
-/* D: both pills grow and arrive together */
-.plp .on-dot{transition:width var(--slow) var(--ease),background-size var(--slow) var(--ease),color var(--quick) .06s,border-color var(--quick)}
 
 /* Mobile: a tap turns the button black at once. No hover, no lead-in animation. */
 .m .card button,.m .card button *{transition:none!important;animation:none!important}

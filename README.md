@@ -67,9 +67,8 @@ View Similar opens a side sheet on desktop and a bottom modal on mobile, with th
 - **A:** pill under the price.
 - **B:** pill on the image, with Quick View centred on hover.
 - **C:** link under the image, with a rings icon.
-- **D:** circle on the image that opens into a pill on desktop; pill beside the swatches on mobile.
-- **E:** bar across the foot of the image (desktop only).
-- **F:** side tab on the image.
-- **G:** split bar on the image, with Quick View and View Similar side by side on hover (desktop only).
+- **D:** bar across the foot of the image (desktop only).
+- **E:** side tab on the image.
+- **F:** split bar on the image, with Quick View and View Similar side by side on hover (desktop only).
 
-Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. Add `#option-a` to `#option-g` to the page address to open an option directly. The similar products are a stand-in ranking, not a live feed.
+Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. Add `#option-a` to `#option-f` to the page address to open an option directly. The similar products are a stand-in ranking, not a live feed.
