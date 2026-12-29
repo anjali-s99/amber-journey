@@ -72,3 +72,11 @@ View Similar opens a side sheet on desktop and a bottom modal on mobile, with th
 - **F:** split bar on the image, with Quick View and View Similar side by side on hover (desktop only).
 
 Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. Add `#option-a` to `#option-f` to the page address to open an option directly. The similar products are a stand-in ranking, not a live feed.
+
+## Coach: View Similar final
+
+`view-similar-final/index.html` is the clickable prototype of the chosen design, rebuilt from the Figma screens. It opens with desktop (1440) and mobile (375) side by side; each can also be shown on its own.
+
+A View Similar pill under the product opens a side sheet on both desktop and mobile, with the chosen product on top and six similar products below in two columns. Three colour swatches show at a time and the arrow shows the rest. Add to Bag opens the My Bag dropdown on desktop and a confirmation on mobile. Clicking a similar product's image or name opens its product page (a simple stand-in). The sheet closes with the close icon, a click outside it, or Escape.
+
+Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. The similar products are the six from the Figma screens, not a live feed.
