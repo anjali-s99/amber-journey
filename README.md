@@ -77,6 +77,6 @@ Play demo runs through the interaction, and Hold hover state keeps the desktop h
 
 `view-similar-final/index.html` is the clickable prototype of the chosen design, rebuilt from the Figma screens. It opens with desktop (1440) and mobile (375) side by side; each can also be shown on its own.
 
-A View Similar pill under the product opens a side sheet on both desktop and mobile, with the chosen product on top and six similar products below in two columns. Three colour swatches show at a time and the arrow shows the rest. Add to Bag opens the My Bag dropdown on desktop and a confirmation on mobile. Clicking a similar product's image or name opens its product page (a simple stand-in). The sheet closes with the close icon, a click outside it, or Escape.
+A View Similar pill under the product opens a side sheet on both desktop and mobile, with the chosen product on top and six similar products below in two columns. The chosen product shows its image and name only; the similar products have no colour swatches. On the listing, three swatches show at a time and the arrow shows the rest. Add to Bag opens the My Bag dropdown on desktop and a confirmation on mobile. Clicking a similar product's image or name opens its product page (a simple stand-in). The sheet closes with the close icon, a click outside it, or Escape.
 
 Play demo runs through the interaction, and Hold hover state keeps the desktop hover visible. The similar products are the six from the Figma screens, not a live feed.
