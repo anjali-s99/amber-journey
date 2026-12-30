@@ -421,7 +421,7 @@ function scrDash(){
 }
 function scrDetails(){
  const name=S.fname||'John';
- const pn=`<div class="pn">${im('info-outlined',13,13,'flex:none;margin-top:1px')}<span>You don’t need a password anymore. We’ll email you a one-time code when you sign in.</span></div>`;
+ const pn=`<div class="pn">${im('info-outlined',13,13,'flex:none;margin-top:1px')}<span>You don’t need a password. We’ll email you a one-time code when you sign in.</span></div>`;
  const det=`<div class="det"><h5>Personal Information</h5><div class="k">TITLE</div><div class="v">Mr</div><div class="k">NAME</div><div class="v">${esc(name)} Doe</div><div class="k">BIRTHDAY</div><div class="v">24 August 1988</div><div class="k">GENDER</div><div class="v">Male</div><div class="k">NATIONALITY</div><div class="v">United Arab Emirates</div><a>Edit</a></div>
  <div class="det"><h5>Contact Method</h5><div class="k">EMAIL ADDRESS</div><div class="v">${esc(S.acctEmail||'johndoe@email.com')}</div><div class="k">PHONE</div><div class="v">+971 1234567890</div><a>Edit</a></div>
  <p class="pp">Your information will be collected and handled in accordance with our <u>Privacy Policy</u>.</p>`;
