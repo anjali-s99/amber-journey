@@ -58,6 +58,8 @@ When a screen depends on how the customer paid, a "Customer paid with" switch ap
 
 `coach-sign-in/index.html` shows two clickable phases side by side. Phase 1: OTP verification + password. Phase 2: passwordless (OTP only). Both include the Account Details page. Below them, each place a password appears today is shown next to its passwordless version. Names, emails and codes are made up.
 
+`coach-passwordless/index.html` is a clickable prototype of the passwordless sign-in designs on mobile and desktop: sign in with email, Apple, Amber or Google, create an account, sign in at checkout with the merge bag, and guest checkout. It includes every state of the code screen. Names, emails and codes are made up.
+
 ## Coach: View similar products
 
 `coach-view-similar/index.html` is the clickable prototype of the View Similar feature on the Coach UAE product listing page. It opens with desktop and mobile side by side; Desktop and Mobile can also be shown on their own.
