@@ -231,6 +231,19 @@ h3.t{font-size:16px;font-weight:700;margin:0 0 14px}
 .sum .tot{font-weight:700;border-top:1px solid #ddd;padding-top:12px;margin-top:4px}
 .okb{display:flex;gap:10px;align-items:center;background:#eef7ee;padding:10px 14px;font-size:12.5px;margin-bottom:14px}
 .prot{font-size:8.5px;letter-spacing:.7px;text-align:center;padding:14px 10px;border-top:1px solid #e3e3e3}
+
+.pwf input{padding-right:58px}
+.eye{position:absolute;right:14px;top:14px;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:#000}
+.pwh{font-size:11.5px;color:#555;margin:-10px 0 16px;line-height:1.4}
+.fgt{display:inline-block;font-size:12px;text-decoration:underline;text-underline-offset:4px;margin:-6px 0 18px;cursor:pointer;color:#000}
+
+.rules{list-style:none;padding:0;margin:-6px 0 18px}
+.rules li{display:flex;align-items:center;gap:8px;font-size:12px;color:#757575;margin-bottom:7px}
+.rules i{width:13px;height:13px;border:1px solid #c4c4c4;border-radius:50%;font-style:normal;font-size:8px;display:grid;place-items:center;color:#c4c4c4;flex:none}
+.rules li.ok{color:#000}.rules li.ok i{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.rules li.no{color:#d0021b}.rules li.no i{border-color:#d0021b;color:#d0021b;font-weight:700}
+
+.fgtw{text-align:center;margin:-2px 0 18px}.fgtw .fgt{margin:0}
 </style></head><body>
 <div class="top"><h1>Coach - Passwordless</h1><span class="sub">Clickable prototype of the Figma designs</span><span class="sp"></span>
 <div class="seg"><button data-dev="m">Mobile</button><button data-dev="d">Desktop</button></div><button class="restart" id="restart">Restart</button></div>
@@ -307,14 +320,17 @@ const page=(inner,min)=>`<div class="site">${min?chd():header()}<div class="cont
 const SOC=()=>`<div class="soc"><button data-pv="apple">${im('apple',13,16)}APPLE</button><button data-pv="amber">${im('amber-black',28,11)}AMBER</button><button class="w" data-pv="google">${im('google',14,14)}GOOGLE</button></div>`;
 const DIV='<div class="div">Or continue with</div>';
 function field(id,label,val,err,extra=''){return `<div class="fl${err?' bad':''}${extra}"><input id="${id}" type="email" placeholder=" " value="${esc(val)}" autocomplete="off"><label>${label}</label><span class="ok">✓</span></div>${err?ERR(err):''}`;}
+const RULES=[['Must be 8 or more characters',p=>p.length>=8],['Must contain an UPPERCASE letter',p=>/[A-Z]/.test(p)],['Must contain a number',p=>/[0-9]/.test(p)],['Cannot contain spaces or .,-|/\\=',p=>p.length>0&&!/[\s.,\-|\/\\=]/.test(p)]];
+function rulesHTML(){const p=(S.pw||{}).cpw||'';return RULES.map(([t,f])=>{const ok=f(p);const bad=S.cpwTried&&!ok;return `<li class="${ok?'ok':bad?'no':''}"><i>${bad?'!':'✓'}</i>${esc(t)}</li>`;}).join('');}
+function pwField(id,label,err,hint){const show=S.show&&S.show[id];return `<div class="fl pwf${err?' bad':''}"><input id="${id}" type="${show?'text':'password'}" placeholder=" " autocomplete="new-password" value="${esc((S.pw||{})[id]||'')}"><label>${label}</label><a class="eye" data-eye="${id}">${show?'Hide':'Show'}</a></div>${err?ERR(err):(hint?`<p class="pwh">${hint}</p>`:'')}`;}
 const plain=(l)=>`<div class="fl"><input placeholder=" " autocomplete="off"><label>${l}</label></div>`;
 function signBox(){return `<h2 class="t">Sign In To Your Account</h2>${field('em','Email Address',S.email,S.emErr)}<button class="blk" data-act="signin">Sign In</button>${DIV}${SOC()}`;}
 function createBox(){
  const sel=(t,w)=>`<div class="fl fix" style="flex:${w}"><select><option>${t}</option></select></div>`;
  return `<h2 class="t">Create An Account</h2><p class="lead serif">Register now to access faster checkout, save your order history and manage your Wishlist.</p>${SOC()}${DIV}
  <div class="lbl">Title</div><div class="radios"><label><input type="radio" name="tt">Mr</label><label><input type="radio" name="tt">Mrs</label><label><input type="radio" name="tt">Ms</label></div>
- <div class="fl"><input id="fn" placeholder=" " autocomplete="off" value="${esc(S.fname)}"><label>First Name</label></div>${plain('Last Name')}${field('cem','Email Address',S.cemail,S.cemErr)}
- <div class="row"><div class="fl fix" style="width:96px;flex:none"><select><option>+971</option></select><label>Phone</label></div><div class="fl" style="flex:1"><input placeholder=" " inputmode="tel" autocomplete="off"><label>Phone number</label></div></div>
+ <div class="fl"><input id="fn" placeholder=" " autocomplete="off" value="${esc(S.fname)}"><label>First Name</label></div>${plain('Last Name')}${field('cem','Email Address',S.cemail,S.cemErr)}${pwField('cpw','Password')}<ul class="rules" id="rules">${rulesHTML()}</ul>
+ <div class="row"><div class="fl fix" style="width:96px;flex:none"><select><option>+971</option></select><label>Phone</label></div><div class="fl" style="flex:1"><input placeholder="050 123 4567" inputmode="tel" autocomplete="off"></div></div>
  <div class="lbl" style="font-size:13px;font-weight:700;color:#000;margin-bottom:10px">Birthday (Optional)</div><div class="row">${sel('DD',1)}${sel('MM',1)}${sel('YYYY',1)}</div>
  <label class="cb"><input type="checkbox"><span>Subscribe to the latest collections and offers. <u>Find out more</u></span></label>
  <div class="recap"><span class="bx"></span><span>I’m not a robot</span><span class="lg">↻<br>reCAPTCHA<br>Privacy - Terms</span></div>
@@ -332,11 +348,19 @@ function otpDest(){
  return ['your email',mask(S.otpEmail||'johndoe@email.com'),true];
 }
 function rsText(){const o=S.otp;if(o.sendLock)return '<a class="dis" aria-disabled="true">Resend code</a>';if(o.t>0&&!o.tryLock)return `Resend code in <b>0:${String(o.t).padStart(2,'0')} seconds</b>`;return `<a data-act="resend">Resend code</a>`;}
+const canPw=()=>S.pv==='email'&&(S.ctx==='acct'||S.ctx==='checkout');
+function pwBox(){
+ const m=mask(S.otpEmail||'johndoe@email.com');
+ return `<h3 class="t otph">Enter your Password</h3><div class="ohead"><p>Please enter the password for your account <span class="nw">${esc(m)}</span></p><a data-act="edit">Edit Email</a></div>
+ ${pwField('spw','Password',S.spwErr)}<div class="fgtw"><a class="fgt" data-act="forgot">Forgot Password</a></div>
+ <button class="blk" data-act="pwsignin">Sign In</button><div class="div">Or</div><button class="out" data-act="usecode">Verify with OTP</button>`;
+}
 function otpBox(){
+ if(S.mode==='pw') return pwBox();
  const o=S.otp,[dest,m]=otpDest();
  return `<h3 class="t otph">Verify your email</h3><div class="ohead"><p><span class="nw">Please enter the code sent to your email</span><br>${esc(m)}</p><a data-act="edit">Edit Email</a></div>
  <div class="fl${o.err?' bad':''}"><input id="otp" inputmode="numeric" maxlength="6" placeholder=" " value="${esc(o.v)}" autocomplete="one-time-code"><label>Enter OTP Code</label></div>${o.err?ERR(o.err):''}
- <button class="blk" data-act="confirm">Confirm</button><div class="rs" id="rs">${rsText()}</div>`;
+ <button class="blk" data-act="confirm">Confirm</button><div class="rs" id="rs">${rsText()}</div>${canPw()?'<div class="div">Or</div><button class="out" data-act="usepw">Use password instead</button>':''}`;
 }
 function otpTabs(){const create=S.ctx==='create'||S.ctx==='order';return tabs('Sign In','Create Account',create?1:0,'data-x');}
 
@@ -419,11 +443,13 @@ function scrDash(){
  if(D()) return page(`<div class="acD">${acNav('dash')}<div class="acmain">${wel}<h2 class="t" style="font-size:19px">Welcome, ${esc(name)}</h2><div class="cards">${c}</div></div></div>`);
  return page(`${acMob('dash','My Account Dashboard')}<div style="padding:12px 8px 30px">${wel}<div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 14px"><h2 class="t" style="margin:0;font-size:17px">Welcome, ${esc(name)}</h2><button class="sobtn" data-act="signout">SIGN OUT</button></div><div class="cards" style="grid-template-columns:1fr">${c}</div></div>`);
 }
+const hasPw=()=>S.pv==='email';
 function scrDetails(){
  const name=S.fname||'John';
- const pn=`<div class="pn">${im('info-outlined',13,13,'flex:none;margin-top:1px')}<span>You don’t need a password. We’ll email you a one-time code when you sign in.</span></div>`;
+ const pn=`<div class="pn">${im('info-outlined',13,13,'flex:none;margin-top:1px')}<span>${hasPw()?'You can sign in with a one-time code sent to your email, or with your password.':'You can sign in with a one-time code sent to your email.'}</span></div>`;
  const det=`<div class="det"><h5>Personal Information</h5><div class="k">TITLE</div><div class="v">Mr</div><div class="k">NAME</div><div class="v">${esc(name)} Doe</div><div class="k">BIRTHDAY</div><div class="v">24 August 1988</div><div class="k">GENDER</div><div class="v">Male</div><div class="k">NATIONALITY</div><div class="v">United Arab Emirates</div><a>Edit</a></div>
  <div class="det"><h5>Contact Method</h5><div class="k">EMAIL ADDRESS</div><div class="v">${esc(S.acctEmail||'johndoe@email.com')}</div><div class="k">PHONE</div><div class="v">+971 1234567890</div><a>Edit</a></div>
+ <div class="det"><h5>Password</h5><div class="k">PASSWORD</div><div class="v">${hasPw()?'••••••••':'Not set'}</div><a>${hasPw()?'Change password':'Set a password'}</a></div>
  <p class="pp">Your information will be collected and handled in accordance with our <u>Privacy Policy</u>.</p>`;
  if(D()) return page(`<div class="acD">${acNav('details')}<div class="acmain"><h2 class="t">Account Details</h2>${pn}${det}</div></div>`);
  return page(`${acMob('details','Account Details')}<div class="pad"><h2 class="t" style="font-size:17px">Account Details</h2>${pn}${det}</div>`);
@@ -482,10 +508,10 @@ function side(){
  const idx=j.steps.findIndex(x=>x[0]===cur);
  if(idx>=0) S.seen[cur]=1;
  const steps=j.steps.map(([k,t],i)=>`<li class="${i===idx?'cur':(S.seen[k]&&i<idx?'done':'')}">${t}</li>`).join('');
- const otp=S.scr==='otp'?`<h2>Code screen states</h2><div class="st"><button data-state="reset">Default</button><button data-state="typing">Typing</button><button data-state="filled">Code entered</button><button data-state="empty">Empty code error</button><button data-state="wrong">Incorrect code</button><button data-state="timer">Timer finished: Resend code</button><button data-state="expired">Code expired</button><button data-state="tries">Too many attempts</button><button data-state="sends">Too many codes requested</button></div>`:'';
+ const otp=S.scr==='otp'&&S.mode==='pw'?`<h2>Password screen states</h2><div class="st"><button data-pst="">Default</button><button data-pst="empty">Empty password error</button><button data-pst="wrong">Incorrect password</button></div>`:S.scr==='otp'?`<h2>Code screen states</h2><div class="st"><button data-state="reset">Default</button><button data-state="typing">Typing</button><button data-state="filled">Code entered</button><button data-state="empty">Empty code error</button><button data-state="wrong">Incorrect code</button><button data-state="timer">Timer finished: Resend code</button><button data-state="expired">Code expired</button><button data-state="tries">Too many attempts</button><button data-state="sends">Too many codes requested</button></div>`:'';
  document.getElementById('side').innerHTML=`<h2>Use cases</h2>${Object.entries(J).map(([k,v])=>`<button class="jr ${k===S.j?'on':''}" data-j="${k}"><b>${v.t}</b><span>${v.d}</span></button>`).join('')}
  <h2>Steps</h2><ul class="steps">${steps}</ul>
- <h2>Demo</h2><div class="tip">Type any email. The code is <code>123456</code>. Any other code shows the error.</div>
+ <h2>Demo</h2><div class="tip">Type any email. The code is <code>123456</code> and the password is <code>Coach123</code>. Anything else shows the error.</div>
  <label class="chk"><input type="checkbox" id="hintck" ${S.hint?'checked':''}> Outline the next button to click</label>${otp}`;
  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.dev===S.dev));
 }
@@ -507,7 +533,7 @@ function hint(){
 const valid=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function emailCheck(v){if(!v.trim())return 'Please enter your email address.';if(!valid(v.trim()))return 'Please enter a valid email address, for example name@example.com';return '';}
 function goOtp(ctx,pv,email){
- S.ctx=ctx;S.pv=pv;S.otpEmail=email;S.otp=newOtp();S.prev=S.scr==='native'?S.natPrev:{scr:S.scr,ov:S.ov};S.scr='otp';S.ov=null;startTimer();render();
+ S.ctx=ctx;S.pv=pv;S.otpEmail=email;S.otp=newOtp();S.mode='otp';S.spwErr='';S.pw=Object.assign(S.pw||{},{spw:''});S.prev=S.scr==='native'?S.natPrev:{scr:S.scr,ov:S.ov};S.scr='otp';S.ov=null;startTimer();render();
 }
 let timer=null;
 function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(S.scr!=='otp'||S.otp.tryLock||S.otp.sendLock)return;if(S.otp.t>0){S.otp.t--;const r=document.getElementById('rs');if(r)r.innerHTML=rsText();}},1000);}
@@ -521,7 +547,7 @@ function act(a,el){
  const o=S.otp;
  switch(a){
   case 'signin':{S.email=val('em');S.emErr=emailCheck(S.email);if(S.emErr)return render(true);goOtp('acct','email',S.email.trim());break;}
-  case 'create':{S.cemail=val('cem');S.fname=val('fn').trim();S.cemErr=emailCheck(S.cemail);if(S.cemErr)return render(true);goOtp('create','email',S.cemail.trim());break;}
+  case 'create':{S.cemail=val('cem');S.fname=val('fn').trim();S.cemErr=emailCheck(S.cemail);const p1=val('cpw');S.pw=Object.assign(S.pw||{},{cpw:p1});const pwOk=RULES.every(([t,f])=>f(p1));S.cpwTried=!pwOk;if(S.cemErr||!pwOk)return render(true);goOtp('create','email',S.cemail.trim());break;}
   case 'confirm':{
    o.v=val('otp').trim();
    if(o.tryLock)o.err='Too many attempts. Please try again later.';
@@ -544,6 +570,10 @@ function act(a,el){
   case 'acct':{S.scr=S.signed?'dash':'signin';S.ov=null;render();break;}
   case 'signout':{S.signed=false;S.scr='signin';S.tab='signin';S.ov=null;S.email='';render();break;}
   case 'acc':{S.acc=!S.acc;render(true);break;}
+  case 'usepw':{S.mode='pw';S.spwErr='';render(true);const e=document.getElementById('spw');if(e)e.focus();break;}
+  case 'usecode':{S.mode='otp';S.otp=newOtp();startTimer();render(true);break;}
+  case 'forgot':{S.mode='otp';S.otp=newOtp();S.otpNote=true;startTimer();render(true);break;}
+  case 'pwsignin':{const p=val('spw');S.pwTries=(S.pwTries||0);if(!p)S.spwErr='Please enter your password.';else if(p!=='Coach123'){S.spwErr='The email or password you entered is incorrect.';}else{S.spwErr='';return success();}render(true);break;}
   case 'gacct':nat('gcs');break;
   case 'gother':nat('gem');break;
   case 'gnext':{const f=()=>nat('gcs');f.ms=2500;nat('gph',f);break;}
@@ -564,6 +594,7 @@ function nat(k,later){S.nat=k;render();if(later){const want=k;setTimeout(()=>{if
 function natBack(){S.scr=S.natPrev.scr;S.ov=S.natPrev.ov;render();}
 function val(id){const e=document.getElementById(id);return e?e.value:'';}
 function setState(k){
+ S.mode='otp';
  const o=S.otp;Object.assign(o,{err:'',tryLock:false,sendLock:false,expired:false});
  if(o.t===0&&k!=='timer')o.t=24;
  if(k==='reset'){S.otp=newOtp();}
@@ -580,12 +611,14 @@ function setState(k){
 
 document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#"]'))e.preventDefault();
- const t=e.target.closest('[data-act],[data-pv],[data-tab],[data-ctab],[data-go],[data-j],[data-dev],[data-state],#restart');
+ const t=e.target.closest('[data-act],[data-pv],[data-tab],[data-ctab],[data-go],[data-j],[data-dev],[data-state],[data-pst],[data-eye],#restart');
  if(!t) return;
  if(t.id==='restart'){S=fresh(S.j);render();return;}
  if(t.dataset.j){S=fresh(t.dataset.j);render();return;}
  if(t.dataset.dev){S.dev=t.dataset.dev;try{localStorage.setItem('pl-dev',S.dev)}catch(_){}render();return;}
+ if(t.dataset.pst!==undefined){S.spwErr=t.dataset.pst==='empty'?'Please enter your password.':t.dataset.pst==='wrong'?'The email or password you entered is incorrect.':'';S.pw=Object.assign(S.pw||{},{spw:t.dataset.pst==='wrong'?'Coach12':''});render(true);return;}
  if(t.dataset.state){setState(t.dataset.state);return;}
+ if(t.dataset.eye){S.show=S.show||{};S.show[t.dataset.eye]=!S.show[t.dataset.eye];const inp=document.getElementById(t.dataset.eye);inp.type=S.show[t.dataset.eye]?'text':'password';t.textContent=S.show[t.dataset.eye]?'Hide':'Show';return;}
  if(t.dataset.tab!==undefined){S.tab=t.dataset.tab==='1'?'create':'signin';render();return;}
  if(t.dataset.ctab!==undefined){S.ctab=t.dataset.ctab==='1'?'guest':'signin';render(true);return;}
  if(t.dataset.go){S.scr=t.dataset.go;S.acc=false;render();return;}
@@ -597,11 +630,13 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='coem'){S.coemail=t.value;t.parentNode.classList.toggle('good',valid(t.value));}
  if(t.id==='otp'){t.value=t.value.replace(/\D/g,'').slice(0,6);S.otp.v=t.value;}
+ if(['cpw','spw'].includes(t.id)){S.pw=S.pw||{};S.pw[t.id]=t.value;}
+ if(t.id==='cpw'){const r=document.getElementById('rules');if(r)r.innerHTML=rulesHTML();}
  if(t.id==='em')S.email=t.value;if(t.id==='cem')S.cemail=t.value;if(t.id==='gem')S.gemail=t.value;if(t.id==='fn')S.fname=t.value;
 });
 document.addEventListener('keydown',e=>{
  if(e.key!=='Enter')return;const id=e.target.id;
- const m={em:'signin',cem:'create',otp:'confirm',coem:'cosignin',gem:'guestgo'}[id];if(m){e.preventDefault();act(m);}
+ const m={em:'signin',cem:'create',otp:'confirm',coem:'cosignin',gem:'guestgo',spw:'pwsignin',cpw:'create'}[id];if(m){e.preventDefault();act(m);}
 });
 window.addEventListener('resize',()=>fit());
 
